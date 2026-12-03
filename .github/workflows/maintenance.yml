@@ -1,0 +1,39 @@
+name: Maintenance (token refresh + check)
+
+on:
+  schedule:
+    - cron: "29 4 * * 1"    # Mondays 09:59 IST
+  workflow_dispatch:
+    inputs:
+      ig_test_episode:
+        description: "Optional: episode id (e.g. EP023) to test Instagram processing WITHOUT publishing"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  maintain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      GH_PAT: ${{ secrets.GH_PAT }}
+      MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Refresh the Instagram token (it would expire after 60 days otherwise)
+        if: github.event_name == 'schedule'
+        run: python agent.py refresh-ig
+      - name: Check credentials and account guards (posts nothing)
+        run: python agent.py check
+      - name: Instagram processing test (creates a container, does NOT publish)
+        if: github.event.inputs.ig_test_episode != ''
+        run: python agent.py ig-test "${{ github.event.inputs.ig_test_episode }}"

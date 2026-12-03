@@ -1,0 +1,44 @@
+name: Post (YouTube upload + Instagram Reels)
+
+# Daily around the 22:30 / 22:50 IST slots. Several runs because GitHub can delay or drop
+# scheduled runs; each run posts only what is due and not already posted.
+on:
+  schedule:
+    - cron: "41 16 * * *"   # 22:11 IST
+    - cron: "23 17 * * *"   # 22:53 IST
+    - cron: "47 17 * * *"   # 23:17 IST
+    - cron: "19 18 * * *"   # 23:49 IST
+    - cron: "37 6 * * *"    # 12:07 IST: uploads newly approved episodes to YouTube early
+  push:
+    paths: ["episodes/**/meta.json"]
+  workflow_dispatch:
+
+concurrency:
+  group: poster
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: YouTube (upload approved episodes, scheduled public by YouTube)
+        run: python agent.py youtube
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - name: Instagram (post Reels that are due)
+        if: always()
+        run: git pull --rebase && python agent.py instagram
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
