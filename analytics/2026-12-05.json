@@ -1,0 +1,9 @@
+{
+ "pulled_at": "2026-12-05T11:56:22.900521+00:00",
+ "youtube": [],
+ "instagram": [],
+ "errors": [
+  "YouTube: Missing secret YT_CLIENT_ID. Add it under Settings > Secrets and variables > Actions.",
+  "Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions."
+ ]
+}

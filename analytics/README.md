@@ -1,4 +1,4 @@
-# Logistown analytics, pulled 2026-12-04 13:47 UTC
+# Logistown analytics, pulled 2026-12-05 11:56 UTC
 
 **Errors:** YouTube: Missing secret YT_CLIENT_ID. Add it under Settings > Secrets and variables > Actions.; Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
 
