@@ -1,0 +1,26 @@
+{
+ "id": "EP024",
+ "title": "Christmas is the 25th. Why ship by the 17th?",
+ "description": "Holiday ship-by dates are the trip counted backwards from Christmas. Cheap ground parcels ride truck to truck for up to five days, so their 2026 US cut-off is around 17 Dec; two-day air runs to about 22 Dec, overnight to 23 Dec and same-day to 24 Dec, each costing more. Dates vary by carrier and place, so check yours.\n\nSource: 2026 US carrier holiday shipping deadlines as reported by NBC News.",
+ "tags": [
+  "holiday shipping deadlines",
+  "christmas shipping",
+  "ground shipping",
+  "express shipping",
+  "parcel delivery",
+  "logistics",
+  "explained"
+ ],
+ "publish_at": "2026-12-08T22:30:00+05:30",
+ "instagram_caption": "Christmas is the 25th, but cheap shipping quits around the 17th 📅🎁 Here's why. Send this to someone who always ships gifts on the 23rd.\n\nSpot Pidge? 🐦 Early bird or last-minute: which are you?\n\n#christmasshopping #shipping #logistics #explained",
+ "format": "code",
+ "lines": [
+  {"shot": "01", "scene": "01", "text": "Christmas is on the twenty-fifth. So why is the cheap shipping deadline the seventeenth?"},
+  {"shot": "02", "scene": "02", "text": "Ground parcels hop truck to truck, hub to hub, for up to five days."},
+  {"shot": "03", "scene": "03", "text": "Deadline one: ground. Count the trip back from Christmas, and you land near the seventeenth."},
+  {"shot": "04", "scene": "04", "text": "Miss it? You'll need something faster."},
+  {"shot": "05", "scene": "05", "text": "Deadline two: two-day air, around the twenty-second. Faster, but it costs more."},
+  {"shot": "06", "scene": "06", "text": "Deadline three: overnight, the twenty-third. Same-day, the twenty-fourth."},
+  {"shot": "07", "scene": "07", "text": "Slow trip, early deadline. Fast trip, late one, bigger bill."}
+ ]
+}
