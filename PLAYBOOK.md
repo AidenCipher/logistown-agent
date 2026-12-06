@@ -80,6 +80,8 @@ Rules:
 - Ending: about a third of viewers still watching leave during the final recap. Keep the recap very short or cut it.
 - Early drop: on EP002 retention falls sharply between seconds 5 and 8 while the problem is set up; land the first fix early.
 - Comments: near zero. Use two-option questions that are easy to answer ("Front or back?"); open questions got no replies.
+- (6 Dec 2026, last 7 days) YouTube reach is all-or-nothing: Shorts either get ~1,000-1,250 views or stall under 100 (12, 8 and 66 views on 30 Nov-2 Dec; 1,073-1,238 on 3-5 Dec). Hook/topic type did not separate them, so don't over-read a single flop; judge a hook on Instagram skip rate instead.
+- (6 Dec 2026) Instagram: a concrete everyday object made strange wins. Bananas 'cross oceans green' (4 Dec): 1,751 plays, 127% avg watched, best of the week; the 25-29 s Reels held ~50-56% vs 39-47% for 31-41 s ones. Keep 25-30 s.
 - EP001 (hub and spoke, 39 s, 9 lines) is the weakest: 146 Instagram plays, 2 YouTube views.
 - Duplicate Instagram Reels (EP002, EP004, EP005 posted twice on 20 Nov after the late Claude tasks) split plays; archive the copies.
 - Scheduling note (20 Nov 2026): Claude scheduled tasks failed when the plan lapsed. All scheduled posts are now made with YouTube's own publishAt and vidIQ's own Instagram scheduler (no AI label), which ran on time for EP007 and EP008.
@@ -121,3 +123,4 @@ Rules:
 | EP013 | Milk runs | "Hmm..." then draws the loop on his clipboard | On the standard bins (shot 06) | - | X vs Y | follow card + "ONE OR SIX?" |
 | EP014 | Peak season | Calm with clipboard while orders surge | On a rack (shot 06) | - | Surprising number | follow card |
 | EP015 | Container standardisation | Proud moment: earns his 15th sticker | On top of the stack (shot 06) | - | Finished result first | follow card + "WHAT NEXT?" |
+| EP023 | Christmas tree cold chain (baling, cool storage + reefers, fresh cut) | The fixer: catches a fresh bale one-handed ("TIGHT!") | On the fridge-truck roof (shot 05) | Seasonal (holiday tree season), no meme | Strange concrete picture ("cut a month ago, still green?") | follow card + "REAL OR FAKE?" |
