@@ -1,0 +1,72 @@
+name: Build episode (voice + animation + render), then queue on YouTube
+
+on:
+  push:
+    paths: ["episodes/*/scenes.js", "episodes/*/episode.json"]
+  workflow_dispatch:
+  schedule:
+    - cron: "11 7 * * *"    # 12:41 IST fallback, in case a push did not trigger a build
+
+concurrency:
+  group: poster
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Anything to build?
+        id: check
+        run: |
+          python - <<'E' >> "$GITHUB_OUTPUT"
+          from pathlib import Path
+          p=[d.name for d in Path("episodes").glob("EP*") if (d/"scenes.js").exists() and (d/"episode.json").exists() and not (d/"video.mp4").exists()]
+          print("todo=" + " ".join(sorted(p)))
+          E
+      - name: System packages and fonts
+        if: steps.check.outputs.todo != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
+          mkdir -p ~/.local/share/fonts && cp assets/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f > /dev/null
+      - name: Python packages
+        if: steps.check.outputs.todo != ''
+        run: |
+          pip install -q requests numpy kokoro-onnx soundfile playwright
+          python -m playwright install --with-deps chromium > /dev/null
+      - name: Voice model (cached)
+        if: steps.check.outputs.todo != ''
+        uses: actions/cache@v4
+        with:
+          path: .kokoro
+          key: kokoro-v1.0
+      - name: Download voice model if missing
+        if: steps.check.outputs.todo != ''
+        run: |
+          mkdir -p .kokoro
+          [ -f .kokoro/kokoro-v1.0.onnx ] || curl -sSL -o .kokoro/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          [ -f .kokoro/voices-v1.0.bin ] || curl -sSL -o .kokoro/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+      - name: Build
+        if: steps.check.outputs.todo != ''
+        run: python build_ep.py ${{ steps.check.outputs.todo }}
+      - name: Save the finished videos (or the build error)
+        if: always() && steps.check.outputs.todo != ''
+        run: |
+          git config user.name logistown-agent
+          git config user.email logistown-agent@users.noreply.github.com
+          git add episodes
+          git diff --cached --quiet || (git commit -m "Built: ${{ steps.check.outputs.todo }}" && (git push || (git pull --rebase && git push)))
+      - name: Queue on YouTube (private until its publish time)
+        if: success() && steps.check.outputs.todo != ''
+        run: git pull --rebase && python agent.py youtube
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

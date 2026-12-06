@@ -1,0 +1,23 @@
+{
+ "channel": "Logistown",
+ "voice": "kokoro",
+ "pause_between_lines_s": 0.05,
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "music_db": -24,
+ "clip_sfx_db": -10,
+ "caption_font": "Poppins",
+ "caption_size": 112,
+ "caption_words_per_chunk": 3,
+ "youtube": {
+  "category_id": "27",
+  "made_for_kids": false,
+  "contains_synthetic_media": true,
+  "default_language": "en"
+ },
+ "caption_margin_v": 440,
+ "kokoro_voice": "am_puck",
+ "kokoro_speed": 1.1,
+ "drive_pipeline_glob": "/nonexistent/*"
+}

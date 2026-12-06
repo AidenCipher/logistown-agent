@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Turns every episode that has episode.json + scenes.js but no video.mp4 into a finished,
+queued Short: Kokoro voice -> code animation -> captions -> mix -> video.mp4 + meta.json.
+
+Runs on GitHub Actions (build.yml). On failure writes episodes/EPxxx/build_error.txt so the
+daily production task can fix the scene and push again.
+"""
+import datetime as dt
+import json
+import shutil
+import subprocess
+import sys
+import traceback
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+
+DESC_TAIL = ("Logistown explains how the world's stuff moves, one fix at a time. New episode every day.\n\n"
+             "Animated and voiced with AI tools; script researched and written by Logistown.")
+
+
+def pending():
+    out = []
+    for ep_json in sorted((ROOT / "episodes").glob("EP*/episode.json")):
+        d = ep_json.parent
+        if (d / "scenes.js").exists() and not (d / "video.mp4").exists():
+            out.append(d.name)
+    return out
+
+
+def meta_for(ep_dir):
+    e = json.loads((ep_dir / "episode.json").read_text())
+    title = e["title"].strip()
+    if "#shorts" not in title.lower():
+        title = (title[:91] + " #shorts") if len(title) > 91 else title + " #shorts"
+    desc = e["description"].strip()
+    if "Logistown explains" not in desc:
+        desc = desc + "\n\n" + DESC_TAIL
+    yt_at = dt.datetime.fromisoformat(e["publish_at"])
+    return {
+        "id": e["id"], "approved": True, "auto": True,
+        "title": title, "description": desc, "tags": e.get("tags", []), "category_id": 27,
+        "yt_publish_at": yt_at.isoformat(),
+        "instagram_caption": e["instagram_caption"],
+        "ig_publish_at": (yt_at + dt.timedelta(minutes=20)).isoformat(),
+        "ig_via": e.get("ig_via", "vidiq"),
+    }
+
+
+def contact_sheet(video, out):
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(video), "-vf",
+                    "fps=1/3,scale=270:-1,tile=5x2", "-frames:v", "1", str(out)], check=False)
+
+
+def build_one(ep):
+    from logistown.assemble import build
+    ep_dir = ROOT / "episodes" / ep
+    (ep_dir / "build_error.txt").unlink(missing_ok=True)
+    final = build(ep)
+    small = ep_dir / "video.mp4"
+    # keep the repo light: ~2-4 MB per Short, still sharp at 1080x1920
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(final), "-c:v", "libx264", "-preset", "medium",
+                    "-crf", "26", "-maxrate", "1400k", "-bufsize", "2800k", "-c:a", "aac", "-b:a", "128k",
+                    "-movflags", "+faststart", str(small)], check=True)
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                str(small)], capture_output=True, text=True).stdout.strip())
+    contact_sheet(small, ep_dir / "preview.jpg")
+    m = meta_for(ep_dir)
+    m["duration_s"] = round(dur, 1)
+    (ep_dir / "meta.json").write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n")
+    shutil.rmtree(ep_dir / "work", ignore_errors=True)
+    shutil.rmtree(ep_dir / "render", ignore_errors=True)
+    print(f"{ep}: built {dur:.1f}s, {small.stat().st_size // 1024} KB")
+
+
+def main():
+    eps = sys.argv[1:] or pending()
+    if not eps:
+        print("Nothing to build.")
+        return
+    failed = []
+    for ep in eps:
+        try:
+            build_one(ep)
+        except BaseException as ex:  # SystemExit from the engine included
+            failed.append(ep)
+            (ROOT / "episodes" / ep / "build_error.txt").write_text(
+                f"{dt.datetime.now(dt.timezone.utc).isoformat()}\n{ex}\n\n{traceback.format_exc()[-3000:]}")
+            print(f"::error::{ep}: build failed: {str(ex)[:500]}")
+    if failed:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

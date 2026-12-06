@@ -223,7 +223,7 @@ def cmd_instagram():
     due, missed = [], []
     for e in episodes():
         s = state.get(e["id"], {})
-        if s.get("ig_id") or s.get("ig_missed"):
+        if s.get("ig_id") or s.get("ig_missed") or e.get("ig_via") == "vidiq":
             continue
         when = parse_time(e["ig_publish_at"])
         if when > now():

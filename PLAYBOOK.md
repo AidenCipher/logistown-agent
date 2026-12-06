@@ -1,0 +1,123 @@
+# Logistown: Lo's character bible + retention playbook
+
+Read this before writing any episode. Update the "Lo beat log" at the bottom after every episode.
+
+---
+
+## 1. Lo: who he is
+
+**Lo** is Logistown's rookie courier. He drives a small red van (on its cab door: one star sticker per episode he has learned from). Narration is always the Puck narrator; Lo never speaks in voice. His personality shows through **expressions, physical comedy, and at most one or two short speech bubbles (1-2 words) per episode**.
+
+**Core traits (constant):**
+- Big-hearted optimist: grins, waves, loves his job.
+- Overconfident about shortcuts: his famous last word is **"EASY!"** Whenever he says it, something goes wrong a shot later. (Running gag.)
+- A bit impatient: taps, sweats, checks the clock when stuck.
+- Learns every time: by the end of each episode he gets it, and earns a sticker.
+
+**Recurring easter egg: Pidge.** A grey city pigeon (`pidge()` in the library) hidden somewhere in ONE shot per episode: on a van roof, a crane, a rack, a roof. Never explained. It rewards rewatching and invites "did you spot Pidge?" comments.
+
+## 2. Lo's slow growth arc (one small step per episode)
+
+| Stage | Episodes | What changes | How it shows |
+|---|---|---|---|
+| Rookie | EP001-EP008 | Learns from scratch | Over-confident "EASY!", panics, dizzy, sweats. Sticker count = episodes done. |
+| Getting it | EP009-EP016 | Starts spotting ONE problem before it hits | Replaces "EASY!" with a thoughtful "Hmm..." bubble once; a clipboard appears; a quick knowing glance at camera. |
+| The fixer | EP017+ | Townsfolk come to Lo for help | Others wave him over; Pidge rides on his van as a sidekick; Lo points at the fix himself. |
+
+Rules:
+- One personality beat per episode is enough; two maximum. Each beat lasts at most ~1.5 s and never covers the lesson or the key number.
+- Each beat must be NEW: a slight variation or escalation of an earlier one (callbacks are good, repeats are not).
+- Continuity: van sticker count = number of earlier episodes (EP003 shows 2, EP004 shows 3 if the van appears, and so on).
+- Never mean, never mocking real people or groups; humour is physics, escalation and Lo's own over-confidence.
+
+## 3. Retention playbook (researched Nov 2026; re-check monthly)
+
+**Frame 1 (0-1 s):** open on the most visually striking frame of the episode, or the finished result first (e.g. the mountain of umbrellas, the tall ship stack). The question card and the first caption are visible on frame 1. No intro, no logo, no establishing wide shot. At most 0.15-0.3 s before the first sound.
+
+**Swipe window (1-3 s):** hook types to rotate: paradox question ("why would a longer route finish sooner?"), finished-result-first, surprising number, X vs Y, mid-action open. Give the hook question a beat to land: about 0.35 s of breathing room after line 1 (the voice splitter keeps it). Do not reveal the answer text on screen before the narrator asks or answers.
+
+**Commitment (3-10 s):** promise the payoff: the FIX 1/3 tracker, or "3 fixes" framing. Then a mini-payoff in the first half.
+
+**Middle:**
+- A visual change every 1.5-2 s (cut, zoom, pop-in, number change).
+- Never faster than ~1.2 s (reads as noise, which is what made EP003's first cut feel rushed).
+- Never static for more than ~2.5 s.
+- Keep the voice's natural pauses (capped at 0.45 s); never cram lines together.
+
+**End (last 5 s):** pay off the hook clearly, then zoom back into the exact framing of frame 1, so the video loops seamlessly into a rewatch.
+
+**Always:**
+- 3-word, high-contrast captions from frame 1.
+- A sound cue on every pop-in and impact.
+- Real-world relative sizes.
+- Every on-screen number matches the script.
+- Length: 28-35 s with 7 lines from EP005 (EP001-004 were 39-50 s with 9 lines). The first fix lands by about 8-10 s.
+
+**Engagement prompts:**
+- Instagram captions end with a share prompt.
+- Add "Spot Pidge? 🐦" to the caption.
+- One curiosity question for the comments, tied to the topic ("Which fix would you try first?").
+
+**Calls to action (A/B test, started 9 Nov 2026):**
+- EP001-EP004 have no in-video CTA. They are the control group.
+- From EP005, every episode adds two things.
+- **Follow card:**
+  - A silent pill at y≈1180 reading "FOLLOW LO'S ROOKIE SEASON 🚚" (later stages: "FOLLOW LO'S STORY").
+  - It pops in with a 'pop' cue as the final payoff lands, stays ≤1.5 s, and is gone before the loop zoom starts.
+  - Never voiced, never covering the payoff number.
+- **Comment-question bubble:** in about every other episode, Lo asks a 1-2 word question the viewer can answer, at a natural moment ("LEFT OR RIGHT?", "WHICH FIX?").
+- **Free extras on every episode:**
+  - Descriptions include "New episode every day."
+  - After a Short goes public, the next Monday run pins a comment through YouTube Studio in Chrome, e.g. "Did you spot Pidge? 🐦 Which fix would you try first?". YouTube doesn't allow comments on scheduled videos, so this has to wait until the Short is public.
+- **Judge after 2-3 weeks:** compare follows per 1,000 views and average % viewed, EP001-004 vs EP005+. Keep the card only if it adds followers without lowering average % viewed.
+
+**What the data says so far (updated 22 Nov 2026, EP001-EP008 public):**
+- Reach: Instagram ~19,200 plays in 30 days (about 1,400-3,000 per Reel); YouTube about 1,000-1,250 views on EP002, EP004, EP005 and EP006. Almost no follows, comments or shares (10 Instagram followers, 2 YouTube subscribers).
+- Length: the 33-34 s episodes (EP005, EP006) hold 77-80% average viewed on YouTube vs about 65% for the 45-49 s ones (EP002, EP004). Keep 33-35 s (80-90 words, 7 lines). This replaces the 20 Nov note that length made no difference.
+- Hook: a strange concrete picture or paradox wins ("A warehouse with no shelves?" EP007: 2,960 Instagram plays, 26% skip, best so far). A relatable but abstract hook loses ("Crossed the country overnight, then out for delivery all day" EP008: 38% skip, 45% watched). Open with the odd image, not the situation.
+- Top-down map look: YouTube tagged EP003 and EP007 "video game culture" and gave them very low reach (67 and 146 views vs about 1,000 for the others). Unconfirmed guess. For any top-down episode, open on a close-up of a real truck, box or dock, not the map.
+- Shares: EP007's share line named a specific person ("Send this to someone who thinks warehouses are just big shelves") and got 13 shares; most other Reels got 0-1. Write the share prompt as "Send this to someone who thinks <specific belief or habit>". One data point; keep testing.
+- Ending: about a third of viewers still watching leave during the final recap. Keep the recap very short or cut it.
+- Early drop: on EP002 retention falls sharply between seconds 5 and 8 while the problem is set up; land the first fix early.
+- Comments: near zero. Use two-option questions that are easy to answer ("Front or back?"); open questions got no replies.
+- EP001 (hub and spoke, 39 s, 9 lines) is the weakest: 146 Instagram plays, 2 YouTube views.
+- Duplicate Instagram Reels (EP002, EP004, EP005 posted twice on 20 Nov after the late Claude tasks) split plays; archive the copies.
+- Scheduling note (20 Nov 2026): Claude scheduled tasks failed when the plan lapsed. All scheduled posts are now made with YouTube's own publishAt and vidIQ's own Instagram scheduler (no AI label), which ran on time for EP007 and EP008.
+- Production note (14 Nov 2026): Puck reads about 2.5-2.9 words/s, so the ~100-word 7-line scripts of EP005-EP015 came out 35-46 s. For future scripts aim for 80-90 words to land at 30-35 s.
+
+**Measure and adapt (weekly):** compare "chose to view" (first-frame strength) and average % viewed per episode, and log which hook type and which Lo beat each episode used. Double down on what wins. Industry benchmarks to beat: about 70%+ chose-to-view, and 70-80% average viewed for a 40 s Short.
+
+## 4. Trends and pop-culture policy
+
+- Use **trend formats, not trend IP**:
+  - never copyrighted characters, film or TV clips or stills, songs, logos, or real people
+  - many current meme templates are built on these (for example the Nov 2026 templates use South Park, Marvel and Despicable Me frames), so they are off-limits
+- Allowed when it fits naturally: generic, brand-safe meme phrasing or structure that a global audience gets. Examples:
+  - "POV:" framing
+  - "today years old"
+  - a "nobody: / Lo:" setup
+  - finished-result-first
+  - a "6-7" number joke only when a 6 or 7 appears naturally
+- At most ONE reference per episode, in a single pill or bubble, and only if it strengthens a beat. Skip it if it feels forced or could confuse non-native English speakers.
+- Brainrot fatigue: by late 2025 audiences were openly tired of irony-stacked brainrot ("Great Meme Reset" discourse). Use brainrot only when a specific, clean reference is clearly trending THAT week and fits.
+- Each week: search the current week's trends, note in the log what you considered and why you used or skipped it.
+
+## 5. Lo beat log
+
+| Ep | Topic | Lo beat | Pidge | Trend used | Hook type | CTA |
+|---|---|---|---|---|---|---|
+| EP001 | Hub & spoke | Debut: cheerful toss of the parcel into the van; buried by the sale rush | - | - | Paradox question | none (control) |
+| EP002 | Bullwhip effect | Panics and orders "just to be safe"; buried by unsold stock | - | - | Surprising number | none (control) |
+| EP003 | Turning across traffic | First "EASY!" (overconfident); impatient at the junction; van shows 2 stickers | On the van roof (shot 02) | - | Paradox question | none (control) |
+| EP004 | Ship stacking | First time at sea: dizzy stars when the ship rolls | On the crane beam (shot 07) | - | Finished result first | none (control) |
+| EP005 | Stock rotation (FIFO/FEFO) | Last "EASY!" while stocking front-first; sniffs the old milk | On top of the fridge (shot 06) | - | Paradox question | follow card + "FRONT OR BACK?" |
+| EP006 | Cold chain | Shivering in the reefer ("BRRR!") | On the loading dock roof (shot 05) | - | Finished result first | follow card |
+| EP007 | Cross-docking | Looks around for shelves that aren't there ("SHELVES?") | On the warehouse wall (shot 06) | - | Surprising statement | follow card + "WHICH FIX?" |
+| EP008 | Last mile | Last rookie "EASY!" on 'nearest stop next', then stuck at rush hour | On the parcel locker (shot 06) | - | Paradox question | follow card |
+| EP009 | Safety stock | Stage 2 begins: first "Hmm..." before adding a buffer | On the stock chart (shot 06) | - | X vs Y | "FOLLOW LO'S STORY" + "SPARE OR NOT?" |
+| EP010 | Reverse logistics | Clipboard appears; grades returns | On the repair lamp (shot 05) | - | Mid-action open | follow card |
+| EP011 | Kanban | Spots the pile-up early ("WAIT..."), then "HOW MANY?!" shout gag | On the kanban board (shot 06) | - | Finished result first | follow card + "PUSH OR PULL?" |
+| EP012 | Port congestion | Knowing wink at camera | On Port B (shot 06) | - | Paradox question | follow card |
+| EP013 | Milk runs | "Hmm..." then draws the loop on his clipboard | On the standard bins (shot 06) | - | X vs Y | follow card + "ONE OR SIX?" |
+| EP014 | Peak season | Calm with clipboard while orders surge | On a rack (shot 06) | - | Surprising number | follow card |
+| EP015 | Container standardisation | Proud moment: earns his 15th sticker | On top of the stack (shot 06) | - | Finished result first | follow card + "WHAT NEXT?" |

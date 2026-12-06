@@ -1,0 +1,54 @@
+{
+ "id": "EP013",
+ "title": "Why one truck visiting 6 suppliers beats 6 trucks",
+ "description": "A milk run sends one truck on a fixed loop past several suppliers, with set pickup times and standard bins so it leaves full, instead of six half-empty trucks each making their own trip.\n\nLogistown explains how the world's stuff moves, one fix at a time. New episode every day.\n\nAnimated and voiced with AI tools; script researched and written by Logistown.\n\n#lean #logistics #supplychain #shorts",
+ "tags": [
+  "milk run",
+  "inbound logistics",
+  "lean manufacturing",
+  "trucking",
+  "supply chain",
+  "explained",
+  "animation"
+ ],
+ "publish_at": "2026-11-26T22:30:00+05:30",
+ "instagram_caption": "Six half-empty trucks vs one full loop 🚚 That's a milk run. Tag the friend who does five separate trips to the shops.\n\nSpot Pidge? 🐦 Would you run the loop or send six trucks?\n\n#lean #logistics #supplychain #explained",
+ "format": "code",
+ "lines": [
+  {
+   "shot": "01",
+   "scene": "01",
+   "text": "Why does one truck visiting six suppliers beat six trucks?"
+  },
+  {
+   "shot": "02",
+   "scene": "02",
+   "text": "Lo's factory needs parts from six suppliers. Six half-empty trucks each make their own trip."
+  },
+  {
+   "shot": "03",
+   "scene": "03",
+   "text": "Fix one: a milk run. One truck loops past every supplier, like an old-time milkman."
+  },
+  {
+   "shot": "04",
+   "scene": "04",
+   "text": "But if one supplier isn't ready, the whole loop waits."
+  },
+  {
+   "shot": "05",
+   "scene": "05",
+   "text": "Fix two: fixed time slots. Every pickup gets a set time on the loop."
+  },
+  {
+   "shot": "06",
+   "scene": "06",
+   "text": "Fix three: standard bins, so every load packs tight and the truck leaves full."
+  },
+  {
+   "shot": "07",
+   "scene": "07",
+   "text": "One loop, set times, a full truck. That's why one truck beats six."
+  }
+ ]
+}
