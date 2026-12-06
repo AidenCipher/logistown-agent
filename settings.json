@@ -18,6 +18,6 @@
  },
  "caption_margin_v": 440,
  "kokoro_voice": "am_puck",
- "kokoro_speed": 1.1,
+ "kokoro_speed": 1.15,
  "drive_pipeline_glob": "/nonexistent/*"
 }

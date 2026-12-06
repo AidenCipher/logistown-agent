@@ -57,6 +57,19 @@ def build_one(ep):
     from logistown.assemble import build
     ep_dir = ROOT / "episodes" / ep
     (ep_dir / "build_error.txt").unlink(missing_ok=True)
+    # voice: whole script in one pass (natural flow), then cut per line by forced alignment;
+    # falls back to line-by-line synthesis if alignment fails
+    from logistown.tts import synth_full
+    work = ep_dir / "work"; work.mkdir(exist_ok=True)
+    lines = [l["text"] for l in json.loads((ep_dir / "episode.json").read_text())["lines"]]
+    synth_full(lines, work / "voice_full.wav")
+    try:
+        from align_voice import align
+        align(ep_dir)
+    except BaseException as ex:
+        print(f"::warning::{ep}: alignment failed ({str(ex)[:200]}); using line-by-line voice")
+        for f in work.glob("vo_*.wav"):
+            f.unlink()
     final = build(ep)
     small = ep_dir / "video.mp4"
     # keep the repo light: ~2-4 MB per Short, still sharp at 1080x1920

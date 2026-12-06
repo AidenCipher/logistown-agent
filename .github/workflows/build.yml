@@ -39,7 +39,7 @@ jobs:
       - name: Python packages
         if: steps.check.outputs.todo != ''
         run: |
-          pip install -q requests numpy kokoro-onnx soundfile playwright
+          pip install -q requests numpy kokoro-onnx soundfile playwright pocketsphinx
           python -m playwright install --with-deps chromium > /dev/null
       - name: Voice model (cached)
         if: steps.check.outputs.todo != ''

@@ -39,6 +39,18 @@ def synth_line(text, out_path, dry=False):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
 
 
+def synth_full(lines, out_path):
+    """Reads the whole script in one go, so pacing and intonation flow naturally across lines."""
+    import numpy as np
+    s = settings()
+    text = " ".join(l.strip() for l in lines)
+    samples, sr = _kokoro().create(text, voice=s.get("kokoro_voice", "am_puck"),
+                                   speed=float(s.get("kokoro_speed", 1.1)), lang="en-us")
+    pcm = (np.clip(np.asarray(samples, dtype=np.float32), -1, 1) * 32767).astype(np.int16)
+    with wave.open(str(out_path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
+
+
 def wav_duration(path):
     with wave.open(str(path)) as w:
         return w.getnframes() / w.getframerate()
