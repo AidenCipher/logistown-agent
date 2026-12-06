@@ -19,6 +19,34 @@ def words_of(text):
             else: print("  OOV skipped:", p)
     return out
 
+PAUSE = {",": .16, ";": .24, ":": .30, ".": .32, "!": .34, "?": .40, "—": .26, "–": .26, "...": .48, "…": .48}
+
+def punct_after(text):
+    """For each aligned word in a line, the silence (s) the punctuation after it should get."""
+    out = []
+    for tok, tail in re.findall(r"([A-Za-z']+)([^A-Za-z']*)", text):
+        n = len(words_of(tok))
+        tail = tail.strip()
+        want = 0.0
+        if tail:
+            want = PAUSE.get("...") if ("..." in tail or "…" in tail) else max([PAUSE.get(c, 0) for c in tail] + [0])
+        out += [0.0] * max(0, n - 1) + ([want] if n else [])
+    return out
+
+def stretch(x, sr, words, wants, a2):
+    """Insert silence inside the line so every punctuation mark gets a clear, natural beat."""
+    parts, cur = [], 0
+    for i in range(len(words) - 1):
+        want = wants[i] if i < len(wants) else 0
+        end, nxt = words[i][2], words[i + 1][1]
+        have = max(0.0, nxt - end)
+        if want > have + .02:
+            cut = int(((end + nxt) / 2 - a2) * sr)
+            if 0 < cut < len(x):
+                parts += [x[cur:cut], np.zeros(int((want - have) * sr), dtype=x.dtype)]; cur = cut
+    parts.append(x[cur:])
+    return np.concatenate(parts)
+
 def _run(raw, flat):
     dec = Decoder(samprate=16000, bestpath=False)
     dec.set_align_text(" ".join(flat))
@@ -49,7 +77,11 @@ def align(ep_dir):
         gap = min(.45, max(.12, nxt - b - .03)) if k + 1 < len(spans) else .25
         if k == 0: gap = max(gap, min(.35, nxt - b - .03) if nxt - b > .38 else gap)
         a2 = max(prv, a - .05); b2 = min(nxt - .02, b + gap) if k + 1 < len(spans) else min(nxt, b + gap)
+        if texts[k].rstrip().endswith(("?", "!", "...", "…")) and k + 1 < len(spans):
+            b2 = min(nxt - .02, max(b2, b + .4))
         piece = x[max(0, int(a2 * sr)): int(b2 * sr)]
+        first = sum(len(ws) for ws in per_line[:k])
+        piece = stretch(piece, sr, segs[first:first + len(per_line[k])], punct_after(texts[k]), max(0, a2))
         with wave.open(str(work / f"vo_{k + 1:02d}.wav"), "wb") as o:
             o.setnchannels(1); o.setsampwidth(2); o.setframerate(sr); o.writeframes(piece.tobytes())
         print(f"line {k + 1:02d}: {a2:6.2f}-{b2:6.2f}  {b2 - a2:4.2f}s  {len(texts[k].split())/(b2 - a2):3.1f} w/s  | {texts[k][:50]}")

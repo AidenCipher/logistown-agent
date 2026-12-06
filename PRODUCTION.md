@@ -48,7 +48,12 @@ You are Logistown's daily producer. Each run makes **one** new Short for the nex
      - Add one `SCENE` and one `CUE` per line, using `motion/lib.js`.
      - Follow `PLAYBOOK.md`: Lo's character and growth, Pidge hidden in one shot, the FIX 1/2/3 tracker, and `followCard` plus `loopBack` in the last scene.
      - Keep key action between y=250 and y=1260, and keep y=1270–1520 clear for captions.
-   - **What the data says works:**
+   - **Write for the voice.** The narrator is Kokoro `af_heart`. It takes its emotion and pauses from punctuation, and the build adds a clear beat after every mark:
+  - Use `!` for surprise and payoffs, `?` for real questions, and `...` before a reveal (the longest pause).
+  - Use `,` and `—` for short breaths and `:` before a fix ("Fix one: a milk run.").
+  - Keep sentences short, and use an exclamation or question in most lines so the read never goes flat.
+  - Don't use ALL CAPS or emoji in `lines[].text`, because the voice can't read them.
+- **What the data says works:**
      - The first frame is a strange, concrete picture or an X-vs-Y comparison, never an abstract question.
      - The first fix lands by about 8 s.
      - There's no recap; end with a one-line payoff that loops back to the hook.
