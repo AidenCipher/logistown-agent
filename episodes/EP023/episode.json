@@ -1,0 +1,54 @@
+{
+ "id": "EP023",
+ "title": "This Christmas tree was cut a month ago. Why isn't it dead?",
+ "description": "Most farm-grown Christmas trees are cut in early November, weeks before they reach your living room. Baling packs up to about 800 into one trailer, cool storage and refrigerated trucks stop them drying out, and a thin fresh cut at home lets the trunk drink again.\n\nSources: NC State Extension (Christmas trees' journey home), Penn State Extension (care of cut Christmas trees).",
+ "tags": [
+  "christmas tree",
+  "christmas tree farm",
+  "cold chain",
+  "refrigerated truck",
+  "logistics",
+  "explained",
+  "animation"
+ ],
+ "publish_at": "2026-12-07T22:30:00+05:30",
+ "instagram_caption": "Your Christmas tree was probably cut weeks before you bought it 🎄🚚 Here's how it stays green the whole trip. Send this to someone who thinks their tree was cut yesterday.\n\nSpot Pidge? 🐦 Real tree or fake tree: which is in your house?\n\n#christmastree #logistics #supplychain #explained",
+ "format": "code",
+ "lines": [
+  {
+   "shot": "01",
+   "scene": "01",
+   "text": "This Christmas tree was cut a month ago. So why isn't it dead?"
+  },
+  {
+   "shot": "02",
+   "scene": "02",
+   "text": "Most trees are cut in early November, then wait for a truck."
+  },
+  {
+   "shot": "03",
+   "scene": "03",
+   "text": "Fix one: bale it. Tight bundles mean one trailer holds up to eight hundred."
+  },
+  {
+   "shot": "04",
+   "scene": "04",
+   "text": "But a long, warm ride dries the needles."
+  },
+  {
+   "shot": "05",
+   "scene": "05",
+   "text": "Fix two: keep it cold. Cool storage, then fridge trucks for long trips."
+  },
+  {
+   "shot": "06",
+   "scene": "06",
+   "text": "Fix three: at home, saw a thin slice off the trunk so it drinks again."
+  },
+  {
+   "shot": "07",
+   "scene": "07",
+   "text": "Bundled, chilled, freshly cut. A month old, still fresh."
+  }
+ ]
+}
