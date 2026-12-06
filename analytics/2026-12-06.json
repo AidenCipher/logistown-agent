@@ -1,9 +1,9 @@
 {
- "pulled_at": "2026-12-06T11:13:09.816912+00:00",
+ "pulled_at": "2026-12-06T11:21:05.211409+00:00",
  "youtube": [],
  "instagram": [],
  "errors": [
-  "YouTube: YouTube token refresh failed (400): {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}",
+  "YouTube: STOP: the YouTube login is for channel(s) [], not Logistown UCO67yF4oZdO9e6GsmZucapQ. Redo the YouTube authorisation and pick the Logistown channel.",
   "Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions."
  ]
 }

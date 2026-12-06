@@ -1,9 +1,6 @@
-# Logistown analytics, pulled 2026-12-06 11:13 UTC
+# Logistown analytics, pulled 2026-12-06 11:21 UTC
 
-**Errors:** YouTube: YouTube token refresh failed (400): {
-  "error": "invalid_grant",
-  "error_description": "Bad Request"
-}; Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
+**Errors:** YouTube: STOP: the YouTube login is for channel(s) [], not Logistown UCO67yF4oZdO9e6GsmZucapQ. Redo the YouTube authorisation and pick the Logistown channel.; Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
 
 ## YouTube Shorts (since 1 Nov 2026)
 
