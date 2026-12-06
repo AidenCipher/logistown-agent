@@ -124,3 +124,4 @@ Rules:
 | EP014 | Peak season | Calm with clipboard while orders surge | On a rack (shot 06) | - | Surprising number | follow card |
 | EP015 | Container standardisation | Proud moment: earns his 15th sticker | On top of the stack (shot 06) | - | Finished result first | follow card + "WHAT NEXT?" |
 | EP023 | Christmas tree cold chain (baling, cool storage + reefers, fresh cut) | The fixer: catches a fresh bale one-handed ("TIGHT!") | On the fridge-truck roof (shot 05) | Seasonal (holiday tree season), no meme | Strange concrete picture ("cut a month ago, still green?") | follow card + "REAL OR FAKE?" |
+| EP024 | Holiday ship-by deadlines (ground vs 2-day air vs overnight) | The fixer: misses the ground date, points at a plane ("FLY IT!") | On the hub roof (shot 02) | Seasonal (holiday shipping deadlines), no meme | X vs Y ("17 OR 25?") | follow card + "EARLY OR LAST-MINUTE?" |
