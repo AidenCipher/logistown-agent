@@ -82,6 +82,7 @@ Rules:
 - Comments: near zero. Use two-option questions that are easy to answer ("Front or back?"); open questions got no replies.
 - (6 Dec 2026, last 7 days) YouTube reach is all-or-nothing: Shorts either get ~1,000-1,250 views or stall under 100 (12, 8 and 66 views on 30 Nov-2 Dec; 1,073-1,238 on 3-5 Dec). Hook/topic type did not separate them, so don't over-read a single flop; judge a hook on Instagram skip rate instead.
 - (6 Dec 2026) Instagram: a concrete everyday object made strange wins. Bananas 'cross oceans green' (4 Dec): 1,751 plays, 127% avg watched, best of the week; the 25-29 s Reels held ~50-56% vs 39-47% for 31-41 s ones. Keep 25-30 s.
+- (7 Dec 2026, Instagram 30 Nov-5 Dec) The "Send this to someone who thinks..." share line gave 0-2 shares on all 6 Reels (median 0), so EP007's 13 shares look like a one-off. Reach was steady (median ~1,390 plays, skip ~33%); the weakest was the 31 s X-vs-Y 'flowers fly, sofas sail' (662 plays, 40% skip). Keep testing a different share hook (e.g. a tag-a-friend either/or) instead of more of the same.
 - EP001 (hub and spoke, 39 s, 9 lines) is the weakest: 146 Instagram plays, 2 YouTube views.
 - Duplicate Instagram Reels (EP002, EP004, EP005 posted twice on 20 Nov after the late Claude tasks) split plays; archive the copies.
 - Scheduling note (20 Nov 2026): Claude scheduled tasks failed when the plan lapsed. All scheduled posts are now made with YouTube's own publishAt and vidIQ's own Instagram scheduler (no AI label), which ran on time for EP007 and EP008.
