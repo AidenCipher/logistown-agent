@@ -1,4 +1,4 @@
-# Logistown analytics, pulled 2026-12-06 11:53 UTC
+# Logistown analytics, pulled 2026-12-07 13:23 UTC
 
 **Errors:** Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
 
@@ -6,12 +6,13 @@
 
 | Published | Title | Views | Avg % viewed | Avg view (s) | Likes | Shares | Subs |
 |---|---|---|---|---|---|---|---|
-| 2026-12-03 | Why trucks drive home empty (and how to stop it) # | 1093 | 67% | 22 | 19 | 0 | 0 |
-| 2026-12-02 | Why this warehouse puts socks next to TVs #shorts | 44 | 85% | 22 | 1 | 0 | 1 |
+| 2026-12-04 | Bananas cross oceans green, on purpose #shorts | 980 | 73% | 21 | 8 | 0 | 0 |
+| 2026-12-03 | Why trucks drive home empty (and how to stop it) # | 1098 | 67% | 22 | 19 | 0 | 0 |
+| 2026-12-02 | Why this warehouse puts socks next to TVs #shorts | 66 | 81% | 20 | 0 | 0 | 1 |
 | 2026-12-01 | Why a huge box for a tiny thing costs more #shorts | 8 | 133% | 38 | 0 | 0 | 0 |
 | 2026-11-30 | Why flowers fly but sofas sail #shorts | 12 | 100% | 31 | 0 | 0 | 0 |
 | 2026-11-28 | The boring metal box that made everything cheaper | 80 | 57% | 23 | 1 | 0 | 0 |
-| 2026-11-27 | How warehouses survive the biggest sale day of the | 166 | 60% | 22 | 3 | 0 | 0 |
+| 2026-11-27 | How warehouses survive the biggest sale day of the | 167 | 60% | 22 | 3 | 0 | 0 |
 | 2026-11-26 | Why one truck visiting 6 suppliers beats 6 trucks | 1237 | 78% | 24 | 11 | 0 | 0 |
 | 2026-11-25 | Why can one stuck ship jam a whole ocean? | 1178 | 69% | 23 | 22 | 2 | 0 |
 | 2026-11-24 | The little card that stopped a factory drowning in | 51 | 66% | 24 | 1 | 0 | 0 |
