@@ -1,0 +1,26 @@
+{
+ "id": "EP026",
+ "title": "Why this airport is busiest at midnight",
+ "description": "Overnight parcels travel while you sleep. Big express air hubs wake up in the late evening and peak around midnight: planes from many cities meet at one hub, miles of conveyor belts get most parcels to their next plane within about 15 minutes, and at the busiest hour a plane can take off every minute. By about 5 a.m. the last planes are gone and trucks take over.\n\nSources: Marketplace (inside an overnight air shipping hub, July 2024); an express carrier's blog on its Leipzig air hub.",
+ "tags": [
+  "overnight shipping",
+  "air cargo hub",
+  "express delivery",
+  "parcel sorting",
+  "night shift",
+  "logistics",
+  "explained"
+ ],
+ "publish_at": "2026-12-10T22:30:00+05:30",
+ "instagram_caption": "Midnight, and this airport is at rush hour ✈️🌙 Here's how your overnight parcel makes it by morning. Tag a friend who's a total night owl 🦉\n\nSpot Pidge? 🐦 Night owl or early bird: which are you?\n\n#aircargo #shipping #logistics #explained",
+ "format": "code",
+ "lines": [
+  {"shot": "01", "scene": "01", "text": "Midnight... and this airport is at rush hour?!"},
+  {"shot": "02", "scene": "02", "text": "Parcels picked up tonight must land across the country by morning!"},
+  {"shot": "03", "scene": "03", "text": "Fix one: meet in the middle! Planes from all over land at one hub."},
+  {"shot": "04", "scene": "04", "text": "Fix two: sort fast! Miles of belts get most parcels to their next plane in about fifteen minutes!"},
+  {"shot": "05", "scene": "05", "text": "Fix three: fly out in a wave! At peak, a plane leaves every minute!"},
+  {"shot": "06", "scene": "06", "text": "By about five a.m., the last one's gone... trucks take over."},
+  {"shot": "07", "scene": "07", "text": "While you sleep... your parcel is at rush hour!"}
+ ]
+}
