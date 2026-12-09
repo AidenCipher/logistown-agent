@@ -1,0 +1,26 @@
+{
+ "id": "EP027",
+ "title": "Why is a moving truck bringing your parcel?",
+ "description": "In the holiday rush, parcel volumes can double while the delivery fleet stays the same size. Carriers flex: they rent extra vehicles (even trucks from moving companies), add seasonal driver helpers who run parcels to the doors and can roughly halve the time at some stops, and hire seasonal workers by the tens of thousands (one big US carrier announced about 100,000 for 2026). In January the rentals go back.\n\nSources: GV Wire / AP (carrier to hire 100,000 seasonal workers, Oct 2026); MyNorthwest and Valdosta Daily Times (carriers renting trucks for the holidays, Dec 2015); The Conversation (seasonal driver helpers research).",
+ "tags": [
+  "holiday delivery",
+  "seasonal workers",
+  "rental truck",
+  "driver helper",
+  "last mile delivery",
+  "logistics",
+  "explained"
+ ],
+ "publish_at": "2026-12-11T22:30:00+05:30",
+ "instagram_caption": "A moving truck just dropped off your parcel 🚚🎁 Here's why that happens every December. Tag a friend who'd make the fastest driver helper 🏃\n\nSpot Pidge? 🐦 Driver or helper: which job would you take?\n\n#holidayshipping #delivery #logistics #explained",
+ "format": "code",
+ "lines": [
+  {"shot": "01", "scene": "01", "text": "December... and a moving truck is bringing your parcel?!"},
+  {"shot": "02", "scene": "02", "text": "Holiday parcels can double... but the vans don't!"},
+  {"shot": "03", "scene": "03", "text": "Fix one: rent more trucks! Even moving trucks join the fleet."},
+  {"shot": "04", "scene": "04", "text": "Fix two: add a helper! One runs to the doors, so some stops take about half the time!"},
+  {"shot": "05", "scene": "05", "text": "Fix three: hire an army! One big carrier is adding a hundred thousand seasonal workers!"},
+  {"shot": "06", "scene": "06", "text": "Come January... the rentals go back, and the season's over."},
+  {"shot": "07", "scene": "07", "text": "So that moving truck? It's Santa's spare sleigh!"}
+ ]
+}
