@@ -1,4 +1,4 @@
-# Logistown analytics, pulled 2026-12-09 16:42 UTC
+# Logistown analytics, pulled 2026-12-10 18:09 UTC
 
 **Errors:** Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
 
@@ -6,7 +6,8 @@
 
 | Published | Title | Views | Avg % viewed | Avg view (s) | Likes | Shares | Subs |
 |---|---|---|---|---|---|---|---|
-| 2026-12-05 | There's cargo under your plane seat #shorts | 1078 | 69% | 17 | 7 | 0 | 0 |
+| 2026-12-07 | This Christmas tree was cut a month ago. Why isn't | 1029 | 78% | 18 | 8 | 0 | 1 |
+| 2026-12-05 | There's cargo under your plane seat #shorts | 1074 | 69% | 17 | 7 | 0 | 0 |
 | 2026-12-04 | Bananas cross oceans green, on purpose #shorts | 1246 | 73% | 21 | 12 | 0 | 0 |
 | 2026-12-03 | Why trucks drive home empty (and how to stop it) # | 1100 | 67% | 22 | 19 | 0 | 0 |
 | 2026-12-02 | Why this warehouse puts socks next to TVs #shorts | 66 | 81% | 20 | 0 | 0 | 1 |
