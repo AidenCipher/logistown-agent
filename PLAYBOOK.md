@@ -110,6 +110,30 @@ Rules:
 - Brainrot fatigue: by late 2025 audiences were openly tired of irony-stacked brainrot ("Great Meme Reset" discourse). Use brainrot only when a specific, clean reference is clearly trending THAT week and fits.
 - Each week: search the current week's trends, note in the log what you considered and why you used or skipped it.
 
+## 6. "Build it from scratch" format (from EP030, 11 Dec 2026, owner's instruction)
+
+Every episode is now a 3D "evolution" story: start from the most basic version (prehistoric if possible), and keep upgrading until you have the real logistics thing. Each upgrade fixes the problem the last one caused. Example (EP030): plank + two wheels → pushing is tiring, bolt on a motor → out of fuel, build a nuclear reactor, an oil rig and a refinery (absurd) → rain soaks the cargo, roll a steel box → 80,000 lb on two wheels cracks the bridge → add axles, 18 wheels spread the weight (real) → diesel, about 2,000 lb-ft of torque (real) → "you built a truck! Now, where's that plank?" (loop).
+
+Rules:
+- Real facts and jokes must be easy to tell apart. Absurd steps are obviously impossible (reactor in your back yard, volcano-powered forklift). Real steps get a number or a rule and a source in the description.
+- 1 absurd step minimum, 2 maximum; 2–3 real facts. The absurd step comes in the first half (it's the retention spike), the real facts in the second half.
+- Frame 1: the basic starting object in a striking 3D world (caveman + plank under a volcano) with the card "BUILD A ___" / "starting from a ___". The LEVEL tracker is visible from frame 1.
+- Camera: change angle every scene (low hero, top-down crane, orbit, tracking, dolly). Shake on impacts.
+- Lo: does at least one dance or odd move for no reason (floss at the reactor, robot in the rain, spinning on the trailer roof). Lo's outfit evolves with the era. These beats replace the speech-bubble gags of the 2D era; keep a bubble only for the either/or question.
+- Pidge: hidden once (`pidge3d`), e.g. on a roof.
+
+Idea list (cross off when used; vary the domain day to day):
+- Trucks around the world: why some countries run very long multi-trailer trucks, why some trucks have the cab over the engine and others a long nose, why some trucks are hand-painted.
+- Engines and fuel: diesel vs electric vs hydrogen trucks; why ships use huge slow engines; why planes carry fuel in the wings.
+- Wheels and brakes: why trucks use air brakes; why big trucks have so many gears.
+- Ships: build a container ship from a raft (raft → sail → steam → containers → giant ship).
+- Planes: build a cargo plane from a paper plane.
+- Trains: build a freight train from a cart on rails.
+- Warehouses: build a robot warehouse from a cave.
+- Cold chain: build a reefer container from a block of ice.
+- Ports: build a crane from a lever.
+- Packaging: build a cardboard box from a leaf.
+
 ## 5. Lo beat log
 
 | Ep | Topic | Lo beat | Pidge | Trend used | Hook type | CTA |
@@ -136,3 +160,4 @@ Rules:
 | EP027 | Holiday delivery capacity (rent trucks incl. moving trucks, driver helpers ~halve some stops, ~100,000 seasonal workers at one carrier, rentals back in January) | The fixer: sprints a parcel to the door as the helper ("NEXT!") | On the rental truck's roof (shot 03) | Seasonal (holiday peak), no meme; tag-a-friend share line again | Strange concrete picture (a moving truck delivering your parcel) | follow card + "DRIVER OR HELPER?" |
 | EP028 | Aircraft de-icing (Frost ≈ sandpaper cuts lift up to 30%; hot orange Type I ~55-80°C; thick green anti-ice coat; holdover clock or re-spray; glycol slush vacuumed at some airports) | The fixer: rides the de-icing bucket and sprays ("MELT IT!") | On the de-icing truck's cab (shot 04) | Seasonal (winter storms + holiday air peak), no meme; tag-a-friend share line (ice-scraper) | Strange concrete picture (a plane getting a hot orange shower at midnight) | follow card + "FLY OR WAIT?" |
 | EP029 | Wooden pallets (stack it so a forklift moves the pile in one lift; one standard size, 48x40 in US, 26-30 per 53-ft trailer; pooling: rent, collect, repair, reissue; ~3.1 billion in US circulation) | The fixer: drives the forklift and lifts the whole pile ("ONE LIFT!") | On the empty-pallet pile (shot 05) | None (deliberate break from holiday framing); tag-a-friend share line | Strange concrete picture (a plain plank under your TV, cereal and gifts) | follow card + "WOOD OR PLASTIC?" |
+| EP030 | Build a truck from a plank (3D; real: 80,000 lb US limit and axle rules spread weight to protect bridges, 18 wheels; diesel ~2,000 lb-ft torque) | Caveman Lo pushes, then rides; flosses at the reactor; robot dance in the rain; spins on the trailer roof | On the steel mill roof (shot 04) | Build-it-from-scratch evolution format (new) | Strange concrete picture (caveman + plank under a volcano, 'BUILD A TRUCK') | follow card + "DIESEL OR ELECTRIC?" |
