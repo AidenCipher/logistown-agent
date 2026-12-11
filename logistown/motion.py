@@ -22,19 +22,32 @@ def _add_sfx(video, cues, seconds):
         os.replace(tmp, video)
 
 FPS = 30
+# software WebGL (SwiftShader) so three.js renders the same on GitHub runners and in the cloud sandbox
+GL_ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
 
 def _page_html(ep):
+    """2D episodes: lib.js + scenes.js on one canvas. 3D episodes (episode.json format "3d"):
+    three.js WebGL canvas #g underneath, lib.js 2D canvas #c on top for the HUD, then lib3d.js."""
+    import json
     lib = (ROOT / "motion" / "lib.js").read_text()
     scenes = (episode_dir(ep) / "scenes.js").read_text()
+    fmt = json.loads((episode_dir(ep) / "episode.json").read_text()).get("format", "code")
+    if fmt == "3d":
+        three = (ROOT / "motion" / "vendor" / "three.min.js").read_text()
+        lib3d = (ROOT / "motion" / "lib3d.js").read_text()
+        return ("<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;background:#000}"
+                "canvas{display:block;position:absolute;left:0;top:0;width:1080px;height:1920px}</style></head><body>"
+                "<canvas id='g' width='1080' height='1920'></canvas><canvas id='c' width='1080' height='1920'></canvas>"
+                "<script>" + three + "</script><script>" + lib + "\n" + lib3d + "\n" + scenes + "</script></body></html>")
     return ("<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;background:#000}"
             "canvas{display:block}</style></head><body><canvas id='c' width='1080' height='1920'></canvas>"
             "<script>" + lib + "\n" + scenes + "</script></body></html>")
 
 async def _launch(p):
     try:
-        return await p.chromium.launch()
+        return await p.chromium.launch(args=GL_ARGS)
     except Exception:
-        return await p.chromium.launch(channel="chrome")   # fall back to the installed Google Chrome
+        return await p.chromium.launch(channel="chrome", args=GL_ARGS)   # fall back to the installed Google Chrome
 
 async def _render_all(ep, jobs, size):
     from playwright.async_api import async_playwright

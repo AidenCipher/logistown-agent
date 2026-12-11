@@ -1,0 +1,19 @@
+{
+ "id": "EP030",
+ "title": "How to build a truck, starting from a plank",
+ "description": "Start with a plank and two wheels, add a motor, then (obviously) a nuclear reactor, an oil rig and a refinery... and keep going until you have a real truck. The real bits: a fully loaded US semi can weigh up to 80,000 pounds, and federal rules tie the weight a truck may carry to how many axles it has and how far apart they are, so the load is spread out and bridges are protected. That's why the classic tractor-trailer has five axles and 18 wheels. And most semis run on diesel, with many big-rig engines making upward of 2,000 lb-ft of torque. (No, you don't need your own reactor.)\n\nSources: US FHWA 'Bridge Formula Weights'; SlashGear 'Why do semi trucks use diesel engines?'.",
+ "tags": ["semi truck", "18 wheeler", "how trucks work", "diesel engine", "trucking", "logistics", "explained"],
+ "publish_at": "2026-12-14T22:30:00+05:30",
+ "instagram_caption": "Step 1: a plank. Step 3: a nuclear reactor, obviously ☢️🚚 How to build a truck from scratch, Logistown style. Tag a friend who'd skip straight to the reactor 😂\n\nSpot Pidge? 🐦 Diesel or electric: which truck wins?\n\n#trucks #18wheeler #logistics #explained",
+ "format": "3d",
+ "lines": [
+  {"shot": "01", "scene": "01", "text": "Step one: a caveman, a plank, and two wheels. Logistics!"},
+  {"shot": "02", "scene": "02", "text": "Pushing is exhausting, so you bolt on a motor!"},
+  {"shot": "03", "scene": "03", "text": "Out of fuel? Easy! Build a nuclear reactor, an oil rig, and a refinery!"},
+  {"shot": "04", "scene": "04", "text": "Rain soaks the cargo? Build a steel mill and roll yourself a box!"},
+  {"shot": "05", "scene": "05", "text": "Now it's eighty thousand pounds on two wheels... the bridge cracks!"},
+  {"shot": "06", "scene": "06", "text": "So add axles! Eighteen wheels spread the weight."},
+  {"shot": "07", "scene": "07", "text": "Swap in a diesel: about two thousand pound-feet of torque!"},
+  {"shot": "08", "scene": "08", "text": "Congratulations... you built a truck! Now, where's that plank?"}
+ ]
+}
