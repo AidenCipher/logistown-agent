@@ -1,0 +1,18 @@
+{
+ "id": "EP029",
+ "title": "Your TV probably rode on this wooden plank",
+ "description": "Boxes in warehouses and trucks often travel on wooden pallets. Stacking boxes on one lets a forklift move the whole pile in one lift; a standard size (48 x 40 inches in the US) means a 53-foot trailer packs about 26 to 30 of them; and pooling companies rent pallets out, collect the empties, repair them and send them back out. An estimated 3.1 billion pallets were in circulation in the US in 2019.\n\nSources: Interlake Mecalux and Mecalux (GMA/American pallet guides); IPP 'Pallet pooling: a step-by-step guide'; BioResources (Virginia Tech pallet industry survey, citing Freedonia).",
+ "tags": ["pallet", "wooden pallet", "forklift", "warehouse", "pallet pooling", "logistics", "explained"],
+ "publish_at": "2026-12-13T22:30:00+05:30",
+ "instagram_caption": "Your TV, your cereal, your gifts... they probably all rode on this wooden plank 🪵📦 Tag a friend who'd carry every box one by one 💪\n\nSpot Pidge? 🐦 Wood or plastic pallet: which wins?\n\n#warehouse #forklift #logistics #explained",
+ "format": "code",
+ "lines": [
+  {"shot": "01", "scene": "01", "text": "Your TV, your cereal, your gifts... they probably rode on this: a wooden pallet!"},
+  {"shot": "02", "scene": "02", "text": "Lo's dock: buried in loose boxes. One by one? All night!"},
+  {"shot": "03", "scene": "03", "text": "Fix one: stack them on a pallet. A forklift lifts the whole pile at once!"},
+  {"shot": "04", "scene": "04", "text": "Fix two: one standard size, so a big trailer packs twenty-six or more!"},
+  {"shot": "05", "scene": "05", "text": "But where do all the empties go?"},
+  {"shot": "06", "scene": "06", "text": "Fix three: rent them! Empties get collected, repaired, and sent back out."},
+  {"shot": "07", "scene": "07", "text": "About three billion pallets in the United States... quietly carrying your next gift!"}
+ ]
+}
