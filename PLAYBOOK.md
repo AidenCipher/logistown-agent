@@ -122,7 +122,21 @@ Rules:
 - Lo: does at least one dance or odd move for no reason (floss at the reactor, robot in the rain, spinning on the trailer roof). Lo's outfit evolves with the era. These beats replace the speech-bubble gags of the 2D era; keep a bubble only for the either/or question.
 - Pidge: hidden once (`pidge3d`), e.g. on a roof.
 
-Idea list (cross off when used; vary the domain day to day):
+India first (owner's instruction, 11 Dec 2026): every episode is set in India with Indian facts, places and units, and uses the India kit (painted trucks, autos, bullock carts, cows on the road, chai stalls, neem trees, marigolds, Lo in a kurta doing bhangra). Humour stays warm and never mocks people, regions, religions or languages. Never draw India's map outline; use schematic layouts with city signs.
+
+India idea list (cross off when used; vary the domain day to day):
+- ~~Build an Indian truck from a bullock cart (Horn OK Please, Golden Quadrilateral, FASTag) — EP031~~
+- Build a freight train from a handcart: Indian Railways' Dedicated Freight Corridors, double-stack container trains.
+- Build Mumbai's dabbawala system from one lunchbox: colour codes, relay by train and bicycle.
+- Build a mango's trip from a tree to a city: ripening, cold storage, mandis (wholesale markets).
+- Build a milk network from one cow: village collection centres, chilling, tankers.
+- Build a port from a fishing jetty: container cranes, India's big container ports.
+- Build a monsoon-proof warehouse from a hut: raised plinths, drainage, tarps.
+- Build a festive-season delivery rush from one parcel: Diwali sales peak, sorting hubs.
+- Build a cold chain for vaccines from an ice box.
+- Build a truck stop (dhaba) network from one chai stall: why highway dhabas matter to drivers.
+
+Older global idea list (use only with an Indian angle):
 - Trucks around the world: why some countries run very long multi-trailer trucks, why some trucks have the cab over the engine and others a long nose, why some trucks are hand-painted.
 - Engines and fuel: diesel vs electric vs hydrogen trucks; why ships use huge slow engines; why planes carry fuel in the wings.
 - Wheels and brakes: why trucks use air brakes; why big trucks have so many gears.
@@ -161,3 +175,4 @@ Idea list (cross off when used; vary the domain day to day):
 | EP028 | Aircraft de-icing (Frost ≈ sandpaper cuts lift up to 30%; hot orange Type I ~55-80°C; thick green anti-ice coat; holdover clock or re-spray; glycol slush vacuumed at some airports) | The fixer: rides the de-icing bucket and sprays ("MELT IT!") | On the de-icing truck's cab (shot 04) | Seasonal (winter storms + holiday air peak), no meme; tag-a-friend share line (ice-scraper) | Strange concrete picture (a plane getting a hot orange shower at midnight) | follow card + "FLY OR WAIT?" |
 | EP029 | Wooden pallets (stack it so a forklift moves the pile in one lift; one standard size, 48x40 in US, 26-30 per 53-ft trailer; pooling: rent, collect, repair, reissue; ~3.1 billion in US circulation) | The fixer: drives the forklift and lifts the whole pile ("ONE LIFT!") | On the empty-pallet pile (shot 05) | None (deliberate break from holiday framing); tag-a-friend share line | Strange concrete picture (a plain plank under your TV, cereal and gifts) | follow card + "WOOD OR PLASTIC?" |
 | EP030 | Build a truck from a plank (3D; real: 80,000 lb US limit and axle rules spread weight to protect bridges, 18 wheels; diesel ~2,000 lb-ft torque) | Caveman Lo pushes, then rides; flosses at the reactor; robot dance in the rain; spins on the trailer roof | On the steel mill roof (shot 04) | Build-it-from-scratch evolution format (new) | Strange concrete picture (caveman + plank under a volcano, 'BUILD A TRUCK') | follow card + "DIESEL OR ELECTRIC?" |
+| EP031 | Build an Indian truck from a bullock cart (real: Horn OK Please asks drivers to honk before overtaking; Golden Quadrilateral 5,846 km Delhi-Kolkata-Chennai-Mumbai; FASTag cut average toll wait 734 s to 47 s) | Kurta Lo; bull puts on sunglasses and goes on holiday; mega-horn parts the traffic; bhangra on the truck roof | On the toll plaza canopy (shot 06) | Build-it-from-scratch, first India episode | Strange concrete picture (bullock cart + 'BUILD A TRUCK') | follow card + "TRUCK OR TRAIN?" |
