@@ -138,7 +138,9 @@ function driveRain(l, t, cx = 0, cz = 0, on = 1) {
     a.set([x, y, z, x - .05, y + .7, z], k * 6); }
   l.geometry.attributes.position.needsUpdate = true; l.visible = on > 0;
 }
-function makeConfetti(parent, n = 80) { const a = []; const cols = ['#e2483d', '#4f8fd9', '#f2c14e', '#8e6bd1', '#2fb39a'];
+// cols: pass MARIGOLD for an Indian festive shower of orange/yellow petals
+const MARIGOLD = ['#f28a2e', '#f2c14e', '#ff9f1c', '#e2483d', '#ffd166'];
+function makeConfetti(parent, n = 80, cols = ['#e2483d', '#4f8fd9', '#f2c14e', '#8e6bd1', '#2fb39a']) { const a = [];
   for (let k = 0; k < n; k++) a.push(put(box3(.16, .02, .1, cols[k % 5], {shadow: false}), 0, -99, 0, parent)); return a; }
 function driveConfetti(pool, t, t0, c = [0, 6, 0], spread = 8) {
   const p = seg(t, t0, t0 + 2.2);
@@ -152,8 +154,8 @@ function driveConfetti(pool, t, t0, c = [0, 6, 0], spread = 8) {
 function lo3d(o = {}) {
   const outfit = o.outfit || 'courier';
   const L = new THREE.Group(), body = group3(L, 0, 0, 0); const rig = {L, body};
-  const suit = outfit === 'hazmat' ? '#f2c14e' : outfit === 'caveman' ? '#a86d3a' : '#f28a2e';
-  const pants = outfit === 'hazmat' ? '#f2c14e' : outfit === 'caveman' ? '#7a4e2d' : '#2b3a67';
+  const suit = outfit === 'hazmat' ? '#f2c14e' : outfit === 'caveman' ? '#a86d3a' : outfit === 'kurta' ? '#7fc8f8' : '#f28a2e';
+  const pants = outfit === 'hazmat' ? '#f2c14e' : outfit === 'caveman' ? '#7a4e2d' : outfit === 'kurta' ? '#f4f1ea' : '#2b3a67';
   const leg = (x) => { const p = group3(body, x, .86, 0); put(cyl3(.1, .09, .78, pants, {outline: .04}), 0, -.39, 0, p);
     put(box3(.2, .14, .32, outfit === 'caveman' ? '#f2c18d' : '#7a4e2d', {outline: .04}), 0, -.8, .05, p); return p; };
   rig.legL = leg(-.13); rig.legR = leg(.13);
@@ -167,7 +169,8 @@ function lo3d(o = {}) {
   [-.1, .11].forEach(x => { put(ball3(.05, '#22313f', {shadow: false}), x, .04, .27, rig.head); put(ball3(.017, '#ffffff', {shadow: false}), x + .015, .06, .315, rig.head); });
   [-.2, .21].forEach(x => put(ball3(.05, '#e99a7a', {shadow: false}), x, -.05, .23, rig.head));
   rig.mouth = put(mesh(new THREE.TorusGeometry(.07, .018, 8, 16, Math.PI), '#7a2d2d', {shadow: false}), 0, -.08, .27, rig.head); rig.mouth.rotation.z = Math.PI;
-  if (outfit === 'courier') { put(mesh(new THREE.SphereGeometry(.31, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), '#2b3a67', {outline: .03}), 0, .05, 0, rig.head);
+  if (outfit === 'kurta') { put(cyl3(.3, .36, .42, '#7fc8f8', {outline: .03}), 0, -.08, 0, rig.torso); [.12, .26, .4].forEach(y => put(ball3(.025, '#f2c14e', {shadow: false}), 0, y + .12, .3, rig.torso)); }
+  if (outfit === 'courier' || outfit === 'kurta') { put(mesh(new THREE.SphereGeometry(.31, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), '#2b3a67', {outline: .03}), 0, .05, 0, rig.head);
     put(box3(.3, .04, .28, '#2b3a67'), 0, .07, .3, rig.head); put(ball3(.05, '#f28a2e'), 0, .36, 0, rig.head); }
   if (outfit === 'caveman') for (let k = 0; k < 9; k++) { const c = cone3(.08, .26, '#3b2a1c'); c.position.set(Math.cos(k * .8) * .2, .24, Math.sin(k * .8) * .18 - .04); c.rotation.set(Math.sin(k) * .5, 0, Math.cos(k) * .5); rig.head.add(c); }
   if (outfit === 'hazmat') { put(mesh(new THREE.SphereGeometry(.38, 24, 16), '#bfe3ff', {opacity: .35, shadow: false}), 0, 0, 0, rig.head); }
@@ -202,6 +205,8 @@ function lo3dPose(L, mode = 'idle', t = 0, o = {}) {
   if (mode === 'flex') { r.armL.rotation.z = -1.5; r.armR.rotation.z = 1.5; r.armL.rotation.y = r.armR.rotation.y = 0; r.body.position.y = Math.abs(sw(3, .04)); }
   if (mode === 'panic') { r.armL.rotation.z = -2.4 + sw(30, .4); r.armR.rotation.z = 2.4 - sw(30, .4); r.body.position.x = sw(40, .03); r.legL.rotation.x = sw(20, .3); r.legR.rotation.x = -sw(20, .3); }
   if (mode === 'sit') { r.legL.rotation.x = r.legR.rotation.x = -1.4; r.body.position.y = -.42; r.armL.rotation.x = r.armR.rotation.x = -1.0; }
+  if (mode === 'bhangra') { const q = s(t * 8), up = Math.abs(q); r.body.position.y = up * .22; r.armL.rotation.z = -2.7 + q * .25; r.armR.rotation.z = 2.7 + q * .25;
+    r.torso.rotation.z = q * .12; r.head.rotation.z = -q * .15; r.legL.rotation.x = q > 0 ? -q * .9 : 0; r.legR.rotation.x = q < 0 ? q * .9 : 0; }
   if (mode === 'point') { r.armR.rotation.x = -1.5; r.armR.rotation.z = .3; r.head.rotation.y = .3; }
   if (o.mouth !== undefined) r.mouth.scale.set(1, o.mouth, 1);
 }
@@ -280,6 +285,123 @@ function bridge3(parent, x, z, o = {}) {
   [-8.5, 8.5].forEach(a => put(box3(1.2, 4, 4.2, '#a89f92', {outline: .02}), a, 2, 0, g));
   g.userData.sag = (a) => halves.forEach(([h, sd]) => h.rotation.z = sd * a);
   return g;
+}
+
+
+// ---------- INDIA kit (from EP031): Indian roads, vehicles and street life ----------
+// palette for hand-painted Indian truck art
+const TRUCK_ART = ['#f28a2e', '#e2483d', '#f2c14e', '#2fb39a', '#4f8fd9', '#8e6bd1', '#1f9d55'];
+function artTexture(base = '#f2c14e', seed = 1, w = 512, h = 256, words = null) {
+  const c2 = document.createElement('canvas'); c2.width = w; c2.height = h; const x = c2.getContext('2d');
+  x.fillStyle = base; x.fillRect(0, 0, w, h);
+  for (let k = 0; k < 6; k++) { x.fillStyle = TRUCK_ART[(k + seed) % 7]; x.fillRect(0, k * h / 6 + h / 14, w, h / 30); }
+  for (let k = 0; k < 9; k++) { const cx = (k + .5) * w / 9, cy = h * (.28 + .44 * ((k + seed) % 2));
+    for (let j = 0; j < 8; j++) { x.fillStyle = TRUCK_ART[(j + k + seed) % 7]; x.beginPath(); x.ellipse(cx + Math.cos(j * .785) * h * .07, cy + Math.sin(j * .785) * h * .07, h * .05, h * .025, j * .785, 0, 7); x.fill(); }
+    x.fillStyle = '#ffffff'; x.beginPath(); x.arc(cx, cy, h * .03, 0, 7); x.fill(); }
+  if (words) { x.fillStyle = 'rgba(255,255,255,.9)'; x.fillRect(w * .06, h * .3, w * .88, h * .4); x.fillStyle = '#e2483d'; x.font = `900 ${h * .2}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(words, w / 2, h / 2 + 3); }
+  const tx = new THREE.CanvasTexture(c2); tx.encoding = THREE.sRGBEncoding; return tx;
+}
+function texMat(tx) { return new THREE.MeshToonMaterial({map: tx, gradientMap: TOON}); }
+function texBox(w, h, d, tx, side = '#f2c14e') { const m = mat(side); const t = texMat(tx);
+  const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [m, m, m, m, t, t]); b.castShadow = b.receiveShadow = true; return b; }   // texture on the ±z faces
+// Indian highway truck: cab-over-engine, hand-painted body, 'HORN OK PLEASE' on the tail board, tassels and a lemon-chilli charm. Faces +x, ~9 m long
+function indiaTruck3(o = {}) {
+  const g = new THREE.Group(), wheels = [];
+  const cab = group3(g, 3.0, 0, 0);
+  const cabTx = artTexture(o.cab || '#f28a2e', 2);
+  const cb = new THREE.Mesh(new THREE.BoxGeometry(1.8, 2.1, 2.4), [mat('#f28a2e'), mat('#f28a2e'), mat('#f28a2e'), mat('#f28a2e'), texMat(cabTx), texMat(cabTx)]); cb.castShadow = true; cb.position.y = 2.15; cab.add(cb);
+  put(box3(.05, .9, 2.0, '#bfe3ff'), .91, 2.65, 0, cab); put(box3(.1, .35, 2.4, '#e2483d'), .92, 3.15, 0, cab);
+  put(box3(.3, .45, 2.5, '#c6ccd2'), 1.0, .95, 0, cab);
+  [-1, 1].forEach(sd => { put(ball3(.16, '#fff6c8', {glow: '#fff6c8'}), .95, 1.35, sd * .9, cab); for (let k = 0; k < 5; k++) put(cone3(.05, .22, '#22313f'), .95, .78, sd * (.35 + k * .12), cab); });
+  const charm = group3(cab, .97, 1.9, 0); put(cyl3(.01, .01, .4, '#22313f'), 0, -.2, 0, charm); put(ball3(.08, '#f2e14e'), 0, -.42, 0, charm); for (let k = 0; k < 3; k++) { const c = cone3(.03, .18, '#1f9d55'); c.position.set(0, -.58 - k * .02, (k - 1) * .05); c.rotation.x = Math.PI; charm.add(c); }
+  const body = group3(g, -1.6, 0, 0);
+  const sideTx = artTexture('#f2c14e', 0, 1024, 256);
+  const bx = new THREE.Mesh(new THREE.BoxGeometry(7.0, 1.6, 2.5), [mat('#e2483d'), mat('#e2483d'), mat('#3d6ea8'), mat('#7a5a3c'), texMat(sideTx), texMat(sideTx)]); bx.castShadow = true; bx.position.y = 2.0; body.add(bx);
+  put(box3(7.0, .25, 2.45, '#4a525a'), 0, 1.1, 0, body);
+  const tail = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), texMat(artTexture('#f2c14e', 3, 512, 256, 'HORN OK PLEASE'))); tail.position.set(-3.51, 2.0, 0); tail.rotation.y = -Math.PI / 2; body.add(tail);
+  if (o.tarp !== false) { const tp = mesh(new THREE.CylinderGeometry(1.25, 1.25, 6.8, 16, 1, false, 0, Math.PI), o.tarp || '#1f9d55', {outline: .01}); tp.rotation.z = Math.PI / 2; tp.rotation.y = 0; tp.position.y = 2.8; tp.scale.set(1, 1, .5); body.add(tp); }
+  for (let k = 0; k < 7; k++) put(cone3(.06, .3, TRUCK_ART[k], {shadow: false}), -3.4 + k * 1.1, 1.0, 1.28, body);
+  const addAxle = (x, dual) => [-1, 1].forEach(sd => { const w = wheel3(.52, dual ? .5 : .3); w.position.set(x, .52, sd * (dual ? 1.0 : 1.1)); g.add(w); wheels.push(w); });
+  addAxle(3.2, false); addAxle(-3.0, true);
+  if (o.fastag) g.userData.tag = put(box3(.02, .18, .3, '#ffffff', {glow: '#4f8fd9', gi: 0}), 3.93, 2.9, .6, g);
+  g.userData.wheels = wheels; g.userData.charm = charm; return g;
+}
+// auto-rickshaw: yellow roof, green body, three wheels. Faces +x
+function autoRickshaw3(o = {}) {
+  const g = new THREE.Group(), body = o.body || '#1f9d55';
+  put(box3(2.2, .9, 1.3, body, {outline: .02}), 0, .85, 0, g);
+  put(box3(1.9, .16, 1.42, '#f2c14e', {outline: .03}), -.15, 2.1, 0, g); put(box3(1.6, .14, 1.3, '#f2c14e'), -.2, 2.22, 0, g);
+  [[.75, .6], [.75, -.6], [-1.0, .6], [-1.0, -.6]].forEach(([a, b]) => put(cyl3(.03, .03, .8, '#22313f'), a, 1.7, b, g));
+  put(box3(.05, .7, 1.1, '#bfe3ff'), 1.05, 1.6, 0, g);
+  const wheels = [put(wheel3(.25, .16), 1.0, .25, 0, g), put(wheel3(.25, .16), -.7, .25, .6, g), put(wheel3(.25, .16), -.7, .25, -.6, g)];
+  g.userData.wheels = wheels; return g;
+}
+// bull (also a cow with o.cow): white, humped, painted horns. Faces +x
+function bull3(o = {}) {
+  const g = new THREE.Group(), col = o.color || '#f4f1ea';
+  const b = put(ball3(.6, col, {outline: .03}), 0, 1.25, 0, g); b.scale.set(1.6, .85, .8);
+  put(ball3(.3, col), -.2, 1.75, 0, g);                                      // hump
+  const head = group3(g, 1.0, 1.45, 0); put(box3(.55, .4, .42, col, {outline: .04}), .15, 0, 0, head);
+  put(box3(.2, .2, .36, '#e9b9a6'), .45, -.1, 0, head);
+  [-1, 1].forEach(sd => { const h = cone3(.06, .4, o.horn || '#f28a2e'); h.position.set(0, .3, sd * .17); h.rotation.x = -sd * .5; head.add(h);
+    put(ball3(.035, '#22313f', {shadow: false}), .3, .08, sd * .19, head); });
+  g.userData.legs = [[.6, .3], [.6, -.3], [-.6, .3], [-.6, -.3]].map(([x, z]) => { const p = group3(g, x, .95, z); put(cyl3(.1, .08, .95, col, {outline: .04}), 0, -.47, 0, p); put(box3(.16, .1, .16, '#5a4632'), 0, -.95, 0, p); return p; });
+  if (o.shades) { const sg = box3(.06, .1, .46, '#22313f'); sg.position.set(.42, .1, 0); head.add(sg); }
+  g.userData.head = head; return g;
+}
+function bullWalk(B, t, speed = 6) { B.userData.legs.forEach((l, k) => l.rotation.z = Math.sin(t * speed + (k % 2 ? Math.PI : 0) + (k > 1 ? Math.PI : 0)) * .35); B.userData.head.rotation.z = Math.sin(t * speed) * .05; }
+// bullock cart: wooden bed, two big spoked wheels, shaft. Bull optional (o.bull). Faces +x
+function bullockCart3(o = {}) {
+  const g = new THREE.Group();
+  put(box3(2.4, .14, 1.5, '#a8754a', {outline: .03}), 0, 1.0, 0, g);
+  [-1, 1].forEach(sd => put(box3(2.4, .3, .06, '#8a5a32'), 0, 1.2, sd * .74, g));
+  const sh = box3(2.2, .1, .1, '#8a5a32'); sh.position.set(1.9, 1.05, 0); g.add(sh);
+  const wheels = [-1, 1].map(sd => { const w = new THREE.Group(), s2 = new THREE.Group(); w.add(s2); w.userData.spin = s2;
+    const rim = mesh(new THREE.TorusGeometry(.75, .07, 8, 24), '#7a5a3c', {outline: .05}); s2.add(rim);
+    for (let k = 0; k < 8; k++) { const sp = box3(.06, 1.5, .06, '#8a5a32'); sp.rotation.z = k * Math.PI / 8; s2.add(sp); }
+    w.position.set(0, .8, sd * .9); g.add(w); return w; });
+  if (o.sack) { const sk = put(ball3(.4, '#e9dcc0', {outline: .04}), -.3, 1.4, 0, g); sk.scale.set(1.2, .8, .9); }
+  if (o.bull) { g.userData.bull = put(bull3({shades: o.shades}), 3.4, 0, 0, g); }
+  g.userData.wheels = wheels; return g;
+}
+function neem3(parent, x, z, s = 1) { const g = group3(parent, x, 0, z); g.scale.setScalar(s);
+  put(cyl3(.2, .3, 2.2, '#6b4f3a'), 0, 1.1, 0, g); [[0, 2.8, 0, 1.3], [.8, 2.5, .3, .9], [-.8, 2.5, -.2, .9], [0, 3.4, .2, .9]].forEach(([a, b, c, r]) => put(ball3(r, '#3f9a4a', {outline: .02, seg: 12}), a, b, c, g)); return g; }
+function hut3(parent, x, z, s = 1, wall = '#e8c9a0') { const g = group3(parent, x, 0, z); g.scale.setScalar(s);
+  put(box3(2.6, 1.8, 2.2, wall, {outline: .015}), 0, .9, 0, g); const roof = cone3(2.2, 1.3, '#b5532f', {seg: 4, outline: .015}); roof.position.y = 2.45; roof.rotation.y = Math.PI / 4; g.add(roof);
+  put(box3(.05, 1.1, .7, '#7a5a3c'), 1.31, .55, 0, g); return g; }
+// colourful city block: shop houses with balconies, plain signboards (no brands) and overhead wires
+function cityBlock3(parent, x, z, n = 4, rotY = 0) { const g = group3(parent, x, 0, z); g.rotation.y = rotY;
+  const walls = ['#f6c6a8', '#a8d8c8', '#f7e0a3', '#c9b8e8', '#f5a3a3', '#bfe0f5'], signs = ['CHAI', 'KIRANA', 'TAILOR', 'SWEETS', 'MOBILE', 'HARDWARE'];
+  for (let k = 0; k < n; k++) { const h = 6 + (k * 7 % 4), bx = (k - (n - 1) / 2) * 4.2;
+    put(box3(4.0, h, 3.5, walls[k % 6], {outline: .01}), bx, h / 2, 0, g);
+    for (let f = 1; f < h / 3; f++) put(box3(3.0, .12, .8, '#8b939b'), bx, f * 3, 1.9, g);
+    const sp = new THREE.Mesh(new THREE.PlaneGeometry(3.4, .8), new THREE.MeshBasicMaterial({map: textTexture(signs[k % 6], '#ffffff', ['#e2483d', '#1f9d55', '#4f8fd9', '#8e6bd1'][k % 4], 680, 160)}));
+    sp.position.set(bx, 2.6, 1.77); g.add(sp); }
+  return g; }
+function wires3(parent, x0, x1, y, z) { for (let k = 0; k < 3; k++) { const w = cyl3(.015, .015, x1 - x0, '#22313f', {shadow: false}); w.rotation.z = Math.PI / 2; w.position.set((x0 + x1) / 2, y + k * .25, z); parent.add(w); } }
+// green highway sign (white text), e.g. sign3(root, 'DELHI 120 KM', x, z)
+function sign3(parent, text, x, z, rotY = 0, col = '#1f7a4a') { const g = group3(parent, x, 0, z); g.rotation.y = rotY;
+  [-1.6, 1.6].forEach(a => put(cyl3(.08, .08, 4.4, '#8b939b'), a, 2.2, 0, g));
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.2), new THREE.MeshBasicMaterial({map: textTexture(text, '#ffffff', col, 1024, 260)})); p.position.set(0, 4.0, .05); g.add(p);
+  return g; }
+// toll plaza: canopy + booths + barrier arms (userData.arms[k].rotation.z lifts them)
+function tollPlaza3(parent, x, z, lanes = 3) { const g = group3(parent, x, 0, z), arms = [];
+  put(box3(5, .5, lanes * 4.2 + 1, '#f4f6f8', {outline: .01}), 0, 6.2, 0, g);
+  const tp = new THREE.Mesh(new THREE.PlaneGeometry(lanes * 4, .5), new THREE.MeshBasicMaterial({map: textTexture('TOLL PLAZA', '#ffffff', '#2b3a67', 1024, 128)})); tp.position.set(2.52, 6.2, 0); tp.rotation.y = Math.PI / 2; g.add(tp);
+  for (let k = 0; k <= lanes; k++) { const lz = (k - lanes / 2) * 4.2; put(box3(1.6, 2.6, 1.1, '#e8eef2', {outline: .015}), 0, 1.3, lz, g); put(box3(1.7, .2, 1.2, '#e2483d'), 0, 2.7, lz, g);
+    put(cyl3(.12, .12, 6, '#c6ccd2'), 0, 3, lz, g);
+    if (k < lanes) { const a = group3(g, .9, 1.1, lz + .6); const bar = box3(.12, .12, 3.2, '#ffffff'); bar.position.z = 1.6; a.add(bar);
+      for (let j = 0; j < 4; j++) put(box3(.13, .13, .35, '#e2483d'), 0, 0, .3 + j * .8, a); arms.push(a); } }
+  g.userData.arms = arms; return g; }
+function envIndia(root, kind = 'village') {
+  if (kind === 'village') { sky3('#ffcf8a', '#fff1d6'); ground3(root, '#d9b37a');
+    [[-9, -9], [10, -12], [-17, -4], [16, -3], [2, -24]].forEach(([x, z], k) => neem3(root, x, z, 1 + (k % 2) * .3));
+    hut3(root, -6, -14, 1.2); hut3(root, 7, -18, 1.1, '#f1d7b0'); cloud3(root, 9, 17, -40, 1.6); }
+  if (kind === 'city') { sky3('#9fd8ff', '#fff3dc'); ground3(root, '#c9b48e'); road3(root, 300, 10, 0, 0, Math.PI / 2);
+    cityBlock3(root, -2, -10, 6); cityBlock3(root, 4, 12, 5, Math.PI); wires3(root, -14, 14, 6.5, -7.5); }
+  if (kind === 'highway') { sky3('#8fd3ff', '#fff3dc'); ground3(root, '#b9c97a'); road3(root, 400, 9, 0, 0, Math.PI / 2);
+    for (let k = -8; k < 9; k++) put(box3(1.8, .3, .4, k % 2 ? '#22313f' : '#f2c14e', {shadow: false}), k * 2, .15, 5, root);
+    [[-14, -10], [12, -12], [-24, -6], [26, -8], [0, -22]].forEach(([x, z], k) => neem3(root, x, z, 1.1)); }
 }
 
 // ---------- scene registry (shares SCENES/CUES with lib.js) ----------
