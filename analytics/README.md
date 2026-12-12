@@ -1,4 +1,4 @@
-# Logistown analytics, pulled 2026-12-11 19:32 UTC
+# Logistown analytics, pulled 2026-12-12 18:11 UTC
 
 **Errors:** Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
 
@@ -6,12 +6,13 @@
 
 | Published | Title | Views | Avg % viewed | Avg view (s) | Likes | Shares | Subs |
 |---|---|---|---|---|---|---|---|
-| 2026-12-08 | Christmas is the 25th. Why ship by the 17th? #shor | 35 | 61% | 16 | 3 | 0 | 0 |
-| 2026-12-07 | This Christmas tree was cut a month ago. Why isn't | 1054 | 77% | 18 | 8 | 0 | 1 |
-| 2026-12-05 | There's cargo under your plane seat #shorts | 1075 | 69% | 17 | 7 | 0 | 0 |
+| 2026-12-09 | Why your Christmas gift was at sea in August #shor | 131 | 44% | 12 | 2 | 0 | 0 |
+| 2026-12-08 | Christmas is the 25th. Why ship by the 17th? #shor | 50 | 60% | 16 | 3 | 0 | 0 |
+| 2026-12-07 | This Christmas tree was cut a month ago. Why isn't | 1049 | 77% | 18 | 8 | 0 | 1 |
+| 2026-12-05 | There's cargo under your plane seat #shorts | 1076 | 69% | 17 | 7 | 0 | 0 |
 | 2026-12-04 | Bananas cross oceans green, on purpose #shorts | 1246 | 73% | 21 | 12 | 0 | 0 |
 | 2026-12-03 | Why trucks drive home empty (and how to stop it) # | 1100 | 67% | 22 | 19 | 0 | 0 |
-| 2026-12-02 | Why this warehouse puts socks next to TVs #shorts | 66 | 81% | 20 | 0 | 0 | 1 |
+| 2026-12-02 | Why this warehouse puts socks next to TVs #shorts | 67 | 81% | 20 | 0 | 0 | 1 |
 | 2026-12-01 | Why a huge box for a tiny thing costs more #shorts | 8 | 133% | 38 | 0 | 0 | 0 |
 | 2026-11-30 | Why flowers fly but sofas sail #shorts | 12 | 100% | 31 | 0 | 0 | 0 |
 | 2026-11-28 | The boring metal box that made everything cheaper | 81 | 57% | 23 | 1 | 0 | 0 |
