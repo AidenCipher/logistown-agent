@@ -393,6 +393,101 @@ function tollPlaza3(parent, x, z, lanes = 3) { const g = group3(parent, x, 0, z)
     if (k < lanes) { const a = group3(g, .9, 1.1, lz + .6); const bar = box3(.12, .12, 3.2, '#ffffff'); bar.position.z = 1.6; a.add(bar);
       for (let j = 0; j < 4; j++) put(box3(.13, .13, .35, '#e2483d'), 0, 0, .3 + j * .8, a); arms.push(a); } }
   g.userData.arms = arms; return g; }
+// ---------- INDIA RAIL kit (from EP032): broad-gauge track, handcart, steam + electric locos, wagons, double-stack, overhead wires ----------
+// All rolling stock faces +x and sits on track3 (rails at z = ±GAUGE/2, rail top y = RAIL_Y). userData.wheels for spinWheel; userData.len = length in m.
+const GAUGE = 1.676, RAIL_Y = .32;   // Indian broad gauge (1,676 mm)
+function track3(parent, len = 200, x = 0, z = 0, o = {}) {
+  const g = group3(parent, x, 0, z);
+  put(box3(len, .18, 3.4, o.ballast || '#a89f92', {shadow: false}), 0, .09, 0, g);
+  for (let k = -len / 2; k < len / 2; k += .9) put(box3(.25, .1, 2.5, '#6b5a4a', {shadow: false}), k, .22, 0, g);
+  [-1, 1].forEach(sd => put(box3(len, .1, .1, '#c6ccd2', {shadow: false}), 0, .28, sd * GAUGE / 2, g));
+  return g;
+}
+const _railWheel = (g, x, wheels, r = .45) => [-1, 1].forEach(sd => { const w = wheel3(r, .14, '#5b636b', '#8b939b'); w.position.set(x, RAIL_Y + r, sd * GAUGE / 2); g.add(w); wheels.push(w); });
+// wooden handcart (platform trolley) on four small steel wheels, with a sack and a crate
+function handcart3(o = {}) {
+  const g = new THREE.Group(), wheels = [];
+  put(box3(2.4, .16, 2.0, '#a8754a', {outline: .03}), 0, RAIL_Y + .62, 0, g);
+  [-1, 1].forEach(sd => put(box3(2.4, .26, .06, '#8a5a32'), 0, RAIL_Y + .82, sd * .97, g));
+  const pole = box3(.08, .6, .08, '#8a5a32'); pole.position.set(-1.25, RAIL_Y + .95, 0); g.add(pole); put(box3(.08, .08, 1.4, '#8a5a32'), -1.25, RAIL_Y + 1.25, 0, g);
+  [.8, -.8].forEach(x => _railWheel(g, x, wheels, .28));
+  if (o.load !== false) { const sk = put(ball3(.38, '#e9dcc0', {outline: .04}), .4, RAIL_Y + 1.0, .2, g); sk.scale.set(1.2, .8, .9); put(crate3(.6), -.4, RAIL_Y + .7, -.3, g); }
+  g.userData.wheels = wheels; g.userData.len = 2.4; return g;
+}
+// steam loco: black boiler, red chimney, cab, cow-catcher, big red driving wheels. userData.chimney = world-ish offset for puffs
+function steamLoco3() {
+  const g = new THREE.Group(), wheels = [];
+  const b = cyl3(.85, .85, 4.2, '#2a2f36', {outline: .02}); b.rotation.z = Math.PI / 2; b.position.set(.6, RAIL_Y + 1.9, 0); g.add(b);
+  put(cyl3(.88, .88, .25, '#e2483d'), .6, RAIL_Y + 1.9, 0, g).rotation.z = Math.PI / 2;
+  put(cyl3(.25, .35, 1.0, '#e2483d', {outline: .04}), 2.1, RAIL_Y + 3.0, 0, g); put(ball3(.35, '#f2c14e', {outline: .04}), .9, RAIL_Y + 2.8, 0, g);
+  put(box3(1.8, 2.3, 2.3, '#e2483d', {outline: .015}), -2.2, RAIL_Y + 2.1, 0, g); put(box3(2.0, .2, 2.5, '#2a2f36'), -2.2, RAIL_Y + 3.3, 0, g);
+  put(box3(.05, .7, 1.6, '#bfe3ff'), -1.29, RAIL_Y + 2.5, 0, g);
+  put(box3(5.6, .3, 2.2, '#22313f'), 0, RAIL_Y + .85, 0, g);
+  const cc = cone3(.9, .9, '#c6ccd2', {seg: 4}); cc.rotation.z = -Math.PI / 2; cc.position.set(3.0, RAIL_Y + .6, 0); g.add(cc);
+  [1.6, .1, -1.4].forEach(x => [-1, 1].forEach(sd => { const w = wheel3(.6, .14, '#e2483d', '#f2c14e'); w.position.set(x, RAIL_Y + .6, sd * GAUGE / 2); g.add(w); wheels.push(w); }));
+  put(box3(3.4, .1, .1, '#c6ccd2'), .1, RAIL_Y + .6, GAUGE / 2 + .12, g);
+  g.userData.wheels = wheels; g.userData.len = 6.2; g.userData.chimney = [2.1, RAIL_Y + 3.6, 0]; return g;
+}
+// electric loco: boxy red-and-cream body, two cabs, roof pantograph (userData.panto: scale.y 0..1 = lowered..raised)
+function elecLoco3(o = {}) {
+  const g = new THREE.Group(), wheels = [], col = o.color || '#e2483d';
+  put(box3(9, 2.6, 2.9, col, {outline: .012}), 0, RAIL_Y + 2.3, 0, g); put(box3(9.02, .35, 2.92, '#f4f1ea'), 0, RAIL_Y + 1.6, 0, g);
+  [-1, 1].forEach(sd => { put(box3(.05, .9, 2.2, '#bfe3ff'), sd * 4.51, RAIL_Y + 2.9, 0, g); put(ball3(.14, '#fff6c8', {glow: '#fff6c8'}), sd * 4.52, RAIL_Y + 1.7, .9, g); put(ball3(.14, '#fff6c8', {glow: '#fff6c8'}), sd * 4.52, RAIL_Y + 1.7, -.9, g); });
+  put(box3(8.6, .3, 2.6, '#5b636b'), 0, RAIL_Y + 3.75, 0, g);
+  const panto = group3(g, 1.6, RAIL_Y + 3.9, 0); const arm = box3(.08, 1.6, .08, '#22313f'); arm.position.y = .8; arm.rotation.z = .5; panto.add(arm);
+  put(box3(.12, .06, 1.6, '#22313f'), .4, 1.55, 0, panto); g.userData.panto = panto;
+  put(box3(9, .4, 2.4, '#22313f'), 0, RAIL_Y + .85, 0, g);
+  [3.2, 2.1, -2.1, -3.2].forEach(x => _railWheel(g, x, wheels, .5));
+  if (o.label) { const p = new THREE.Mesh(new THREE.PlaneGeometry(4, .7), new THREE.MeshBasicMaterial({map: textTexture(o.label, '#ffffff', null, 1024, 180), transparent: true})); p.position.set(0, RAIL_Y + 2.6, 1.46); g.add(p); }
+  g.userData.wheels = wheels; g.userData.len = 9; return g;
+}
+// shipping container (no brands): len 6 (20 ft) or 12 (40 ft) m, ribbed sides
+function container3(col = '#4f8fd9', len = 6, ribs = true) {
+  const g = new THREE.Group(); put(box3(len, 2.55, 2.44, col, {outline: .012}), 0, 1.28, 0, g);
+  if (ribs) for (let k = -len / 2 + .5; k < len / 2; k += .7) [-1, 1].forEach(sd => put(box3(.08, 2.3, .04, '#22313f', {shadow: false, opacity: .18}), k, 1.28, sd * 1.23, g));
+  return g;
+}
+const CONT_COLS = ['#4f8fd9', '#e2483d', '#2fb39a', '#f28a2e', '#8e6bd1', '#f2c14e', '#1f9d55'];
+// freight wagon: o.kind 'open' (box wagon with coal/stone), 'flat' (container flat: o.stack 0/1/2 containers high, 12 m)
+function wagon3(o = {}) {
+  const g = new THREE.Group(), wheels = [], len = o.len || 12, k0 = o.seed || 0;
+  put(box3(len, .35, 2.4, '#5b636b', {outline: .015}), 0, RAIL_Y + 1.0, 0, g);
+  if (o.kind === 'open') { put(box3(len, 1.8, 2.9, o.color || '#8a5a32', {outline: .012}), 0, RAIL_Y + 2.05, 0, g); put(box3(len - .3, .3, 2.6, '#2a2f36'), 0, RAIL_Y + 2.85, 0, g); }
+  const stack = o.stack ?? 0, conts = [];
+  for (let s = 0; s < stack; s++) { const c = put(container3(CONT_COLS[(k0 * 2 + s) % 7], len - .4, o.ribs !== false), 0, RAIL_Y + 1.18 + s * 2.6, 0, g); conts.push(c); }
+  [len / 2 - 1.4, len / 2 - 2.4, -len / 2 + 2.4, -len / 2 + 1.4].forEach(x => _railWheel(g, x, wheels, .42));
+  g.userData.wheels = wheels; g.userData.len = len; g.userData.conts = conts; return g;
+}
+// blue passenger coach (generic), 12 m
+function coach3(col = '#3d6ea8') {
+  const g = new THREE.Group(), wheels = [];
+  put(box3(12, 2.8, 2.9, col, {outline: .012}), 0, RAIL_Y + 2.4, 0, g); put(box3(12.02, .3, 2.92, '#f4f1ea'), 0, RAIL_Y + 2.9, 0, g);
+  for (let k = -5; k <= 5; k += 1.1) [-1, 1].forEach(sd => put(box3(.7, .6, .04, '#bfe3ff', {shadow: false}), k, RAIL_Y + 2.45, sd * 1.46, g));
+  put(box3(12, .4, 2.4, '#22313f'), 0, RAIL_Y + .85, 0, g);
+  [4.6, 3.6, -3.6, -4.6].forEach(x => _railWheel(g, x, wheels, .42));
+  g.userData.wheels = wheels; g.userData.len = 12; return g;
+}
+// a train: loco + n wagons, couplings 0.6 m. Returns group with userData.cars [{obj, x}], userData.len
+function train3(parent, loco, cars, x = 0, z = 0) {
+  const g = group3(parent, x, 0, z); let cx = loco.userData.len / 2; const list = [];
+  [loco, ...cars].forEach(c => { const L = c.userData.len; c.position.x = cx - L / 2; g.add(c); list.push(c); cx -= L + .6; });
+  g.userData.cars = list; g.userData.len = loco.userData.len / 2 - cx; return g;   // front of loco at x = +len0/2
+}
+const spinTrain = (tr, dist) => tr.userData.cars.forEach(c => c.userData.wheels.forEach(w => spinWheel(w, dist / .45)));
+// overhead-wire mast (OHE): pole + cantilever arm + contact wire along x at height h (wire is drawn by wire3 once per scene)
+function mast3(parent, x, z, h = 6.2, side = 1) {
+  const g = group3(parent, x, 0, z); put(cyl3(.14, .18, h + .8, '#8b939b', {outline: .03}), 0, (h + .8) / 2, 0, g);
+  const a = box3(.12, .12, Math.abs(side) * 2.6, '#8b939b'); a.position.set(0, h + .3, -side * 1.3); g.add(a); return g;
+}
+function wire3(parent, x0, x1, y, z = 0) { const w = cyl3(.025, .025, x1 - x0, '#22313f', {shadow: false}); w.rotation.z = Math.PI / 2; w.position.set((x0 + x1) / 2, y, z); parent.add(w); return w; }
+// joke rocket (never a real fact): body + nose + fins + glowing flame (userData.flame scale.y = thrust)
+function rocket3(col = '#f4f1ea') {
+  const g = new THREE.Group(); const b = cyl3(.55, .55, 3.2, col, {outline: .03}); b.rotation.z = -Math.PI / 2; g.add(b);
+  const n = cone3(.55, 1.2, '#e2483d', {outline: .03}); n.rotation.z = -Math.PI / 2; n.position.x = 2.2; g.add(n);
+  [0, 1, 2, 3].forEach(k => { const f = box3(.9, .06, .7, '#e2483d'); f.position.set(-1.3, Math.cos(k * Math.PI / 2) * .6, Math.sin(k * Math.PI / 2) * .6); f.rotation.x = k * Math.PI / 2; g.add(f); });
+  const fl = cone3(.5, 2.2, '#f28a2e', {glow: '#f28a2e', gi: 1.3, shadow: false}); fl.rotation.z = Math.PI / 2; fl.position.x = -2.7; const fg = group3(g, 0, 0, 0); fg.add(fl); g.userData.flame = fg;
+  return g;
+}
 function envIndia(root, kind = 'village') {
   if (kind === 'village') { sky3('#ffcf8a', '#fff1d6'); ground3(root, '#d9b37a');
     [[-9, -9], [10, -12], [-17, -4], [16, -3], [2, -24]].forEach(([x, z], k) => neem3(root, x, z, 1 + (k % 2) * .3));

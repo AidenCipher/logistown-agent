@@ -1,0 +1,59 @@
+{
+ "id": "EP032",
+ "title": "How to build an Indian freight train, starting from a handcart",
+ "description": "Start with a handcart on two rails, bolt on a steam engine, strap on (obviously) a rocket that runs off without the cargo... and you end up with a real Indian freight train. The real bits: India's Dedicated Freight Corridors are freight-only tracks running 2,843 km (Western 1,506 km, Eastern 1,337 km), so goods trains no longer wait for passenger trains; double-stack container trains run under overhead electric wires raised to about 7.45 m; and one 1.5 km double-stack train can carry about as much as 270 trucks. The rocket is a joke.\n\nSources: trak.in 'India completes 2,843-km Dedicated Freight Corridor network' (Sept 2026); India Shipping News 'Indian Railway creates history with electric double stack container trains' (June 2026); Business Standard on the first double-stack long-haul container train (Jan 2021).",
+ "tags": [
+  "indian railways",
+  "freight train",
+  "dedicated freight corridor",
+  "double stack container train",
+  "goods train",
+  "logistics",
+  "explained"
+ ],
+ "publish_at": "2026-12-16T22:30:00+05:30",
+ "instagram_caption": "Step 1: a handcart. Step 3: a rocket, obviously 🚀🚂 How to build an Indian freight train, Logistown style. Tag a friend who'd skip straight to the rocket 😂\n\nSpot Pidge? 🐦 Steam or electric: which train would you drive?\n\n#indianrailways #freighttrain #logistics #india",
+ "format": "3d",
+ "lines": [
+  {
+   "shot": "01",
+   "scene": "01",
+   "text": "Step one: a handcart, two rails, and one sweaty Lo!"
+  },
+  {
+   "shot": "02",
+   "scene": "02",
+   "text": "Too slow? Bolt on a steam engine... and shovel coal!"
+  },
+  {
+   "shot": "03",
+   "scene": "03",
+   "text": "Still slow? Strap on a rocket! Whoa... it left the cargo!"
+  },
+  {
+   "shot": "04",
+   "scene": "04",
+   "text": "No rocket. An electric engine, and a long line of wagons!"
+  },
+  {
+   "shot": "05",
+   "scene": "05",
+   "text": "Passenger trains in the way? Lay freight-only tracks: over two thousand eight hundred kilometres!"
+  },
+  {
+   "shot": "06",
+   "scene": "06",
+   "text": "More boxes? Stack them two high... and raise the wires above seven metres!"
+  },
+  {
+   "shot": "07",
+   "scene": "07",
+   "text": "And one long double-stack train carries about two hundred seventy trucks' worth!"
+  },
+  {
+   "shot": "08",
+   "scene": "08",
+   "text": "You built a freight train! Now... where's that handcart?"
+  }
+ ]
+}
