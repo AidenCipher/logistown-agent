@@ -499,6 +499,87 @@ function envIndia(root, kind = 'village') {
     [[-14, -10], [12, -12], [-24, -6], [26, -8], [0, -22]].forEach(([x, z], k) => neem3(root, x, z, 1.1)); }
 }
 
+// ---------- INDIA PORT kit (from EP033): Kerala coast, sea, fishing boat, jetty, breakwater, quay crane, container ship, joke sea monster ----------
+// Sea surface is y = 0. coast3 puts land behind z = zEdge (top at y = .6) and sea in front (+z). Boats and ships face +x.
+function sea3(parent, col = '#2f8fd0', size = 600) {
+  const g = mesh(new THREE.PlaneGeometry(size, size), col, {shadow: false}); g.rotation.x = -Math.PI / 2; parent.add(g); const crests = [];
+  for (let k = 0; k < 46; k++) { const c = put(box3(1.6 + rand(k) * 1.6, .05, .16, '#d8f1ff', {shadow: false}), (rand(k + 1) - .5) * 90, .03, rand(k + 2) * 70 - 4, parent); crests.push(c); }
+  g.userData.crests = crests; return g;
+}
+function driveSea(sea, t) { sea.userData.crests.forEach((c, k) => { c.scale.x = Math.max(.05, .55 + .45 * Math.sin(t * 2.2 + k * 1.7)); }); }
+function coast3(parent, zEdge = -3, kind = 'beach') {
+  const b = box3(400, 3, 200, kind === 'quay' ? '#c9c4b8' : '#e3c58f', {shadow: false}); b.position.set(0, -.9, zEdge - 100); parent.add(b);
+  if (kind === 'quay') { put(box3(400, .06, .45, '#f2c14e', {shadow: false}), 0, .62, zEdge - .4, parent); put(box3(400, 1.4, .3, '#8b939b', {shadow: false}), 0, -.1, zEdge + .05, parent); }
+  return b;
+}
+// Kerala-style wooden fishing boat: pointed, upturned ends, painted stripe. ~5.6 m
+function fishBoat3(o = {}) {
+  const g = new THREE.Group(), col = o.color || '#2fb39a', body = group3(g, 0, .35, 0);
+  put(box3(4.0, .8, 1.4, col, {outline: .02}), 0, .2, 0, body); put(box3(4.02, .16, 1.42, '#f2c14e', {shadow: false}), 0, .48, 0, body);
+  put(box3(3.6, .08, 1.1, '#8a5a32'), 0, .57, 0, body);
+  [-1, 1].forEach(sd => { const tip = cone3(.72, 1.5, col, {seg: 4, outline: .02}); tip.rotation.z = -sd * Math.PI / 2 + sd * .25; tip.rotation.x = Math.PI / 4; tip.scale.set(1, 1, .7); tip.position.set(sd * 2.6, .42, 0); body.add(tip); });
+  g.userData.body = body; return g;
+}
+// wooden jetty running along z (from z0 out to z1) at x, deck top ~ y + .09
+function jetty3(parent, x, z0, z1, w = 2.4, y = 1.1) {
+  const g = group3(parent, x, 0, 0), L = z1 - z0, zc = (z0 + z1) / 2;
+  put(box3(w, .18, L, '#a8754a', {outline: .02}), 0, y, zc, g);
+  for (let z = z0 + .5; z < z1; z += 2.2) [-1, 1].forEach(sd => put(cyl3(.12, .12, y + 2, '#7a5a3c'), sd * (w / 2 - .1), y / 2 - 1, z, g));
+  for (let z = z0; z < z1; z += .7) put(box3(w + .02, .19, .04, '#8a5a32', {shadow: false}), 0, y + .005, z, g);
+  return g;
+}
+// breakwater: a line of big rocks along x at z (userData.rocks for drop-in animation)
+function breakwater3(parent, x0, x1, z, n = 18, s = 1) { const g = group3(parent, 0, 0, 0), rocks = [];
+  for (let k = 0; k < n; k++) rocks.push(rock3(g, lerp(x0, x1, k / (n - 1)), z + (rand(k) - .5) * 1.2, (1.1 + rand(k + 4) * .5) * s, k % 3 ? '#9aa1a8' : '#868d95'));
+  g.userData.rocks = rocks; return g; }
+// ship-to-shore quay crane: legs on the quay, boom out over the water along +z. craneHang(c, z, drop) moves trolley + spreader
+function quayCrane3(parent, x, z, s = 1, col = '#e2483d') {
+  const g = group3(parent, x, 0, z); g.scale.setScalar(s);
+  [[-2.6, -3], [2.6, -3], [-2.6, 3], [2.6, 3]].forEach(([a, b]) => put(box3(.5, 14, .5, col, {outline: .02}), a, 7, b, g));
+  [-3, 3].forEach(b => put(box3(5.7, .6, .6, col), 0, 3, b, g)); [-2.6, 2.6].forEach(a => put(box3(.6, .7, 7, col), a, 14, 0, g));
+  const boom = group3(g, 0, 15, 0); put(box3(1.6, .8, 32, col, {outline: .015}), 0, 0, 7, boom);
+  put(box3(2.4, 1.6, 2.4, '#f4f1ea', {outline: .02}), 0, -1.2, -3, boom); put(box3(.5, 6, .5, col), 0, 3, -1.5, boom);
+  [-1, 1].forEach(sd => { const st = cyl3(.06, .06, 13, '#22313f', {shadow: false}); st.position.set(sd * .6, 3, 5); st.rotation.x = 1.1; boom.add(st); });
+  const trolley = group3(boom, 0, -.6, 12); put(box3(1.4, .5, 1.4, '#22313f'), 0, 0, 0, trolley);
+  const cable = put(cyl3(.04, .04, 1, '#22313f', {shadow: false}), 0, -.5, 0, trolley);
+  const spreader = group3(trolley, 0, -6, 0); put(box3(6.2, .25, .5, '#f2c14e', {outline: .04}), 0, 0, 0, spreader);
+  g.userData = {boom, trolley, cable, spreader}; craneHang(g, 12, 6); return g;
+}
+function craneHang(c, z, drop) { const u = c.userData; u.trolley.position.z = z; u.spreader.position.y = -drop; u.cable.scale.y = Math.max(.01, drop); u.cable.position.y = -drop / 2; }
+function hullGeo(L, B, h) { const s = new THREE.Shape(); s.moveTo(-L / 2, -B / 2); s.lineTo(L / 2 - B, -B / 2); s.quadraticCurveTo(L / 2, -B / 2, L / 2 + B * .35, 0);
+  s.quadraticCurveTo(L / 2, B / 2, L / 2 - B, B / 2); s.lineTo(-L / 2, B / 2); s.closePath();
+  const geo = new THREE.ExtrudeGeometry(s, {depth: h, bevelEnabled: false}); geo.rotateX(-Math.PI / 2); return geo; }
+// container ship (no brands): hull with red bottom paint, rows of 6 m containers, white bridge at the stern. y = 0 is the waterline; o.draft below it
+function containerShip3(o = {}) {
+  const g = new THREE.Group(), L = o.len || 40, B = o.beam || 7, h = o.h || 6, dr = o.draft || 2.5, st = o.stack ?? 2, conts = [];
+  const hull = mesh(hullGeo(L, B, h), o.color || '#2b3a67', {outline: .008}); hull.position.y = -dr; g.add(hull);
+  const red = mesh(hullGeo(L + .04, B + .04, dr * .8), '#c0392b', {shadow: false}); red.position.y = -dr - .01; g.add(red);
+  const top = h - dr, across = Math.max(1, Math.floor(B / 2.6));
+  for (let x = -L / 2 + 8.5, k = 0; x < L / 2 - B * .8; x += 6.4) for (let j = 0; j < across; j++) for (let s = 0; s < st; s++, k++)
+    conts.push(put(container3(CONT_COLS[(k * 3 + j) % 7], 6, false), x, top + s * 2.55, (j - (across - 1) / 2) * 2.5, g));
+  put(box3(4, 6, B - 1, '#f4f1ea', {outline: .015}), -L / 2 + 3, top + 3, 0, g); put(box3(4.4, .3, B + .6, '#f4f1ea'), -L / 2 + 3.4, top + 5.4, 0, g);
+  for (let k = -1; k <= 1; k++) put(box3(.05, .6, 1.2, '#bfe3ff', {shadow: false}), -L / 2 + 5.03, top + 4.6, k * 1.6, g);
+  put(cyl3(.6, .7, 2.2, '#e2483d', {outline: .03}), -L / 2 + 2, top + 7, 0, g);
+  g.userData = {conts, top, len: L}; return g;
+}
+// joke sea monster (never a real fact): three humps, a long neck, a friendly head. userData.neck (bend with rotation.z/x), userData.head
+function seaMonster3(o = {}) {
+  const g = new THREE.Group(), col = o.color || '#3fbf7f';
+  for (let k = 0; k < 3; k++) put(mesh(new THREE.TorusGeometry(1.2 - k * .15, .55 - k * .06, 10, 20, Math.PI), col, {outline: .02}), -3.2 - k * 2.8, 0, 0, g);
+  const neck = group3(g, 0, -1, 0); put(cyl3(.6, .85, 7, col, {outline: .02}), 0, 3.5, 0, neck);
+  const head = group3(neck, 0, 7.4, .2); put(ball3(1.15, col, {outline: .03}), 0, 0, 0, head); const sn = put(ball3(.8, col), 0, -.35, 1.0, head); sn.scale.set(1.15, .7, 1);
+  [-1, 1].forEach(sd => { put(ball3(.34, '#ffffff', {outline: .05}), sd * .5, .5, .85, head); put(ball3(.16, '#22313f', {shadow: false}), sd * .5, .52, 1.17, head);
+    put(ball3(.07, '#1d2733', {shadow: false}), sd * .25, -.3, 1.78, head); const sp = cone3(.22, .7, '#f2c14e'); sp.position.set(sd * .45, 1.15, -.2); head.add(sp); });
+  for (let k = 0; k < 4; k++) { const sp = cone3(.25, .6, '#f2c14e'); sp.position.set(0, 1.5 + k * 1.4, -.65); sp.rotation.x = -.6; neck.add(sp); }
+  g.userData = {neck, head}; return g;
+}
+function envPort(root, kind = 'village') {
+  sky3('#8fd3ff', '#fff3dc'); const sea = sea3(root); coast3(root, -3, kind === 'port' ? 'quay' : 'beach');
+  [[-14, -8], [-8, -13], [11, -9], [18, -14], [3, -19], [-23, -16], [26, -10]].forEach(([x, z], k) => palm3(root, x, z, 1.3 + (k % 2) * .3));
+  if (kind === 'village') { hut3(root, -4.5, -10, 1.1, '#f1d7b0'); hut3(root, 6.5, -15, 1.0); }
+  return sea;
+}
+
 // ---------- scene registry (shares SCENES/CUES with lib.js) ----------
 const SETUP3 = {}; let CUR3 = null, REFS3 = null;
 function SCENE3(id, natural, setup, draw) { SETUP3[id] = setup; SCENES[id] = {natural, draw}; }
