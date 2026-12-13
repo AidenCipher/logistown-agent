@@ -1,4 +1,4 @@
-# Logistown analytics, pulled 2026-12-12 18:11 UTC
+# Logistown analytics, pulled 2026-12-13 17:40 UTC
 
 **Errors:** Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
 
@@ -6,10 +6,11 @@
 
 | Published | Title | Views | Avg % viewed | Avg view (s) | Likes | Shares | Subs |
 |---|---|---|---|---|---|---|---|
-| 2026-12-09 | Why your Christmas gift was at sea in August #shor | 131 | 44% | 12 | 2 | 0 | 0 |
-| 2026-12-08 | Christmas is the 25th. Why ship by the 17th? #shor | 50 | 60% | 16 | 3 | 0 | 0 |
-| 2026-12-07 | This Christmas tree was cut a month ago. Why isn't | 1049 | 77% | 18 | 8 | 0 | 1 |
-| 2026-12-05 | There's cargo under your plane seat #shorts | 1076 | 69% | 17 | 7 | 0 | 0 |
+| 2026-12-10 | Why this airport is busiest at midnight #shorts | 45 | 74% | 20 | 1 | 0 | 0 |
+| 2026-12-09 | Why your Christmas gift was at sea in August #shor | 140 | 44% | 12 | 2 | 0 | 0 |
+| 2026-12-08 | Christmas is the 25th. Why ship by the 17th? #shor | 52 | 60% | 16 | 3 | 0 | 0 |
+| 2026-12-07 | This Christmas tree was cut a month ago. Why isn't | 1050 | 77% | 18 | 8 | 0 | 1 |
+| 2026-12-05 | There's cargo under your plane seat #shorts | 1077 | 69% | 17 | 7 | 0 | 0 |
 | 2026-12-04 | Bananas cross oceans green, on purpose #shorts | 1246 | 73% | 21 | 12 | 0 | 0 |
 | 2026-12-03 | Why trucks drive home empty (and how to stop it) # | 1100 | 67% | 22 | 19 | 0 | 0 |
 | 2026-12-02 | Why this warehouse puts socks next to TVs #shorts | 67 | 81% | 20 | 0 | 0 | 1 |
@@ -21,7 +22,7 @@
 | 2026-11-25 | Why can one stuck ship jam a whole ocean? | 1178 | 69% | 23 | 22 | 2 | 0 |
 | 2026-11-24 | The little card that stopped a factory drowning in | 51 | 66% | 24 | 1 | 0 | 0 |
 | 2026-11-23 | Where does your returned parcel actually go? | 245 | 53% | 16 | 2 | 0 | 0 |
-| 2026-11-22 | Why shops keep stock they don't need... yet | 115 | 75% | 27 | 3 | 0 | 0 |
+| 2026-11-22 | Why shops keep stock they don't need... yet | 116 | 75% | 27 | 3 | 0 | 0 |
 | 2026-11-21 | Why does 'out for delivery' take all day? | 69 | 53% | 20 | 0 | 0 | 0 |
 | 2026-11-20 | This warehouse has no shelves... on purpose | 207 | 66% | 22 | 1 | 0 | 0 |
 | 2026-11-19 | How does ice cream survive a 2,000 km trip? | 1230 | 64% | 21 | 7 | 0 | 0 |
