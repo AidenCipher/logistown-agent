@@ -49,7 +49,7 @@ You are Logistown's daily producer. Each run makes **one** new Short for the nex
      - The last line pays off ("...you built a truck!") and loops back to line 1 ("Now, where's that plank?").
    - **`episode.json`:**
      - Use the same schema as `reference/EP031/episode.json`: `id`, `title` (under 70 characters), `description` (2–3 sentences, saying which parts are jokes and which are real, plus sources), `tags`, `publish_at` (ISO with +05:30, at 22:30), `instagram_caption` (hook, share prompt, one either/or question, hashtags), `format: "3d"`, and `lines[]` of `{shot, scene, text}`.
-     - Write **7–9 lines of 78–92 words in total**, for 28–35 s.
+     - Write **12–16 lines of 130–165 words in total**, for 45–60 s (owner's instruction, 14 Dec 2026: more descriptive, up to 1 minute is fine). Never go over 60 s.
    - **`scenes.js` (3D):**
      - Copy the kit block at the top of `reference/EP013/scenes.js` (its first 80 lines) unchanged.
      - Then add one `SCENE3(id, natural, setup, draw)` and one `CUE` per line, using `motion/lib3d.js` (three.js; read its header). `setup(root)` builds the set once; `draw(t, refs)` poses everything and the camera from `t` alone. HUD (card, pill, tracker, speech, gauge) is drawn with the `lib.js` helpers on top.
@@ -61,7 +61,7 @@ You are Logistown's daily producer. Each run makes **one** new Short for the nex
    - **Script craft. This matters more than anything else in the episode.** (Owner feedback, 14 Dec 2026: the scripts had "no cohesion, no emotion, very monotonous".) Read `SCRIPTING.md` and follow it for every script, including the draft → critique → rewrite loop. A script that fails its checklist must not be pushed.
 - **What the data says works:**
      - The first frame is a strange, concrete picture or an X-vs-Y comparison, never an abstract question.
-     - The first upgrade lands by about 6 s.
+     - The goal and the first problem land by about 6 s, even in a 1-minute video.
      - There's no recap; end with a one-line payoff that loops back to the hook.
      - Ask the viewer an either/or question.
    - **Check before pushing:** render contact sheets with Playwright (a few frames per scene via `window.renderShot`; use `logistown.motion._page_html` and launch Chromium with `logistown.motion.GL_ARGS` so WebGL works), **look at them**, and fix bad framing (subject cut off, hidden behind props, too small), overlaps, unreadable text and JS errors.

@@ -8,6 +8,16 @@ The owner judged the scripts from EP023–EP034 to have **no cohesion, no emotio
 - **The same rhythm every time.** Every line had the same length and the same punch shape, and every ending used the same formula ("Now, where's that plank?").
 - **Facts were dumped, not earned.** Numbers turned up as trivia ("almost six thousand kilometres!") instead of as the answer to a problem the viewer had just felt.
 
+## Length and description (owner's instruction, 14 Dec 2026)
+
+Videos may run up to **1 minute**: write **12–16 lines, 130–165 words**, for 45–60 s. Use the extra room to be **descriptive**, never to pad.
+
+- **Set the scene in the first 2–3 lines.** Say where Lo is, what he's carrying, who it's for and why it matters to them: "a red-and-gold wedding sari for his cousin in Jaipur. The wedding's Sunday."
+- **Show, don't list.** Give every problem a picture the viewer can see, hear or feel: "the bull plants its hooves in the dust and won't budge", "rain drums on the tarpaulin", "the queue of trucks stretches past the horizon, engines ticking in the heat".
+- **Explain how each fix works, in one plain sentence.** Don't stop at "add axles". Say "eighteen wheels share the load, so each tyre presses on the road no harder than a car's". This is where viewers learn something.
+- **Give the real fact its moment.** Set it up, pause on it ("..."), then say why it matters.
+- **Keep the pace alive.** Every 2–3 lines something changes: a new problem, a twist or a turn of the clock. Description serves the story; cut any sentence that only decorates.
+
 ## The method
 
 1. **One character, one goal, one deadline.** Lo needs to get *one specific thing* to *one specific person* by *a specific time*, for example a wedding sari to Jaipur by Sunday or medicine to a village before the monsoon road closes. State the goal in line 1 or 2. Every later line moves Lo closer to it or knocks him further from it.
@@ -29,22 +39,26 @@ The owner judged the scripts from EP023–EP034 to have **no cohesion, no emotio
 7. **Sound like a person telling a friend a story.** Use contractions, plain words and present tense ("Lo's got one sack of rice and one very tired bull."). No headline-speak, no "Fix one:" labels; the on-screen LEVEL tracker already shows progress.
 8. **End on a payoff that closes the story** with the goal reached, and then twist or call back to the opening image. Never reuse an ending formula from the last 5 episodes. Check them in `episodes/`.
 
-## Before and after (EP031, same visuals, same facts)
+## Before and after (EP031, same facts)
 
 **Before (a list, all shouting):**
 > Step one: a bullock cart, a sack of rice, and one very patient bull! / The bull wants a holiday? Bolt on an engine! / Traffic jam? Easy! Build a horn so loud it parts the whole road! / … / Congratulations... you built an Indian truck! Now, where's that bull?
 
-**After (a story, with cause, stakes and a turn):**
-> Lo has one sack of rice, one bull, and a wedding feast three hundred kilometres away. Saturday.
-> The bull makes it to the edge of the village. Then it sits down. For good.
-> So Lo bolts on an engine. Now he's fast... and stuck behind ten thousand other trucks.
-> Nobody can see him. So he paints the truck every colour there is, and on the back: Horn OK Please.
-> It works. Until the toll plaza. Twelve minutes in the queue. Every single time.
-> Friday night. Four tolls left. The rice is never going to make it.
-> Then one small sticker on the windscreen. FASTag. Under a minute.
-> Saturday, the feast is served. And the bull? Finally on holiday.
+**After (a descriptive story of about 55 s):**
+> This is Lo. And this sack of rice is for his cousin's wedding feast, three hundred kilometres away. The wedding's on Saturday.
+> All he has is a wooden cart and one very old bull.
+> They make it to the edge of the village. Then the bull plants its hooves in the dust... and sits down. For good.
+> So Lo bolts an engine where the bull used to be. Now the cart roars down the highway at sixty kilometres an hour.
+> But he's not alone. Thousands of trucks crowd the same road, and in the mirror, nobody can see him coming.
+> So he paints the truck every colour there is, and on the back, in big letters: Horn OK Please. Honk, and he'll know you're passing.
+> It works. Until the toll plaza. The queue stretches past the horizon, engines ticking in the heat. Twelve minutes. Every single toll.
+> Friday night. Four tolls left. Lo does the maths, and the rice isn't going to make it.
+> Then, one small sticker on the windscreen. FASTag. A scanner reads it as he rolls through, and the toll is paid by itself.
+> Twelve minutes... became under one.
+> Saturday morning, the feast is served, and the rice is the first thing gone.
+> And the bull? Finally on holiday.
 
-That's 87 words, one exclamation-free arc with tension at line 6 and a warm callback ending, and every line is caused by the one before.
+That's about 160 words. It sets the scene, gives Lo a goal and a deadline, joins every line with "but" or "so", explains how each fix works, puts tension at the low point and ends warmly. It uses no exclamation marks.
 
 ## The loop (required for every script)
 
