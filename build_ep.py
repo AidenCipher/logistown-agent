@@ -70,6 +70,8 @@ def build_one(ep):
         print(f"::warning::{ep}: alignment failed ({str(ex)[:200]}); using line-by-line voice")
         for f in work.glob("vo_*.wav"):
             f.unlink()
+    from tools_inserts import render_inserts, audio_qc
+    render_inserts(ep_dir)
     final = build(ep)
     small = ep_dir / "video.mp4"
     # keep the repo light: ~2-4 MB per Short, still sharp at 1080x1920
@@ -79,6 +81,7 @@ def build_one(ep):
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                                 str(small)], capture_output=True, text=True).stdout.strip())
     contact_sheet(small, ep_dir / "preview.jpg")
+    audio_qc(small, ep_dir / "qc.json")
     m = meta_for(ep_dir)
     m["duration_s"] = round(dur, 1)
     (ep_dir / "meta.json").write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n")

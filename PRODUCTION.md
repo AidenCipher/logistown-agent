@@ -14,6 +14,7 @@ You are Logistown's daily producer. Each run makes **one** new Short for the nex
 ## Steps
 0. **Get the repo.**
    - Attach it with the `add_repo` tool (owner `AidenCipher`, repo `logistown-agent`, access `push`), then clone it as the tool's result instructs.
+   - Run `sh tools/get_skills.sh` to fetch the creative toolkit, and read `TOOLKIT.md`.
    - Install what you need: `pip install --break-system-packages playwright numpy requests` and `python -m playwright install chromium`, plus `ffmpeg` and the fonts in `assets/fonts` if they're missing.
 
 1. **Performance analytics.**
@@ -58,12 +59,21 @@ You are Logistown's daily producer. Each run makes **one** new Short for the nex
      - **Indian look:** build sets with the India kit in `motion/lib3d.js`: `envIndia(root, 'village'|'city'|'highway')`, `indiaTruck3` (hand-painted, HORN OK PLEASE), `autoRickshaw3`, `bullockCart3`, `bull3` (also cows), `neem3`, `hut3`, `cityBlock3`, `sign3` (green highway signs), `tollPlaza3`, `MARIGOLD` confetti, Lo's `kurta` outfit and `bhangra` dance. Add new Indian props to the kit (with a comment) when an episode needs them. Never draw a map outline of India; use schematic layouts with city signs instead.
      - Use a `LEVEL n/N` tracker instead of FIX 1/2/3, put Pidge (`pidge3d`) hidden in one shot, `followCard` in the last scene, and end the last scene with `loopCut(t, N, '01')`.
      - Keep HUD between y=250 and y=1260, and keep y=1270–1520 clear for captions. Frame the subject in the middle of the screen. The 3D world may fill the whole frame.
+   - **Direct it first.** Before writing the script, write `episodes/EPnnn/TREATMENT.md`, following Lemo-Opuscar's `DIRECTOR.md` §2–4 (`.skills/lemo-opuscar`):
+     - a benchmark
+     - 3 candidate structures, and the one you chose
+     - logline and arc
+     - a shot list naming a video-shotcraft shot card per shot
+     - a beat sheet
+     - a sound design table
+     - which toolkit pieces you'll use (Manim, Blender, pixelfx, Rapier) and why
    - **Script craft. This matters more than anything else in the episode.** (Owner feedback, 14 Dec 2026: the scripts had "no cohesion, no emotion, very monotonous".) Read `SCRIPTING.md` and follow it for every script, including the draft → critique → rewrite loop. A script that fails its checklist must not be pushed.
 - **What the data says works:**
      - The first frame is a strange, concrete picture or an X-vs-Y comparison, never an abstract question.
      - The goal and the first problem land by about 6 s, even in a 1-minute video.
      - There's no recap; end with a one-line payoff that loops back to the hook.
      - Ask the viewer an either/or question.
+   - **Final review:** run video-shotcraft's `references/final-review.md` checklist on your contact sheets. After the build, read `qc.json` (librosa) and fix any warning.
    - **Check before pushing:** render contact sheets with Playwright (a few frames per scene via `window.renderShot`; use `logistown.motion._page_html` and launch Chromium with `logistown.motion.GL_ARGS` so WebGL works), **look at them**, and fix bad framing (subject cut off, hidden behind props, too small), overlaps, unreadable text and JS errors.
    - The old 2D `format: "code"` (`lib.js` only, `reference/EP013`) still builds, but use it only if the 3D build fails three times.
 

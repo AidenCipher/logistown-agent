@@ -32,16 +32,24 @@ def _page_html(ep):
     lib = (ROOT / "motion" / "lib.js").read_text()
     scenes = (episode_dir(ep) / "scenes.js").read_text()
     fmt = json.loads((episode_dir(ep) / "episode.json").read_text()).get("format", "code")
+    head = scenes[:400]
+    plug = ""
+    if "@use rapier" in head or "@use pixelfx" in head:
+        if "@use rapier" in head:
+            plug += "<script>" + (ROOT / "motion" / "vendor" / "rapier.js").read_text() + "</script>"
+        if "@use pixelfx" in head:
+            plug += "<script>" + (ROOT / "motion" / "vendor" / "pixelfx.js").read_text() + "</script>"
+        plug += "<script>" + (ROOT / "motion" / "plugins.js").read_text() + "</script>"
     if fmt == "3d":
         three = (ROOT / "motion" / "vendor" / "three.min.js").read_text()
         lib3d = (ROOT / "motion" / "lib3d.js").read_text()
         return ("<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;background:#000}"
                 "canvas{display:block;position:absolute;left:0;top:0;width:1080px;height:1920px}</style></head><body>"
                 "<canvas id='g' width='1080' height='1920'></canvas><canvas id='c' width='1080' height='1920'></canvas>"
-                "<script>" + three + "</script><script>" + lib + "\n" + lib3d + "\n" + scenes + "</script></body></html>")
+                "<script>" + three + "</script>" + plug + "<script>" + lib + "\n" + lib3d + "\n" + scenes + "</script></body></html>")
     return ("<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;background:#000}"
             "canvas{display:block}</style></head><body><canvas id='c' width='1080' height='1920'></canvas>"
-            "<script>" + lib + "\n" + scenes + "</script></body></html>")
+            plug + "<script>" + lib + "\n" + scenes + "</script></body></html>")
 
 async def _launch(p):
     try:
@@ -57,7 +65,10 @@ async def _render_all(ep, jobs, size):
         page = await browser.new_page(viewport={"width": 1080, "height": 1920})
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
-        await page.set_content(_page_html(ep))
+        html = _page_html(ep)
+        await page.set_content(html)
+        if await page.evaluate("!!(window.RAPIER && RAPIER.init)"):   # Rapier's WASM must init before scenes run
+            await page.evaluate("RAPIER.init()")
         if errors:
             raise SystemExit("scenes.js error: " + errors[0])
         for scene_id, seconds, out in jobs:

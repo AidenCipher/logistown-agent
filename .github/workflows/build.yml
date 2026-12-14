@@ -30,6 +30,8 @@ jobs:
           from pathlib import Path
           p=[d.name for d in Path("episodes").glob("EP*") if (d/"scenes.js").exists() and (d/"episode.json").exists() and not (d/"video.mp4").exists()]
           print("todo=" + " ".join(sorted(p)))
+          print("manim=" + ("yes" if any(list((Path("episodes")/e/"manim").glob("*.py")) for e in p) else ""))
+          print("blender=" + ("yes" if any(list((Path("episodes")/e/"blender").glob("*.py")) for e in p) else ""))
           E
       - name: System packages and fonts
         if: steps.check.outputs.todo != ''
@@ -39,8 +41,16 @@ jobs:
       - name: Python packages
         if: steps.check.outputs.todo != ''
         run: |
-          pip install -q requests numpy kokoro-onnx soundfile playwright pocketsphinx
+          pip install -q requests numpy kokoro-onnx soundfile playwright pocketsphinx librosa
           python -m playwright install --with-deps chromium > /dev/null
+      - name: Manim (only when an episode has manim/NN.py inserts)
+        if: steps.check.outputs.manim == 'yes'
+        run: |
+          sudo apt-get install -y -qq libcairo2-dev libpango1.0-dev pkg-config > /dev/null
+          pip install -q manim
+      - name: Blender (only when an episode has blender/NN.py inserts)
+        if: steps.check.outputs.blender == 'yes'
+        run: sudo apt-get install -y -qq blender > /dev/null
       - name: Voice model (cached)
         if: steps.check.outputs.todo != ''
         uses: actions/cache@v4
