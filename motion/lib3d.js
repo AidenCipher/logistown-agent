@@ -154,8 +154,9 @@ function driveConfetti(pool, t, t0, c = [0, 6, 0], spread = 8) {
 function lo3d(o = {}) {
   const outfit = o.outfit || 'courier';
   const L = new THREE.Group(), body = group3(L, 0, 0, 0); const rig = {L, body};
-  const suit = outfit === 'hazmat' ? '#f2c14e' : outfit === 'caveman' ? '#a86d3a' : outfit === 'kurta' ? '#7fc8f8' : '#f28a2e';
-  const pants = outfit === 'hazmat' ? '#f2c14e' : outfit === 'caveman' ? '#7a4e2d' : outfit === 'kurta' ? '#f4f1ea' : '#2b3a67';
+  // o.suit / o.pants recolour the outfit; o.hair: dark hair + bun instead of the cap (EP036: Lo's sister, the aunties)
+  const suit = o.suit || (outfit === 'hazmat' ? '#f2c14e' : outfit === 'caveman' ? '#a86d3a' : outfit === 'kurta' ? '#7fc8f8' : '#f28a2e');
+  const pants = o.pants || (outfit === 'hazmat' ? '#f2c14e' : outfit === 'caveman' ? '#7a4e2d' : outfit === 'kurta' ? '#f4f1ea' : '#2b3a67');
   const leg = (x) => { const p = group3(body, x, .86, 0); put(cyl3(.1, .09, .78, pants, {outline: .04}), 0, -.39, 0, p);
     put(box3(.2, .14, .32, outfit === 'caveman' ? '#f2c18d' : '#7a4e2d', {outline: .04}), 0, -.8, .05, p); return p; };
   rig.legL = leg(-.13); rig.legR = leg(.13);
@@ -169,8 +170,9 @@ function lo3d(o = {}) {
   [-.1, .11].forEach(x => { put(ball3(.05, '#22313f', {shadow: false}), x, .04, .27, rig.head); put(ball3(.017, '#ffffff', {shadow: false}), x + .015, .06, .315, rig.head); });
   [-.2, .21].forEach(x => put(ball3(.05, '#e99a7a', {shadow: false}), x, -.05, .23, rig.head));
   rig.mouth = put(mesh(new THREE.TorusGeometry(.07, .018, 8, 16, Math.PI), '#7a2d2d', {shadow: false}), 0, -.08, .27, rig.head); rig.mouth.rotation.z = Math.PI;
-  if (outfit === 'kurta') { put(cyl3(.3, .36, .42, '#7fc8f8', {outline: .03}), 0, -.08, 0, rig.torso); [.12, .26, .4].forEach(y => put(ball3(.025, '#f2c14e', {shadow: false}), 0, y + .12, .3, rig.torso)); }
-  if (outfit === 'courier' || outfit === 'kurta') { put(mesh(new THREE.SphereGeometry(.31, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), '#2b3a67', {outline: .03}), 0, .05, 0, rig.head);
+  if (outfit === 'kurta') { put(cyl3(.3, .36, .42, suit, {outline: .03}), 0, -.08, 0, rig.torso); [.12, .26, .4].forEach(y => put(ball3(.025, '#f2c14e', {shadow: false}), 0, y + .12, .3, rig.torso)); }
+  if (o.hair) { put(mesh(new THREE.SphereGeometry(.315, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), '#2a1d17', {outline: .03}), 0, .04, -.02, rig.head); put(ball3(.13, '#2a1d17', {outline: .04}), 0, .12, -.3, rig.head); }
+  if (!o.hair && (outfit === 'courier' || outfit === 'kurta')) { put(mesh(new THREE.SphereGeometry(.31, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), '#2b3a67', {outline: .03}), 0, .05, 0, rig.head);
     put(box3(.3, .04, .28, '#2b3a67'), 0, .07, .3, rig.head); put(ball3(.05, '#f28a2e'), 0, .36, 0, rig.head); }
   if (outfit === 'caveman') for (let k = 0; k < 9; k++) { const c = cone3(.08, .26, '#3b2a1c'); c.position.set(Math.cos(k * .8) * .2, .24, Math.sin(k * .8) * .18 - .04); c.rotation.set(Math.sin(k) * .5, 0, Math.cos(k) * .5); rig.head.add(c); }
   if (outfit === 'hazmat') { put(mesh(new THREE.SphereGeometry(.38, 24, 16), '#bfe3ff', {opacity: .35, shadow: false}), 0, 0, 0, rig.head); }
@@ -740,6 +742,70 @@ function glacier3(s = 1) {
   put(cone3(.5, 1.0, '#ffffff', {outline: .03}), .4, 4.3, -.2, g);   // snow cap
   g.scale.setScalar(s); return g;
 }
+
+// ---------- INDIA DABBA kit (EP036): Mumbai lunch relay. Steel tiffin, bicycle, joke catapult, 40-tiffin crate, station platform, fish ----------
+// steel tiffin (dabba): 3 stacked tiers + lid + carry handle, ~0.36 m tall. o.code = {col, num, mark} paints the lid code (colour band, number on the lid, mark below it)
+function tiffin3(o = {}) {
+  const g = new THREE.Group(), steel = '#c9d0d6';
+  for (let k = 0; k < 3; k++) { put(cyl3(.13, .12, .1, steel, {outline: .05, seg: 20}), 0, .06 + k * .105, 0, g); put(cyl3(.135, .135, .015, '#9aa3ab', {shadow: false, seg: 20}), 0, .11 + k * .105, 0, g); }
+  const lid = group3(g, 0, .33, 0); put(cyl3(.1, .135, .05, steel, {outline: .05, seg: 20}), 0, 0, 0, lid);
+  const h = mesh(new THREE.TorusGeometry(.09, .014, 6, 16, Math.PI), '#8b939b'); h.position.y = .03; lid.add(h);
+  [-1, 1].forEach(sd => put(box3(.02, .3, .03, '#8b939b', {shadow: false}), sd * .14, .2, 0, g));
+  if (o.code) { put(cyl3(.137, .137, .04, o.code.col, {shadow: false, seg: 20}), 0, .27, 0, g);
+    if (o.code.num) { const c2 = document.createElement('canvas'); c2.width = c2.height = 256; const x = c2.getContext('2d');
+      x.fillStyle = '#f4f1ea'; x.fillRect(0, 0, 256, 256); x.fillStyle = '#22313f'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.font = `900 120px ${FONT}`; x.fillText(o.code.num, 128, 96); x.font = `900 64px ${FONT}`; x.fillText(o.code.mark || '', 128, 196);
+      const tx = new THREE.CanvasTexture(c2); tx.encoding = THREE.sRGBEncoding;
+      const p = new THREE.Mesh(new THREE.CircleGeometry(.1, 24), new THREE.MeshBasicMaterial({map: tx})); p.rotation.x = -Math.PI / 2; p.position.y = .026; lid.add(p); } }
+  g.userData.lid = lid; return g;
+}
+// cheap tiffin for crowds (hundreds on screen): 2 meshes. col = lid-band colour (null = plain steel)
+function tiffinLite(col = null) { const g = new THREE.Group(); put(cyl3(.13, .12, .32, '#c9d0d6', {seg: 10}), 0, .16, 0, g);
+  put(cyl3(.135, .135, .05, col || '#9aa3ab', {seg: 10, shadow: false}), 0, .28, 0, g); return g; }
+// bicycle facing +x, rider seat at ~1.0 m. userData.wheels for spinWheel(w, dist / .33)
+function bicycle3(col = '#2b3a67') {
+  const g = new THREE.Group(), wheels = [];
+  [.55, -.55].forEach(x => { const w = wheel3(.33, .05, '#22313f', '#c6ccd2'); w.position.set(x, .33, 0); g.add(w); wheels.push(w); });
+  const bar = (x, y, len, rz) => { const b = box3(len, .05, .05, col, {outline: .04}); b.position.set(x, y, 0); b.rotation.z = rz; g.add(b); };
+  bar(0, .55, 1.0, .1); bar(-.3, .5, .6, 1.1); bar(.35, .55, .5, -1.1); bar(-.42, .4, .3, 0);
+  put(box3(.26, .05, .12, '#22313f'), -.15, .86, 0, g); put(box3(.05, .05, .55, '#5b636b'), .5, .95, 0, g);
+  g.userData.wheels = wheels; return g;
+}
+// JOKE prop (never a real fact): wooden catapult; userData.arm rotation.z from -1.0 (cocked) to +.6 (fired); cup at arm tip
+function catapult3() {
+  const g = new THREE.Group(); put(box3(2.4, .25, 1.2, '#8a5a32', {outline: .03}), 0, .2, 0, g);
+  [-1, 1].forEach(sd => { const u = box3(.18, 1.4, .18, '#a8754a', {outline: .03}); u.position.set(-.2, 1.0, sd * .45); g.add(u); });
+  put(box3(.2, .2, 1.1, '#7a5a3c'), -.2, 1.6, 0, g);
+  const arm = group3(g, .2, .5, 0); put(box3(2.4, .14, .16, '#a8754a', {outline: .03}), -1.1, 0, 0, arm);
+  const cup = put(cyl3(.25, .15, .18, '#7a5a3c', {outline: .04}), -2.3, .12, 0, arm);
+  [0, 1, 2].forEach(k => put(ball3(.22, '#3a3f45', {seg: 10}), .7 + k * .1, .25 + (k % 2) * .2, (k - 1) * .3, g));   // counterweight stones
+  g.userData.arm = arm; g.userData.cup = cup; return g;
+}
+// long wooden crate (tray) holding 40 tiffins (4 x 10), 1.7 x 0.6 m. cols = lid colours to cycle
+function dabbaCrate3(cols = ['#e2483d'], lite = true) {
+  const g = new THREE.Group(); put(box3(1.72, .12, .64, '#a8754a', {outline: .03}), 0, .06, 0, g);
+  [-1, 1].forEach(sd => put(box3(1.72, .18, .04, '#8a5a32'), 0, .15, sd * .31, g));
+  for (let i = 0; i < 10; i++) for (let j = 0; j < 4; j++) put(tiffinLite(cols[(i + j) % cols.length]), -.77 + i * .171, .12, -.225 + j * .15, g).scale.setScalar(.55);
+  return g;
+}
+// suburban station platform along x at z, 1 m high, canopy + yellow station board (o.name). Edge faces +z
+function platform3(parent, x, z, len = 40, o = {}) {
+  const g = group3(parent, x, 0, z);
+  put(box3(len, 1.0, 6, '#cfc6b4', {outline: .005}), 0, .5, 0, g); put(box3(len, .03, .35, '#f2c14e', {shadow: false}), 0, 1.01, 2.7, g);
+  for (let k = -len / 2 + 3; k < len / 2; k += 7) { put(cyl3(.12, .12, 4, '#2fb39a'), k, 3, -1.5, g); }
+  put(box3(len, .25, 4.6, '#2fb39a', {outline: .005}), 0, 5.1, -.6, g);
+  if (o.name) { const b = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.0), new THREE.MeshBasicMaterial({map: textTexture(o.name, '#22313f', '#f2c14e', 1024, 220)}));
+    b.position.set(o.nameX || 0, 4.2, 1.6); g.add(b); }
+  return g;
+}
+// Mumbai-style local train coach colours (generic, no operator branding)
+const LOCAL_COLS = ['#8e3b46', '#f2e6c8'];
+// cartoon fish (faces +x)
+function fish3(col = '#f28a2e') { const g = new THREE.Group(); const b = put(ball3(.4, col, {outline: .04}), 0, 0, 0, g); b.scale.set(1.4, 1, .7);
+  const tl = cone3(.3, .5, col, {outline: .04, seg: 4}); tl.rotation.z = Math.PI / 2; tl.position.x = -.7; g.add(tl); g.userData.tail = tl;
+  put(ball3(.09, '#ffffff', {shadow: false}), .35, .12, .22, g); put(ball3(.05, '#22313f', {shadow: false}), .39, .13, .27, g); return g; }
+// 3D point -> canvas px (call after cam()); for HUD elements that follow an object
+function toScreen(x, y, z) { CAM.updateMatrixWorld(); const v = v3(x, y, z).project(CAM); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; }
 
 // ---------- scene registry (shares SCENES/CUES with lib.js) ----------
 const SETUP3 = {}; let CUR3 = null, REFS3 = null;
