@@ -49,7 +49,7 @@ def _page_html(ep):
                 "<script>" + three + "</script>" + plug + "<script>" + lib + "\n" + lib3d + "\n" + scenes + "</script></body></html>")
     return ("<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;background:#000}"
             "canvas{display:block}</style></head><body><canvas id='c' width='1080' height='1920'></canvas>"
-            plug + "<script>" + lib + "\n" + scenes + "</script></body></html>")
+            + plug + "<script>" + lib + "\n" + scenes + "</script></body></html>")
 
 async def _launch(p):
     try:
