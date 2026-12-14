@@ -666,6 +666,81 @@ function envAirport(root, kind = 'fog') {
   return rw;
 }
 
+// ---------- INDIA DAIRY kit (from EP035, milk train): cow, brass pot, milk can, bulk milk cooler, milk tanker truck,
+// rail milk tanker wagon, kadhai (big wok) and a joke glacier. No brands. Vehicles face +x like the rest of the kit.
+// cow: a bull3 in white with brown patches and short curved horns
+function cow3(o = {}) {
+  const g = bull3({color: o.color || '#f7f3ea', horn: '#d9c7a0'});
+  [[.25, 1.35, .42, .28], [-.45, 1.2, -.42, .32], [-.6, 1.4, .3, .22]].forEach(([x, y, z, r]) => { const p = put(ball3(r, '#8a5a32', {shadow: false}), x, y, z, g); p.scale.set(1, .7, .35); });
+  put(ball3(.16, '#f2a7b5', {outline: .04}), -.55, .72, 0, g);   // udder
+  return g;
+}
+// shiny brass lota/pot (round belly, narrow neck, lip). ~.4 m tall. userData.milk = white disc at the mouth
+function brassPot3(s = 1) {
+  const pts = [[0, 0], [.12, 0], [.2, .06], [.24, .16], [.22, .26], [.12, .32], [.1, .36], [.15, .4], [.15, .42]].map(([x, y]) => new THREE.Vector2(x, y));
+  const g = new THREE.Group(); const m = mesh(new THREE.LatheGeometry(pts, 28), '#e0a93a', {outline: .03}); m.material = mat('#e0a93a', {glow: '#7a5212', gi: .25}); m.material.side = THREE.DoubleSide; g.add(m);
+  g.userData.milk = put(cyl3(.13, .13, .02, '#ffffff', {shadow: false}), 0, .39, 0, g); g.scale.setScalar(s); return g;
+}
+// aluminium milk can (village churn): body, shoulder, neck, lid. ~.75 m
+function milkCan3(col = '#c6ccd2') {
+  const g = new THREE.Group(); put(cyl3(.24, .24, .5, col, {outline: .03}), 0, .25, 0, g); put(cyl3(.12, .24, .15, col, {outline: .03}), 0, .57, 0, g);
+  put(cyl3(.12, .12, .1, col), 0, .69, 0, g); put(cyl3(.15, .15, .05, '#8b939b', {outline: .04}), 0, .76, 0, g);
+  put(cyl3(.245, .245, .04, '#8b939b', {shadow: false}), 0, .15, 0, g); return g;
+}
+// bulk milk cooler: horizontal stainless tank on legs + compressor box + glowing temperature panel (userData.panel: re-texture with setPanel)
+function bmc3() {
+  const g = new THREE.Group(); const t = cyl3(1.1, 1.1, 3.4, '#dfe6ec', {outline: .015, seg: 32}); t.rotation.z = Math.PI / 2; t.position.y = 1.6; t.material = mat('#dfe6ec', {glow: '#7f9fb5', gi: .15}); g.add(t);
+  [-1, 1].forEach(sd => { const c = cyl3(1.12, 1.12, .12, '#b8c2ca', {seg: 32}); c.rotation.z = Math.PI / 2; c.position.set(sd * 1.0, 1.6, 0); g.add(c); });
+  [[-1.2, .7], [-1.2, -.7], [1.2, .7], [1.2, -.7]].forEach(([x, z]) => put(cyl3(.07, .07, .6, '#8b939b'), x, .3, z, g));
+  put(cyl3(.3, .3, .3, '#c6ccd2', {outline: .04}), 0, 2.8, 0, g);   // manhole lid
+  put(box3(1.0, 1.0, .8, '#4f8fd9', {outline: .02}), 2.3, .5, 0, g);   // compressor
+  for (let k = 0; k < 4; k++) put(box3(.02, .7, .6, '#22313f', {shadow: false, opacity: .35}), 2.81, .5, -.25 + k * .17, g);
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(1.2, .5), new THREE.MeshBasicMaterial({map: textTexture('+30°C', '#e2483d', '#101820', 512, 200)})); p.position.set(0, 1.6, 1.13); g.add(p);
+  g.userData.panel = p; return g;
+}
+function setPanel(p, text, col) { const k = text + col; if (p.userData.k === k) return; p.userData.k = k; p.material.map = textTexture(text, col, '#101820', 512, 200); p.material.needsUpdate = true; }
+// road milk tanker: cab-over truck + insulated stainless tank with 'MILK' on the side. ~9 m, faces +x
+function milkTruck3(o = {}) {
+  const g = new THREE.Group(), wheels = [], cabCol = o.cab || '#f4f1ea';
+  const cab = group3(g, 3.0, 0, 0); put(box3(1.8, 2.1, 2.4, cabCol, {outline: .015}), 0, 2.15, 0, cab); put(box3(.05, .9, 2.0, '#bfe3ff'), .91, 2.65, 0, cab);
+  put(box3(.1, .3, 2.42, '#4f8fd9'), .92, 1.55, 0, cab); put(box3(.3, .45, 2.5, '#c6ccd2'), 1.0, .95, 0, cab);
+  [-1, 1].forEach(sd => put(ball3(.16, '#fff6c8', {glow: '#fff6c8', gi: o.lights ? 1.6 : .8}), .95, 1.35, sd * .9, cab));
+  const tk = cyl3(1.15, 1.15, 6.6, '#dfe6ec', {outline: .015, seg: 28}); tk.rotation.z = Math.PI / 2; tk.position.set(-1.6, 2.3, 0); tk.material = mat('#dfe6ec', {glow: '#7f9fb5', gi: .15}); g.add(tk);
+  [-1, 1].forEach(sd => { const p = new THREE.Mesh(new THREE.PlaneGeometry(3.6, .9), new THREE.MeshBasicMaterial({map: textTexture('MILK', '#4f8fd9', null, 1024, 260), transparent: true}));
+    p.position.set(-1.6, 2.3, sd * 1.16); if (sd < 0) p.rotation.y = Math.PI; g.add(p); });
+  put(box3(6.8, .25, 2.2, '#4a525a'), -1.6, 1.1, 0, g);
+  const addAxle = (x, dual) => [-1, 1].forEach(sd => { const w = wheel3(.52, dual ? .5 : .3); w.position.set(x, .52, sd * (dual ? 1.0 : 1.1)); g.add(w); wheels.push(w); });
+  addAxle(3.2, false); addAxle(-3.0, true); addAxle(-4.2, true);
+  g.userData.wheels = wheels; return g;
+}
+// rail milk tanker wagon (stainless, 'MILK'), sits on track3 like wagon3. len 12
+function milkWagon3(o = {}) {
+  const g = new THREE.Group(), wheels = [], len = o.len || 12;
+  put(box3(len, .35, 2.4, '#5b636b', {outline: .015}), 0, RAIL_Y + 1.0, 0, g);
+  const tk = cyl3(1.35, 1.35, len - .6, '#dfe6ec', {outline: .012, seg: 28}); tk.rotation.z = Math.PI / 2; tk.position.y = RAIL_Y + 2.5; tk.material = mat('#dfe6ec', {glow: '#7f9fb5', gi: .15}); g.add(tk);
+  put(cyl3(.35, .35, .3, '#b8c2ca'), 0, RAIL_Y + 3.9, 0, g);
+  [-1, 1].forEach(sd => { const p = new THREE.Mesh(new THREE.PlaneGeometry(4, 1.0), new THREE.MeshBasicMaterial({map: textTexture('MILK', '#4f8fd9', null, 1024, 260), transparent: true}));
+    p.position.set(0, RAIL_Y + 2.5, sd * 1.36); if (sd < 0) p.rotation.y = Math.PI; g.add(p); });
+  [len / 2 - 1.4, len / 2 - 2.4, -len / 2 + 2.4, -len / 2 + 1.4].forEach(x => _railWheel(g, x, wheels, .42));
+  g.userData.wheels = wheels; g.userData.len = len; return g;
+}
+// kadhai: big black wok on a brick stove, cream kheer inside
+function kadhai3() {
+  const g = new THREE.Group(); put(box3(2.2, .8, 2.2, '#b5532f', {outline: .02}), 0, .4, 0, g);
+  const pts = [[0, 0], [.6, .02], [1.0, .2], [1.2, .5], [1.25, .55]].map(([x, y]) => new THREE.Vector2(x, y));
+  const w = mesh(new THREE.LatheGeometry(pts, 32), '#2a2f36', {outline: .02}); w.material = w.material.clone(); w.material.side = THREE.DoubleSide; w.position.y = .8; g.add(w);
+  put(cyl3(1.12, 1.12, .04, '#fbeed2', {shadow: false}), 0, 1.22, 0, g); put(box3(.12, .1, .9, '#2a2f36'), 1.35, 1.3, 0, g); put(box3(.12, .1, .9, '#2a2f36'), -1.35, 1.3, 0, g);
+  return g;
+}
+// joke glacier (never a real fact): stacked icy blocks; scale.y it down to melt
+function glacier3(s = 1) {
+  const g = new THREE.Group();
+  [[0, 1.6, 0, 2.2], [1.6, 1.0, .6, 1.4], [-1.5, 1.1, -.4, 1.5], [.4, 2.9, -.2, 1.3], [-.6, .7, 1.2, 1.0]].forEach(([x, y, z, r], k) => {
+    const b = mesh(new THREE.DodecahedronGeometry(r, 0), k % 2 ? '#d6f1ff' : '#b8e4fb', {outline: .02}); b.material = mat(k % 2 ? '#d6f1ff' : '#b8e4fb', {glow: '#9fd8ff', gi: .35}); b.position.set(x, y, z); b.rotation.set(k, k * 2, 0); g.add(b); });
+  put(cone3(.5, 1.0, '#ffffff', {outline: .03}), .4, 4.3, -.2, g);   // snow cap
+  g.scale.setScalar(s); return g;
+}
+
 // ---------- scene registry (shares SCENES/CUES with lib.js) ----------
 const SETUP3 = {}; let CUR3 = null, REFS3 = null;
 function SCENE3(id, natural, setup, draw) { SETUP3[id] = setup; SCENES[id] = {natural, draw}; }
