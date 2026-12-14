@@ -1,0 +1,8 @@
+{
+ "duration_s": 58.8,
+ "longest_silence_s": 0.53,
+ "pauses_over_0_25s": 16,
+ "integrated_lufs": -14.0,
+ "tempo_bpm_estimate": 103.4,
+ "warnings": []
+}
