@@ -35,28 +35,43 @@
   "yt_uploaded_at": "2026-12-11T04:50:27.777287+00:00"
  },
  "EP030": {
-  "yt_id": "T-FooMvDSj0",
-  "yt_publish_at": "2026-12-14T22:30:00+05:30",
-  "yt_uploaded_at": "2026-12-11T05:24:24.946930+00:00"
+  "v1": {
+   "yt_publish_at": "2026-12-14T22:30:00+05:30",
+   "yt_uploaded_at": "2026-12-11T05:24:24.946930+00:00"
+  },
+  "v1_note": "old script; set to private on 14 Dec 2026, replaced by a rebuild with the same number",
+  "v1_yt_id": "T-FooMvDSj0"
  },
  "EP031": {
-  "yt_id": "9Q4uuyfPX8g",
-  "yt_publish_at": "2026-12-15T22:30:00+05:30",
-  "yt_uploaded_at": "2026-12-11T15:06:38.106229+00:00"
+  "v1": {
+   "yt_publish_at": "2026-12-15T22:30:00+05:30",
+   "yt_uploaded_at": "2026-12-11T15:06:38.106229+00:00"
+  },
+  "v1_note": "old script; set to private on 14 Dec 2026, replaced by a rebuild with the same number",
+  "v1_yt_id": "9Q4uuyfPX8g"
  },
  "EP032": {
-  "yt_id": "QvanBob_Nug",
-  "yt_publish_at": "2026-12-16T22:30:00+05:30",
-  "yt_uploaded_at": "2026-12-12T05:03:33.613629+00:00"
+  "v1": {
+   "yt_publish_at": "2026-12-16T22:30:00+05:30",
+   "yt_uploaded_at": "2026-12-12T05:03:33.613629+00:00"
+  },
+  "v1_note": "old script; set to private on 14 Dec 2026, replaced by a rebuild with the same number",
+  "v1_yt_id": "QvanBob_Nug"
  },
  "EP033": {
-  "yt_id": "CLpl6jyFB0s",
-  "yt_publish_at": "2026-12-17T22:30:00+05:30",
-  "yt_uploaded_at": "2026-12-13T05:03:29.580631+00:00"
+  "v1": {
+   "yt_publish_at": "2026-12-17T22:30:00+05:30",
+   "yt_uploaded_at": "2026-12-13T05:03:29.580631+00:00"
+  },
+  "v1_note": "old script; set to private on 14 Dec 2026, replaced by a rebuild with the same number",
+  "v1_yt_id": "CLpl6jyFB0s"
  },
  "EP034": {
-  "yt_id": "MlZKAYHeFGM",
-  "yt_publish_at": "2026-12-18T22:30:00+05:30",
-  "yt_uploaded_at": "2026-12-14T04:56:50.634665+00:00"
+  "v1": {
+   "yt_publish_at": "2026-12-18T22:30:00+05:30",
+   "yt_uploaded_at": "2026-12-14T04:56:50.634665+00:00"
+  },
+  "v1_note": "old script; set to private on 14 Dec 2026, replaced by a rebuild with the same number",
+  "v1_yt_id": "MlZKAYHeFGM"
  }
 }
