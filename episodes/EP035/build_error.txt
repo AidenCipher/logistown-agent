@@ -1,0 +1,9 @@
+2026-12-14T14:19:17.106127+00:00
+missing TREATMENT.md (see build_error.txt)
+
+Traceback (most recent call last):
+  File "/home/runner/work/logistown-agent/logistown-agent/build_ep.py", line 118, in main
+    build_one(ep)
+  File "/home/runner/work/logistown-agent/logistown-agent/build_ep.py", line 76, in build_one
+    raise SystemExit("missing TREATMENT.md (see build_error.txt)")
+SystemExit: missing TREATMENT.md (see build_error.txt)
