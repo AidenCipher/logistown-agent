@@ -1,0 +1,60 @@
+{
+ "id": "EP034",
+ "title": "How to build a plane that lands in Delhi fog, starting from a kite",
+ "description": "Start with a kite and a parcel on a foggy Delhi winter morning, build (obviously as a joke) a fan the size of a city to blow the fog away... and end up with a real fog-proof landing. The real bits: an instrument landing system sends two radio guides from the runway, a localiser for left or right and a glide path for up or down; on runways certified for the top level (CAT III B), a compliant plane can land with visibility as low as 50 metres; and it only works when the runway, the aircraft and the pilot are all qualified for it, which is why some flights still wait out the fog. The giant fan and the flying cows are jokes.\n\nSources: ThePrint 'Delhi's 2nd CAT III runway to be functional soon' (localiser and glidepath; CAT IIIB 50-200 m; runway, aircraft and pilot capability); Business Standard / IANS 'Landing possible with 50 metres visibility: IGI gears up to battle Delhi fog'; Business Today 'Why even CAT III compliant flights get hit by low visibility during fog' (Dec 2025).",
+ "tags": [
+  "delhi fog",
+  "cat iii",
+  "instrument landing system",
+  "air cargo",
+  "aviation",
+  "india",
+  "logistics",
+  "explained"
+ ],
+ "publish_at": "2026-12-18T22:30:00+05:30",
+ "instagram_caption": "Step 1: a kite. Step 3: a fan the size of a city, obviously 🌫️🪁✈️ How to build a plane that lands in Delhi fog, Logistown style. Tag a friend who's stuck in fog every December 😂\n\nSpot Pidge? 🐦 Plane or train: which would you trust in fog?\n\n#delhifog #aviation #aircargo #logistics #india",
+ "format": "3d",
+ "lines": [
+  {
+   "shot": "01",
+   "scene": "01",
+   "text": "Step one: a kite, a parcel, and a foggy Delhi winter!"
+  },
+  {
+   "shot": "02",
+   "scene": "02",
+   "text": "The string snaps! So, add wings and an engine: a plane!"
+  },
+  {
+   "shot": "03",
+   "scene": "03",
+   "text": "But the fog is so thick... where's the runway?"
+  },
+  {
+   "shot": "04",
+   "scene": "04",
+   "text": "Easy fix: a fan the size of a city! Oops — there go the cows."
+  },
+  {
+   "shot": "05",
+   "scene": "05",
+   "text": "Real fix: radio beams from the runway. Left or right? Up or down?"
+  },
+  {
+   "shot": "06",
+   "scene": "06",
+   "text": "The best runways let planes land seeing just fifty metres ahead!"
+  },
+  {
+   "shot": "07",
+   "scene": "07",
+   "text": "But only if the runway, the plane, and the pilot are all certified!"
+  },
+  {
+   "shot": "08",
+   "scene": "08",
+   "text": "You built a fog-proof plane... now, where's that kite?"
+  }
+ ]
+}

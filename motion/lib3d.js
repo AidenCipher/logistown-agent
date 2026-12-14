@@ -580,6 +580,92 @@ function envPort(root, kind = 'village') {
   return sea;
 }
 
+// ---------- INDIA AIRPORT kit (from EP034): kite, cargo plane, runway with approach lights, fog, joke giant fan, landing radio beams ----------
+// Runways run along x; planes face +x and land toward +x (threshold at the runway's -x end).
+// fog3(near, far, col): thick winter fog. Call every frame in draw() to animate it (sky3 sets a light default).
+function fog3(near, far, col = '#d5dbe0') { S3.fog = new THREE.Fog(col, Math.max(.1, near), Math.max(near + 1, far)); }
+// diamond kite with a tail of bows; userData.string end is at the kite's bottom (0,-1.1,0)
+function kite3(col = '#e2483d') {
+  const g = new THREE.Group(), s = new THREE.Shape(); s.moveTo(0, 1.1); s.lineTo(.75, .2); s.lineTo(0, -1.1); s.lineTo(-.75, .2); s.closePath();
+  const k = mesh(new THREE.ShapeGeometry(s), col, {shadow: false}); k.material.side = THREE.DoubleSide; g.add(k);
+  const k2 = mesh(new THREE.ShapeGeometry(s), '#f2c14e', {shadow: false}); k2.material = k2.material.clone(); k2.material.side = THREE.DoubleSide; k2.scale.setScalar(.45); k2.position.set(0, .05, .01); g.add(k2);
+  put(box3(.04, 2.2, .04, '#7a5a3c', {shadow: false}), 0, 0, -.02, g); put(box3(1.5, .04, .04, '#7a5a3c', {shadow: false}), 0, .2, -.02, g);
+  const tail = group3(g, 0, -1.1, 0); g.userData.tail = tail;
+  for (let k3 = 0; k3 < 5; k3++) put(box3(.22, .12, .05, ['#4f8fd9', '#f2c14e', '#2fb39a'][k3 % 3], {shadow: false}), 0, -.35 - k3 * .35, 0, tail);
+  return g;
+}
+// a thin line from a to b (world coords), re-aimed each frame with aimLine(l, a, b)
+function line3(parent, col = '#22313f') { const l = cyl3(.02, .02, 1, col, {shadow: false, seg: 6}); parent.add(l); return l; }
+function aimLine(l, a, b) { const A = v3(...a), B = v3(...b), d = B.clone().sub(A), L = d.length();
+  l.position.copy(A).add(B).multiplyScalar(.5); l.scale.set(1, Math.max(.001, L), 1); l.quaternion.setFromUnitVectors(v3(0, 1, 0), d.normalize()); }
+// parcel (cardboard box with tape), w metres
+function parcel3(w = .6) { return crate3(w, '#d9a56a'); }
+// generic cargo plane (no airline, no brand): white body, blue belly stripe, swept wings, 2 engines, T-tail-free classic tail.
+// ~16 m long, faces +x. userData.gear (scale.y 0..1 = up..down), userData.fans (engine fans, spin rotation.x), userData.top = roof height
+function cargoPlane3(o = {}) {
+  const g = new THREE.Group(), col = o.color || '#f4f6f8', fans = [], Y = 2.2;
+  const body = cyl3(1.15, 1.15, 12, col, {outline: .012, seg: 28}); body.rotation.z = Math.PI / 2; body.position.y = Y; g.add(body);
+  const nose = ball3(1.15, col, {outline: .02, seg: 28}); nose.scale.set(1.7, 1, 1); nose.position.set(6, Y, 0); g.add(nose);
+  const tailc = cone3(1.15, 3.6, col, {outline: .02, seg: 28}); tailc.rotation.z = Math.PI / 2; tailc.position.set(-7.8, Y + .35, 0); tailc.scale.set(1, 1, .9); g.add(tailc);
+  put(box3(12, .32, 2.34, o.stripe || '#4f8fd9', {shadow: false}), 0, Y - .45, 0, g);
+  put(box3(.9, .45, 1.6, '#22313f', {shadow: false}), 7.0, Y + .45, 0, g);                      // cockpit windows
+  for (let k = -4; k <= 3; k++) [-1, 1].forEach(sd => put(box3(.35, .35, .05, '#bfe3ff', {shadow: false}), k * 1.2, Y + .35, sd * 1.13, g));
+  const wingS = new THREE.Shape(); wingS.moveTo(1.6, 0); wingS.lineTo(-1.6, 0); wingS.lineTo(-3.4, 8); wingS.lineTo(-2.2, 8); wingS.closePath();
+  [-1, 1].forEach(sd => { const w = mesh(new THREE.ExtrudeGeometry(wingS, {depth: .22, bevelEnabled: false}), col, {outline: .02}); w.rotation.x = sd * Math.PI / 2; w.position.set(.6, Y - .5, 0); if (sd > 0) w.position.y += .22; g.add(w);
+    const eng = group3(g, .6, Y - 1.3, sd * 3.6); const c = cyl3(.62, .55, 2.2, '#c6ccd2', {outline: .03}); c.rotation.z = Math.PI / 2; eng.add(c);
+    const f = group3(eng, 1.12, 0, 0); put(cyl3(.5, .5, .05, '#22313f', {shadow: false}), 0, 0, 0, f).rotation.z = Math.PI / 2;
+    for (let b = 0; b < 3; b++) { const bl = box3(.04, .9, .14, '#e8eef2', {shadow: false}); bl.rotation.x = b * Math.PI / 3; f.add(bl); } fans.push(f);
+    const stab = box3(1.6, .14, 3.4, col, {outline: .03}); stab.position.set(-8.2, Y + .6, sd * 1.9); stab.rotation.y = -sd * .3; g.add(stab); });
+  const fin = new THREE.Shape(); fin.moveTo(0, 0); fin.lineTo(-2.6, 0); fin.lineTo(-3.4, 3.2); fin.lineTo(-2.3, 3.2); fin.closePath();
+  const fm = mesh(new THREE.ExtrudeGeometry(fin, {depth: .2, bevelEnabled: false}), o.fin || '#e2483d', {outline: .03}); fm.position.set(-6.6, Y + .6, -.1); g.add(fm);
+  const gear = group3(g, 0, Y - 1.1, 0);
+  [[5, 0], [-.6, 1.3], [-.6, -1.3]].forEach(([x, z]) => { put(box3(.14, 1.0, .14, '#8b939b'), x, -.5, z, gear); const w = wheel3(.32, .22); w.position.set(x, -.85, z); gear.add(w); });
+  g.userData = {gear, fans, top: Y + 1.15, finTop: [-9.6, Y + 3.8, 0]}; return g;
+}
+// runway along x: asphalt, centre line, threshold piano keys at x0, edge lights, approach-light bars before x0 (userData.lights, userData.approach)
+function runway3(parent, x0 = -40, len = 120, w = 9, z = 0) {
+  const g = group3(parent, 0, 0, z), lights = [], approach = [];
+  put(mesh(new THREE.PlaneGeometry(len, w), '#4a525a', {shadow: false}), x0 + len / 2, .02, 0, g).rotation.x = -Math.PI / 2;
+  for (let x = x0 + 8; x < x0 + len - 2; x += 6) put(mesh(new THREE.PlaneGeometry(3, .25), '#f4f1e6', {shadow: false}), x, .03, 0, g).rotation.x = -Math.PI / 2;
+  for (let k = -3; k <= 3; k++) put(mesh(new THREE.PlaneGeometry(3.2, .6), '#f4f1e6', {shadow: false}), x0 + 2.2, .03, k * 1.15, g).rotation.x = -Math.PI / 2;
+  for (let x = x0; x <= x0 + len; x += 5) [-1, 1].forEach(sd => lights.push(put(ball3(.16, '#fff3c4', {glow: '#fff3c4', gi: 1.4, shadow: false}), x, .2, sd * (w / 2 + .3), g)));
+  for (let k = 1; k <= 7; k++) { const bar = group3(g, x0 - k * 4, 0, 0); put(box3(.12, .5, 4, '#5b636b'), 0, .25, 0, bar);
+    for (let j = -2; j <= 2; j++) put(ball3(.18, '#ffffff', {glow: '#ffffff', gi: 1.6, shadow: false}), 0, .6, j * .8, bar); approach.push(bar); }
+  g.userData = {lights, approach, x0, len}; return g;
+}
+// joke giant fan (never a real fact): ring + 3 blades on a tower. userData.blades (spin rotation.x). Faces +x, hub at height 11*s
+function giantFan3(parent, x, z, s = 1) {
+  const g = group3(parent, x, 0, z); g.scale.setScalar(s);
+  put(box3(1.4, 11, 1.4, '#8b939b', {outline: .02}), 0, 5.5, 0, g); put(box3(5, .6, 5, '#5b636b'), 0, .3, 0, g);
+  const head = group3(g, .4, 11, 0); const ring = mesh(new THREE.TorusGeometry(6, .35, 10, 40), '#e2483d', {outline: .03}); ring.rotation.y = Math.PI / 2; head.add(ring);
+  const blades = group3(head, .3, 0, 0); put(ball3(.9, '#f2c14e', {outline: .04}), 0, 0, 0, blades);
+  for (let k = 0; k < 3; k++) { const b = box3(.2, 5.4, 1.8, '#e8eef2', {outline: .03}); b.position.y = 2.8; const arm = group3(blades, 0, 0, 0); arm.rotation.x = k * Math.PI * 2 / 3; b.rotation.y = .35; arm.add(b); }
+  g.userData.blades = blades; return g;
+}
+// landing radio beams (schematic): localiser = vertical green sheet along the runway centre line (left/right),
+// glide path = sloping orange sheet rising back from the touchdown point (up/down). Both extend toward -x from xT.
+// userData.loc / userData.gp scale.y 0..1 to grow them; angle exaggerated for clarity
+function ilsBeams3(parent, xT, len = 70, slope = .16, z = 0) {
+  const g = group3(parent, 0, 0, z);
+  const mk = col => new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: .32, side: THREE.DoubleSide, depthWrite: false, fog: false});
+  const loc = group3(g, xT, 0, 0); const lp = new THREE.Mesh(new THREE.PlaneGeometry(len, 16), mk('#2fd37a')); lp.position.set(-len / 2, 8, 0); loc.add(lp);
+  const gp = group3(g, xT, 0, 0); const gpp = new THREE.Mesh(new THREE.PlaneGeometry(len, 14), mk('#f28a2e')); gpp.rotation.x = -Math.PI / 2; gpp.position.set(-len / 2, 0, 0); gp.add(gpp); gp.rotation.z = -slope;
+  [[xT + 60, 0], [xT + 4, 7]].forEach(([x, zz], k) => { const a = group3(g, x, 0, zz); put(box3(.6, 1.4, k ? .6 : 6, k ? '#f28a2e' : '#2fd37a', {outline: .03}), 0, .7, 0, a);
+    put(box3(.2, 2.6, .2, '#8b939b'), 0, 2.1, 0, a); });
+  g.userData = {loc, gp, slope, xT}; return g;
+}
+// height of the glide path above the ground at x (matches ilsBeams3's slope)
+const gpY = (B, x) => Math.max(0, (B.userData.xT - x) * Math.tan(B.userData.slope));
+function envAirport(root, kind = 'fog') {
+  if (kind === 'fog') sky3('#c9d0d6', '#e3e7ea'); else sky3('#9fd8ff', '#fff3dc');
+  ground3(root, kind === 'fog' ? '#a9b48a' : '#b9c97a');
+  const rw = runway3(root, -40, 140, 10, 0);
+  [[-30, -22], [-8, -26], [16, -22], [40, -28], [62, -21], [-52, -24]].forEach(([x, z], k) => neem3(root, x, z, 1.2 + (k % 2) * .3));
+  sign3(root, 'DELHI', 8, -10);
+  const tw = group3(root, 30, 0, -16); put(cyl3(1.2, 1.6, 14, '#e8e2d6', {outline: .012}), 0, 7, 0, tw); put(cyl3(2.6, 2.2, 2.2, '#8fc8e8', {outline: .02}), 0, 15, 0, tw); put(cyl3(2.8, 2.8, .4, '#5b636b'), 0, 16.3, 0, tw);
+  return rw;
+}
+
 // ---------- scene registry (shares SCENES/CUES with lib.js) ----------
 const SETUP3 = {}; let CUR3 = null, REFS3 = null;
 function SCENE3(id, natural, setup, draw) { SETUP3[id] = setup; SCENES[id] = {natural, draw}; }
