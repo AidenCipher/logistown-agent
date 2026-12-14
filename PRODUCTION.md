@@ -58,11 +58,7 @@ You are Logistown's daily producer. Each run makes **one** new Short for the nex
      - **Indian look:** build sets with the India kit in `motion/lib3d.js`: `envIndia(root, 'village'|'city'|'highway')`, `indiaTruck3` (hand-painted, HORN OK PLEASE), `autoRickshaw3`, `bullockCart3`, `bull3` (also cows), `neem3`, `hut3`, `cityBlock3`, `sign3` (green highway signs), `tollPlaza3`, `MARIGOLD` confetti, Lo's `kurta` outfit and `bhangra` dance. Add new Indian props to the kit (with a comment) when an episode needs them. Never draw a map outline of India; use schematic layouts with city signs instead.
      - Use a `LEVEL n/N` tracker instead of FIX 1/2/3, put Pidge (`pidge3d`) hidden in one shot, `followCard` in the last scene, and end the last scene with `loopCut(t, N, '01')`.
      - Keep HUD between y=250 and y=1260, and keep y=1270–1520 clear for captions. Frame the subject in the middle of the screen. The 3D world may fill the whole frame.
-   - **Write for the voice.** The narrator is Kokoro `af_heart`. It takes its emotion and pauses from punctuation, and the build adds a clear beat after every mark:
-  - Use `!` for surprise and payoffs, `?` for real questions, and `...` before a reveal (the longest pause).
-  - Use `,` and `—` for short breaths and `:` before a step ("Step one: a plank.").
-  - Keep sentences short, and use an exclamation or question in most lines so the read never goes flat.
-  - Don't use ALL CAPS or emoji in `lines[].text`, because the voice can't read them.
+   - **Script craft. This matters more than anything else in the episode.** (Owner feedback, 14 Dec 2026: the scripts had "no cohesion, no emotion, very monotonous".) Read `SCRIPTING.md` and follow it for every script, including the draft → critique → rewrite loop. A script that fails its checklist must not be pushed.
 - **What the data says works:**
      - The first frame is a strange, concrete picture or an X-vs-Y comparison, never an abstract question.
      - The first upgrade lands by about 6 s.
