@@ -1,3 +1,5 @@
+// @use rapier
+// @use pixelfx
 // ---------- Logistown batch kit (EP005+): shared helpers prepended to each episode's scenes ----------
 function tick(x, y, s, color = C.green) {
   if (s <= 0) return;
@@ -89,21 +91,23 @@ function holdPot(lo, pot) { lo.add(pot); pot.position.set(0, .98, .55); }
 function canRow(root, n, x0, z, dx = .7) { const a = []; for (let k = 0; k < n; k++) a.push(put(milkCan3(), x0 + k * dx, 0, z, root)); return a; }
 function panelBox(x, y, w, h) { ctx.fillStyle = 'rgba(255,255,255,.96)'; rr(x, y, w, h, 40); ctx.fill(); }
 
-// 01 "This is Lo, one cow, and one brass pot of milk."
-SCENE3('01', 4.0, root => {
+// 01 "This brass pot is warm milk from Lo's cow, in a village in Andhra Pradesh."
+SCENE3('01', 5.0, root => {
   envIndia(root, 'village'); const cow = put(cow3(), 1.4, 0, -.4, root); cow.rotation.y = -.5;
   const lo = put(lo3d({outfit: 'kurta'}), -.9, 0, .4, root); lo.rotation.y = .35; const pot = brassPot3(1); holdPot(lo, pot);
-  return {cow, lo, pot};
+  const steam = makePuffs(root, 5, '#ffffff'); return {cow, lo, pot, steam};
 }, (t, r) => {
   lo3dPose(r.lo, 'push', 0); r.lo.userData.rig.torso.rotation.x = 0; r.lo.userData.rig.head.rotation.x = 0; r.lo.userData.rig.armL.rotation.x = r.lo.userData.rig.armR.rotation.x = -.95; r.lo.userData.rig.body.position.y = Math.abs(Math.sin(t * 2)) * .02;
   r.cow.userData.head.rotation.z = Math.sin(t * 1.5) * .08; r.cow.userData.head.rotation.y = Math.sin(t * .9) * .15;
-  camMove(seg(t, 0, 4.0), [[.4, 1.6, 9.5], [-.1, 1.3, 0]], [[.2, 1.8, 11], [-.1, 1.3, 0]], 40, 40);
+  drivePuffs(r.steam, t * .6, -.75, 1.5, 1.05, [0, .05], 1, .14);
+  camMove(seg(t, 0, 5.0), [[-.5, 1.6, 4.2], [-.6, 1.3, .6]], [[.2, 1.8, 11], [-.1, 1.3, 0]], 40, 40);
+  pill(540, 1180, 'A VILLAGE IN ANDHRA PRADESH', C.green, back(seg(t, 2.4, 2.7)));
   card(540, 330, 'BUILD A MILK TRAIN', 'starting from one cow', C.blue, 1 + .05 * Math.sin(seg(t, 0, .5) * Math.PI));
   tracker('LEVEL', 1, 5, 1);
 });
 CUE('01', [[0, 'whoosh', .9], [.1, 'pop'], [1.6, 'boing', .3], [2.6, 'ding', .3]]);
 
-// 02 "His aunt's sweet shop in Delhi needs two lakh litres for the wedding rush. By Saturday."
+// 02 "His aunt's Delhi sweet shop needs two lakh litres for the wedding rush. By Saturday."
 SCENE3('02', 5.6, root => {
   envIndia(root, 'village'); const cow = put(cow3(), 1.4, 0, -.4, root); cow.rotation.y = -.5;
   const lo = put(lo3d({outfit: 'kurta'}), -.9, 0, .4, root); lo.rotation.y = .35; holdPot(lo, brassPot3(1));
@@ -120,7 +124,7 @@ SCENE3('02', 5.6, root => {
 });
 CUE('02', [[.1, 'pop'], [1.6, 'tick', .3], [2.2, 'tick', .3], [2.8, 'tick', .3], [3.4, 'ding', .6], [3.8, 'pop'], [4.0, 'boing', .5]]);
 
-// 03 "So his whole village in Andhra Pradesh pours milk into his cans."
+// 03 "So the whole village pours milk into Lo's cans."
 SCENE3('03', 4.4, root => {
   envIndia(root, 'village'); const cans = canRow(root, 9, -3.2, 1.2, .8);
   const cows = [[-4, -2.2], [-1, -2.6], [2, -2.2], [5, -2.6]].map(([x, z], k) => { const c = put(cow3(), x, 0, z, root); c.rotation.y = .3 + k * .2; return c; });
@@ -136,7 +140,7 @@ SCENE3('03', 4.4, root => {
 });
 CUE('03', [[.1, 'pop'], [.3, 'pop', .3], [.86, 'pop', .3], [1.42, 'pop', .3], [1.98, 'pop', .3], [2.54, 'pop', .3], [2.8, 'chime', .4]]);
 
-// 04 "But the sun is fierce, and warm milk sours in three or four hours."
+// 04 "But the sun beats down. Warm milk sours in three or four hours."
 SCENE3('04', 5.0, root => {
   sky3('#ffb35c', '#ffe9c2'); ground3(root, '#d9a868'); [[-9, -9], [10, -12], [-17, -4]].forEach(([x, z]) => neem3(root, x, z, 1));
   const sun = put(ball3(3, '#fff1a8', {glow: '#ffd166', gi: 1.4, shadow: false}), 6, 18, -30, root);
@@ -148,7 +152,7 @@ SCENE3('04', 5.0, root => {
   drivePuffs(r.puffs, t, 0, .9, 0, [0, 0], t > 2.4 ? 1 : 0, .8);
   camOrbit([0, .6, 0], 6.5, lerp(-.5, .5, ease(seg(t, 0, 5))), 2.2, 40);
   thermo(900, 820, lerp(4, 30, ease(seg(t, .3, 1.8))), back(seg(t, .2, .5)));
-  withAlpha(seg(t, 1.8, 2.1), () => { panelBox(140, 560, 560, 220); txt(420, 680, `${Math.min(4, Math.floor(lerp(0, 4.2, seg(t, 2.0, 3.6))))} HRS`, 96, C.red); txt(420, 740, 'UNTIL IT TURNS SOUR', 28, C.muted); });
+  withAlpha(seg(t, 1.8, 2.1), () => { panelBox(140, 560, 560, 220); txt(420, 680, '3–4 HRS', 96, C.red); txt(420, 740, 'UNTIL IT TURNS SOUR', 28, C.muted); });
   if (t > 2.8) { wavyLines(420, 1060, t, '#8bc34a', 3); wavyLines(640, 1080, t + .3, '#8bc34a', 3); }
   card(540, 330, 'HOT SUN', 'warm milk sours fast', C.red, back(seg(t, .1, .4)));
   tracker('LEVEL', 1, 5, 1);
@@ -161,7 +165,7 @@ SCENE3('05', 3.6, root => {
   envIndia(root, 'village'); const gl = put(glacier3(1), 0, 0, 0, root);
   const rope = line3(root, '#7a5a3c'); const lo = put(lo3d({outfit: 'kurta'}), 6, 0, 0, root); lo.rotation.y = ROT_X;
   const lo2 = put(lo3d({outfit: 'kurta'}), 0, 4.6, 0, root); lo2.visible = false;
-  sign3(root, 'HIMALAYAS → 2,000 KM', -9, -4, .3, '#8e6bd1'); return {gl, rope, lo, lo2};
+  sign3(root, 'FROM THE HIMALAYAS', -9, -4, .3, '#8e6bd1'); return {gl, rope, lo, lo2};
 }, (t, r) => {
   const x = -8 + ease(seg(t, 0, 2.2)) * 8; r.gl.position.x = x; r.lo.position.x = x + 6.5; lo3dPose(r.lo, 'push', t); r.lo.rotation.y = -ROT_X;
   aimLine(r.rope, [x + 2, 1.4, 0], [x + 6.2, 1.3, 0]); r.rope.visible = t < 2.4;
@@ -172,21 +176,29 @@ SCENE3('05', 3.6, root => {
 });
 CUE('05', [[.1, 'pop'], [.3, 'whoosh', .6], [1.0, 'thud', .4], [2.2, 'thud', .9], [2.5, 'boing', .5]]);
 
-// 06 "It melts by the next village. Puddles."
+// 06 "It melts by the next village. Puddles."  (Rapier: the glacier cracks into ice chunks that tumble and melt; pixelfx splash on the puddle)
+const ICE = [[0, 3.2, 0], [1.2, 2.4, .5], [-1.1, 2.6, -.3], [.4, 4.0, -.2], [-.5, 1.8, 1.0], [1.5, 1.4, -.6], [-1.6, 1.2, .6], [.2, 2.0, 1.2], [.9, 3.4, -.9]];
 SCENE3('06', 3.0, root => {
-  envIndia(root, 'village'); const gl = put(glacier3(1), 0, 0, 0, root);
-  const pud = put(cyl3(1, 1, .04, '#7cc6f2', {shadow: false}), 0, .02, 0, root); const lo = put(lo3d({outfit: 'kurta'}), 2.4, 0, 1.6, root);
-  return {gl, pud, lo};
+  envIndia(root, 'village');
+  const track = physBake({seconds: 3.2, ground: {size: [30, .5, 30], pos: [0, -.5, 0], friction: .6},
+    bodies: ICE.map((p, k) => ({id: 'ice' + k, shape: 'box', size: [.45, .45, .45], pos: p, rot: [Math.sin(k) * .3, 0, Math.cos(k) * .3, .95],
+      vel: [(p[0] || .3) * 1.6, 2.5 + (k % 3), (p[2] || .2) * 1.6], angvel: [k % 3, (k + 1) % 2 * 2, 1], restitution: .3, at: .25}))});
+  const chunks = ICE.map((p, k) => { const b = mesh(new THREE.DodecahedronGeometry(.55, 0), k % 2 ? '#d6f1ff' : '#b8e4fb', {outline: .03}); b.material = mat(k % 2 ? '#d6f1ff' : '#b8e4fb', {glow: '#9fd8ff', gi: .35}); root.add(b); return b; });
+  const pud = put(cyl3(1, 1, .04, '#7cc6f2', {shadow: false}), 0, .02, 0, root); const lo = put(lo3d({outfit: 'kurta'}), 2.8, 0, 2.2, root);
+  return {track, chunks, pud, lo};
 }, (t, r) => {
-  const m = ease(seg(t, .1, 1.9)); r.gl.scale.set(1 - m * .7, Math.max(.01, 1 - m), 1 - m * .7); r.pud.scale.set(1 + m * 2.2, 1, 1 + m * 2.2);
-  lo3dPose(r.lo, t > 2.0 ? 'sit' : 'panic', t); r.lo.rotation.y = -.5;
-  camMove(seg(t, 0, 3), [[0, 20, 4], [0, 0, 0]], [[0, 13, 7], [.4, 0, .4]], 44, 44);
-  card(540, 330, 'PUDDLES.', '', C.blue, back(seg(t, 1.6, 1.9)));
+  const m = ease(seg(t, .9, 2.3));
+  r.chunks.forEach((c, k) => { physPose(r.track, 'ice' + k, t, c); c.scale.setScalar(Math.max(.001, 1 - m)); });
+  r.pud.scale.set(.3 + m * 3.4, 1, .3 + m * 3.4);
+  lo3dPose(r.lo, t > 2.0 ? 'sit' : 'panic', t); r.lo.rotation.y = -.6;
+  camMove(seg(t, 0, 3), [[1.5, 6, 11], [0, 1.5, 0]], [[1, 11, 9], [.5, 0, .5]], 44, 44, shakeAt(t, .3, .35, .12), t);
+  if (t > 1.8) { const [sx, sy] = toScreen(0, .1, 0); pxfx(ctx, 'water/splash', {x: sx, y: sy - 80, scale: 5, t: t - 1.8}); }
+  card(540, 330, 'PUDDLES.', '', C.blue, back(seg(t, 1.9, 2.2)));
   tracker('LEVEL', 2, 5, 1);
 });
-CUE('06', [[.1, 'hiss', .6], [1.0, 'hiss', .4], [1.6, 'pop'], [2.0, 'thud', .4]]);
+CUE('06', [[.25, 'crack', .9], [.4, 'thud', .6], [.8, 'thud', .4], [1.1, 'hiss', .6], [1.8, 'pop'], [2.0, 'thud', .4]]);
 
-// 07 "So he thinks smaller: a village tank that chills every can to four degrees."
+// 07 "So he thinks smaller: a village tank that chills every can to four degrees, fast."
 SCENE3('07', 5.4, root => {
   envIndia(root, 'village'); hut3(root, -1, -4, 1.4, '#f1d7b0');
   const bmc = put(bmc3(), 0, 0, 0, root); const cans = canRow(root, 5, -3.4, 2.4, .9);
@@ -217,7 +229,7 @@ SCENE3('08', 4.4, root => {
 });
 CUE('08', [[.1, 'pop'], [1.0, 'whoosh', .6], [1.4, 'tick', .3], [2.0, 'tick', .3], [2.6, 'tick', .3], [3.0, 'ding', .5]]);
 
-// 09 "So he loads tanker trucks, insulated like giant flasks."
+// 09 "So it rides in tanker trucks, insulated like giant flasks."
 SCENE3('09', 3.6, root => {
   envIndia(root, 'highway'); const trucks = [0, 1, 2].map(k => put(milkTruck3(), -k * 11, 0, -1.8, root));
   const lo = put(lo3d({outfit: 'kurta'}), -1.6, 3.45, -1.8, root); lo.rotation.y = ROT_X; return {trucks, lo};
@@ -230,8 +242,8 @@ SCENE3('09', 3.6, root => {
 });
 CUE('09', [[.1, 'pop'], [.4, 'engine', .8], [1.2, 'honk', .4]]);
 
-// 10 "Thursday night. The tankers crawl through traffic. They won't make it."  (the low point)
-SCENE3('10', 4.2, root => {
+// 10 "Thursday night. The tankers sit in a jam, engines ticking. They won't make it."  (the low point)
+SCENE3('10', 4.8, root => {
   envIndia(root, 'highway'); S3.background = null; sky3('#14213d', '#3a4a6b');
   const tr = put(milkTruck3({lights: true}), 0, 0, -1.8, root);
   const jam = [[-11, -1.8], [11, -1.8], [22, -1.8], [-22, -1.8], [-8, 2.2], [-18, 2.2], [17, 2.2]].map(([x, z], k) => k % 3 === 2 ? put(autoRickshaw3(), x, 0, z, root) : put(indiaTruck3({cab: ['#3d6ea8', '#e2483d', '#8e6bd1'][k % 3]}), x, 0, z, root));
@@ -239,7 +251,7 @@ SCENE3('10', 4.2, root => {
 }, (t, r) => {
   const x = t * .25; r.tr.position.x = x; r.lo.position.x = x - 1.6; lo3dPose(r.lo, t > 2.6 ? 'sit' : 'panic', t); r.lo.rotation.y = .6;
   camMove(seg(t, 0, 4.2), [[x + 14, 9, 18], [x, 2, -1]], [[x + 4, 5.5, 12], [x - 1, 3.0, -1.8]], 42, 40);
-  withAlpha(seg(t, .3, .6), () => { panelBox(290, 880, 500, 200); txt(540, 1000, 'THU 11 PM', 84, C.navy); txt(540, 1055, 'DEADLINE: SATURDAY', 28, C.muted); });
+  withAlpha(seg(t, .3, .6), () => { panelBox(290, 880, 500, 200); txt(540, 1000, 'THURSDAY', 84, C.navy); txt(540, 1055, 'DEADLINE: SATURDAY', 28, C.muted); });
   card(540, 330, 'STUCK.', 'the clock is ticking', C.red, back(seg(t, .1, .4)));
   tracker('LEVEL', 4, 5, 1); cross(840, 900, back(seg(t, 2.8, 3.1)));
 });
@@ -261,15 +273,16 @@ SCENE3('11', 5.2, root => {
   const n = Math.min(6, Math.floor(seg(t, 1.4, 3.4) * 6.99));
   withAlpha(seg(t, 1.2, 1.5), () => { panelBox(220, 560, 640, 230); txt(540, 680, `${n} × 40,000 L`, 80, C.blue); txt(540, 750, `= ${(n * 40000).toLocaleString('en-IN')} LITRES`, 34, n === 6 ? C.green : C.muted); });
   card(540, 330, 'THE MILK TRAIN', 'one train, six tankers', C.blue, back(seg(t, .1, .4)));
+  if (t > 3.3) pxfx(ctx, 'pickups/collect-burst', {x: 540, y: 690, scale: 7, t: t - 3.3});
   tracker('LEVEL', 5, 5, 1); tick(880, 600, back(seg(t, 3.5, 3.8)));
 });
 CUE('11', [[.1, 'pop'], [.3, 'click', .5], [1.5, 'tick', .3], [1.85, 'tick', .3], [2.2, 'tick', .3], [2.55, 'tick', .3], [2.9, 'tick', .3], [3.3, 'ding', .7], [3.6, 'engine', .7]]);
 
-// 12 "Two thousand three hundred kilometres, in about thirty hours."
+// 12 "Two thousand three hundred kilometres... in about thirty hours."
 SCENE3('12', 3.6, root => {
   envIndia(root, 'highway'); track3(root, 400, 0, -9, 0); for (let k = -8; k < 12; k++) mast3(root, k * 14, -11.6, 6.2, -1); wire3(root, -120, 170, 6.5, -9);
   const tr = train3(root, elecLoco3(), [0, 1, 2, 3, 4, 5].map(() => milkWagon3()), 0, -9);
-  const sg = sign3(root, 'DELHI 1,150 KM', 50, -3, 0, '#1f7a4a'); return {tr};
+  const sg = sign3(root, 'NEW DELHI →', 50, -3, 0, '#1f7a4a'); return {tr};
 }, (t, r) => {
   const x = t * 22; r.tr.position.x = x; spinTrain(r.tr, x); r.tr.userData.cars[0].userData.panto.scale.y = 1;
   cam([x - 4, 3.2, 6], [x - 18, 2.6, -9], 46);
@@ -279,16 +292,18 @@ SCENE3('12', 3.6, root => {
 });
 CUE('12', [[.1, 'whoosh', .8], [.3, 'engine', .6], [1.2, 'tick', .3], [2.0, 'tick', .3], [3.0, 'ding', .6]]);
 
-// 13 "Saturday morning, the kheer is bubbling and the guests line up."
+// 13 "Saturday morning, the kheer bubbles and the queue reaches the door."
 SCENE3('13', 4.4, root => {
   envIndia(root, 'city'); const k = put(kadhai3(), 0, 0, -4, root); const puffs = makePuffs(root, 7, '#ffffff');
   const lo = put(lo3d({outfit: 'kurta'}), 2.2, 0, -3.0, root); lo.rotation.y = -.5; const conf = makeConfetti(root, 90, MARIGOLD);
-  const cans = canRow(root, 3, -3.6, -2.6, .7); return {k, puffs, lo, conf};
+  const cans = canRow(root, 3, -3.6, -2.6, .7);
+  const queue = ['#e2483d', '#8e6bd1', '#2fb39a', '#f2c14e', '#f28bb0', '#4f8fd9'].map((c, i) => { const q = put(lo3d({outfit: 'kurta', suit: c, hair: i % 2 === 0}), -1.8 - i * .95, 0, -6.4 - (i % 2) * .3, root); q.rotation.y = ROT_X; return q; });
+  return {k, puffs, lo, conf, queue};
 }, (t, r) => {
-  drivePuffs(r.puffs, t, 0, 1.4, -4, [0, .3], 1, .7); lo3dPose(r.lo, 'bhangra', t); driveConfetti(r.conf, t, .6, [0, 8, -4], 10);
+  drivePuffs(r.puffs, t, 0, 1.4, -4, [0, .3], 1, .7); lo3dPose(r.lo, 'bhangra', t); r.queue.forEach((q, i) => lo3dPose(q, 'idle', t + i)); driveConfetti(r.conf, t, .6, [0, 8, -4], 10);
   camOrbit([.4, 1.4, -4], 9, lerp(-.6, .4, ease(seg(t, 0, 4.4))), lerp(4, 2.4, seg(t, 0, 4.4)), 42);
   card(540, 330, 'SATURDAY', 'the milk made it', C.green, back(seg(t, .1, .4)));
-  pill(540, 560, 'KHEER FOR 500 GUESTS 🍚', C.orange, back(seg(t, 1.4, 1.7)));
+  pill(540, 1180, 'THE QUEUE REACHES THE DOOR', C.orange, back(seg(t, 1.8, 2.1)));
 });
 CUE('13', [[.1, 'pop'], [.3, 'hiss', .4], [.6, 'chime', .6], [1.4, 'pop']]);
 

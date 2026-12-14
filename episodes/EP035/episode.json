@@ -1,7 +1,7 @@
 {
  "id": "EP035",
- "title": "How to build a milk train, starting from one cow",
- "description": "Lo has to get two lakh litres of milk from his village in Andhra Pradesh to a Delhi sweet shop by Saturday. The glacier is a joke. The real bits: in hot weather, raw milk can spoil within 3-4 hours of milking, so village bulk milk coolers chill it to about 4°C; insulated stainless-steel road tankers keep pre-cooled milk cold on long hauls; and Indian Railways' 'Doodh Duronto' milk trains carried milk about 2,300 km from Renigunta (Andhra Pradesh) to Delhi in about 30 hours, in 40,000-litre tankers, normally six per train (2021 figures).\n\nSources: NCDC sample project report 'Cold Chain in Milk Procurement'; Bureau of Indian Standards, road milk tanker standard (scope); PIB, Ministry of Railways press release on Doodh Duronto (Aug 2021).",
+ "title": "Two lakh litres of milk, 2,300 km to Delhi, by Saturday",
+ "description": "Lo has to get two lakh litres of milk from his village in Andhra Pradesh to his aunt's sweet shop in Delhi by Saturday, and ends up building a milk train. The glacier is a joke. The real bits: raw milk's natural defences hold off bacteria for only the first three to four hours after milking, and cooling it to 4°C within that window keeps its quality, which is why villages chill milk in bulk coolers; insulated tankers keep pre-cooled milk cold on the road; and Indian Railways' 'Doodh Duronto' milk trains carry milk about 2,300 km from Renigunta (Andhra Pradesh) to H. Nizamuddin (Delhi) in about 30 hours, normally with six 40,000-litre milk tankers (2021 figures).\n\nSources: FAO Gateway to dairy production and products, 'Milk preservation'; PIB, Ministry of Railways, 'Doodh Duronto from Renigunta transports 10 crore litres of milk to the National Capital' (10 Aug 2021).",
  "tags": [
   "milk train",
   "indian railways",
@@ -13,28 +13,28 @@
   "explained"
  ],
  "publish_at": "2026-12-19T22:30:00+05:30",
- "instagram_caption": "Step 1: one cow. Step 3: drag a glacier down from the Himalayas, obviously 🧊🐄🚂 How Delhi's milk can come 2,300 km by train, Logistown style. Tag a friend who can't start the day without chai ☕\n\nSpot Pidge? 🐦 Train or truck: which would you trust with your milk?\n\n#milk #indianrailways #coldchain #logistics #india",
+ "instagram_caption": "Two lakh litres of milk, 2,300 km to Delhi, and only until Saturday... so Lo drags a glacier down from the Himalayas 🧊🐄🚂 Tag a friend who can't start the day without chai ☕\n\nSpot Pidge? 🐦 Train or truck: which would you trust with your milk?\n\n#milk #indianrailways #coldchain #logistics #india",
  "format": "3d",
  "lines": [
   {
    "shot": "01",
    "scene": "01",
-   "text": "This is Lo, one cow, and one brass pot of milk."
+   "text": "This brass pot is warm milk from Lo's cow, in a village in Andhra Pradesh."
   },
   {
    "shot": "02",
    "scene": "02",
-   "text": "His aunt's sweet shop in Delhi needs two lakh litres for the wedding rush. By Saturday."
+   "text": "His aunt's Delhi sweet shop needs two lakh litres for the wedding rush. By Saturday."
   },
   {
    "shot": "03",
    "scene": "03",
-   "text": "So his whole village in Andhra Pradesh pours milk into his cans."
+   "text": "So the whole village pours milk into Lo's cans."
   },
   {
    "shot": "04",
    "scene": "04",
-   "text": "But the sun is fierce, and warm milk sours in three or four hours."
+   "text": "But the sun beats down. Warm milk sours in three or four hours."
   },
   {
    "shot": "05",
@@ -49,7 +49,7 @@
   {
    "shot": "07",
    "scene": "07",
-   "text": "So he thinks smaller: a village tank that chills every can to four degrees."
+   "text": "So he thinks smaller: a village tank that chills every can to four degrees, fast."
   },
   {
    "shot": "08",
@@ -59,12 +59,12 @@
   {
    "shot": "09",
    "scene": "09",
-   "text": "So he loads tanker trucks, insulated like giant flasks."
+   "text": "So it rides in tanker trucks, insulated like giant flasks."
   },
   {
    "shot": "10",
    "scene": "10",
-   "text": "Thursday night. The tankers crawl through traffic. They won't make it."
+   "text": "Thursday night. The tankers sit in a jam, engines ticking. They won't make it."
   },
   {
    "shot": "11",
@@ -79,7 +79,7 @@
   {
    "shot": "13",
    "scene": "13",
-   "text": "Saturday morning, the kheer is bubbling and the guests line up."
+   "text": "Saturday morning, the kheer bubbles and the queue reaches the door."
   },
   {
    "shot": "14",

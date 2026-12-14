@@ -1,26 +1,32 @@
-# EP035 script notes: How to build a milk train, starting from one cow
+# EP035 script notes (remake, 14 Dec 2026)
 
-Topic pick (14 Dec 2026, slot 19 Dec 22:30 IST): Indian winter is the milk "flush" season and peak wedding season; the last live episode (EP029, pallets) was warehousing, so today switches domain to cold chain + trains. Not used before in episodes/ or reference/.
+Slot unchanged: 19 Dec 2026, 22:30 IST. Topic unchanged: a milk train from one cow (India dairy cold chain). Remade because the build gate needs the SCRIPTING.md method + TREATMENT.md.
 
-## Draft 1 (216 words, too long, ~75 s)
-Too many words; line 4 and line 7 were 24-26 words and read like explanations; "Cold milk stays fresh" and "Lo does the maths" repeated beats.
+## Starting point: the 14 Dec morning draft (160 words)
+Critique against SCRIPTING.md:
+- Goal + deadline in lines 1–2: pass.
+- But/so chain: pass.
+- Low point: pass (Thursday night jam).
+- Earned numbers: pass.
+- Sensory detail: weak. Only "fierce sun", "puddles", "kheer bubbling". **Fail** for the new "descriptive" rule.
+- Line 1 "This is Lo, one cow, and one brass pot of milk." is a list, not a scene: no place, no warmth. **Fail** (read-aloud test).
+- "The tankers crawl through traffic." tells the jam instead of showing it. **Fail**.
+- "The guests line up" is flat for the payoff. Weak.
+- On-screen numbers not in the script (glacier "2,000 km", "THU 11 PM", "1,150 km", "500 guests"). **Fail** (playbook rule).
 
-## Critique of draft 2 (168 words)
-- Goal + deadline in line 1-2: PASS (two lakh litres to his aunt's Delhi sweet shop, by Saturday)
-- Lines chained by but/so: PASS (So / But / So / [result] / So / But / So / [low point] / Then)
-- Clear low point before the save: PASS (Thursday night, stuck in traffic, "They won't make it.")
-- Every number answers a felt problem: PASS (3-4 h answers "why can't he just carry it"; 4°C answers the sour milk; 2,300 km sets the distance problem; 6 x 40,000 L answers "two lakh litres"; ~30 h answers the Saturday deadline)
-- Concrete sensory detail: PASS (fierce sun, puddles, kheer bubbling)
-- Short punch line 1-3 words: PASS ("Puddles.")
-- 2 or fewer "!": PASS (0)
-- New ending: PASS (Lo drinks the last pot himself; no "where's that X?" formula from recent episodes)
-- Read-aloud: FAIL at 168 words (over 165, risks > 60 s) -> cut "Cold milk stays fresh" to "It works", trimmed lines 4, 7, 13, 14.
+## Rewrite (pushed), 14 lines, 164 words
+- Line 1 now sets place and warmth: "This brass pot is warm milk from Lo's cow, in a village in Andhra Pradesh."
+- Line 4 split into a short beat: "But the sun beats down. Warm milk sours in three or four hours."
+- Line 7 adds "fast", tying the cooler to the 3–4 hour window.
+- Line 10 shows the jam: "The tankers sit in a jam, engines ticking. They won't make it."
+- Line 13: "the kheer bubbles and the queue reaches the door."
+- Removed every unscripted on-screen number.
 
-## Final (160 words, 14 lines, target ~55-58 s)
-Re-checked all nine items: all PASS.
+Re-check: goal ✔, but/so ✔, low point ✔ (line 10), earned numbers ✔, sensory ✔ (warm milk, sun beats down, engines ticking, kheer bubbles, puddles), punch lines ✔ ("Puddles.", "By Saturday."), 0 "!" ✔, "..." twice before reveals ✔, ending new vs the last 5 (EP036's fish, EP030's bull, old "where's that X?") ✔. Read-aloud: no list items or slogans.
 
-## Fact sources
-- Warm raw milk spoils within 3-4 hours in hot conditions; bulk milk coolers chill to 4°C: NCDC sample DPR "Cold Chain in Milk Procurement".
-- Road milk tankers: insulated stainless-steel tanks keep pre-cooled milk within temperature limits on long hauls: BIS road milk tanker standard (foreword/scope).
-- Doodh Duronto: Renigunta (AP) to H. Nizamuddin, 2,300 km, ~30 h, 40,000 L tankers, normally 6 per train (~2.4 lakh L): PIB, Ministry of Railways, Aug 2021.
-- Joke (not a fact): dragging a glacier from the Himalayas.
+## Facts (opened 14 Dec 2026)
+- Raw milk's natural inhibitors hold bacteria back for the first three to four hours after milking; cooling to 4°C within that window keeps its quality: FAO Gateway to dairy production and products, "Milk preservation".
+- Doodh Duronto: Renigunta to H. Nizamuddin, 2,300 km in about 30 hours; milk tankers of 40,000 L; normally run with 6 tankers: PIB, Ministry of Railways, 10 Aug 2021.
+- 6 × 40,000 L = 2,40,000 L, enough for the story's two lakh litres.
+- Insulated road tankers: shown as "like giant flasks" (description only, no number).
+- Joke, clearly impossible: dragging a glacier from the Himalayas.
