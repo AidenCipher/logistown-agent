@@ -53,10 +53,27 @@ def contact_sheet(video, out):
                     "fps=1/3,scale=270:-1,tile=5x2", "-frames:v", "1", str(out)], check=False)
 
 
+GATE = """NOT BUILT: this episode is missing TREATMENT.md.
+
+Owner's instruction (14 Dec 2026): every episode that is not yet uploaded must use BOTH the new script method
+(SCRIPTING.md) AND the creative toolkit (TOOLKIT.md). Before building:
+1. Run `sh tools/get_skills.sh` and read TOOLKIT.md.
+2. Write episodes/EPxxx/TREATMENT.md following .skills/lemo-opuscar/DIRECTOR.md sections 2-4: benchmark,
+   3 candidate structures, logline and arc, shot list naming a video-shotcraft shot card per shot,
+   beat sheet, sound design table, and which toolkit pieces you use (Rapier physics, pixelfx, Manim,
+   Blender inserts) and why. Use at least one of them where it makes a moment land harder.
+3. Rework the script (SCRIPTING.md, with the critique loop) and scenes.js to match the treatment.
+4. Delete this file and push again.
+"""
+
+
 def build_one(ep):
     from logistown.assemble import build
     ep_dir = ROOT / "episodes" / ep
     (ep_dir / "build_error.txt").unlink(missing_ok=True)
+    if not (ep_dir / "TREATMENT.md").exists():
+        (ep_dir / "build_error.txt").write_text(GATE)
+        raise SystemExit("missing TREATMENT.md (see build_error.txt)")
     # voice: whole script in one pass (natural flow), then cut per line by forced alignment;
     # falls back to line-by-line synthesis if alignment fails
     from logistown.tts import synth_full
