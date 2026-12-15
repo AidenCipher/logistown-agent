@@ -171,7 +171,8 @@ function lo3d(o = {}) {
   [-.2, .21].forEach(x => put(ball3(.05, '#e99a7a', {shadow: false}), x, -.05, .23, rig.head));
   rig.mouth = put(mesh(new THREE.TorusGeometry(.07, .018, 8, 16, Math.PI), '#7a2d2d', {shadow: false}), 0, -.08, .27, rig.head); rig.mouth.rotation.z = Math.PI;
   if (outfit === 'kurta') { put(cyl3(.3, .36, .42, suit, {outline: .03}), 0, -.08, 0, rig.torso); [.12, .26, .4].forEach(y => put(ball3(.025, '#f2c14e', {shadow: false}), 0, y + .12, .3, rig.torso)); }
-  if (o.hair) { put(mesh(new THREE.SphereGeometry(.315, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), '#2a1d17', {outline: .03}), 0, .04, -.02, rig.head); put(ball3(.13, '#2a1d17', {outline: .04}), 0, .12, -.3, rig.head); }
+  // o.hairCol (EP037): hair colour with o.hair, e.g. '#e8e4dc' for Nani's white hair
+  if (o.hair) { const hc = o.hairCol || '#2a1d17'; put(mesh(new THREE.SphereGeometry(.315, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), hc, {outline: .03}), 0, .04, -.02, rig.head); put(ball3(.13, hc, {outline: .04}), 0, .12, -.3, rig.head); }
   if (!o.hair && (outfit === 'courier' || outfit === 'kurta')) { put(mesh(new THREE.SphereGeometry(.31, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), '#2b3a67', {outline: .03}), 0, .05, 0, rig.head);
     put(box3(.3, .04, .28, '#2b3a67'), 0, .07, .3, rig.head); put(ball3(.05, '#f28a2e'), 0, .36, 0, rig.head); }
   if (outfit === 'caveman') for (let k = 0; k < 9; k++) { const c = cone3(.08, .26, '#3b2a1c'); c.position.set(Math.cos(k * .8) * .2, .24, Math.sin(k * .8) * .18 - .04); c.rotation.set(Math.sin(k) * .5, 0, Math.cos(k) * .5); rig.head.add(c); }
@@ -805,6 +806,74 @@ function fish3(col = '#f28a2e') { const g = new THREE.Group(); const b = put(bal
   const tl = cone3(.3, .5, col, {outline: .04, seg: 4}); tl.rotation.z = Math.PI / 2; tl.position.x = -.7; g.add(tl); g.userData.tail = tl;
   put(ball3(.09, '#ffffff', {shadow: false}), .35, .12, .22, g); put(ball3(.05, '#22313f', {shadow: false}), .39, .13, .27, g); return g; }
 // 3D point -> canvas px (call after cam()); for HUD elements that follow an object
+// ---------- INDIA SUGAR kit (EP037): cut sugarcane, cane bundles and piles, standing cane field, tractor + trolley, sugar mill ----------
+// cane stalks are thin jointed canes (~2.6 m) lying along x unless stood up. Colours: fresh '#9cc84a', dry '#c9b46a'.
+// one cane stalk standing along +y: jointed shaft + a tuft of leaves (o.leaves=false for a cut, trimmed stalk)
+function caneStalk3(len = 2.6, o = {}) { const g = new THREE.Group(), col = o.col || '#9cc84a';
+  put(cyl3(.035, .04, len, col, {outline: .06, seg: 10}), 0, len / 2, 0, g);
+  for (let y = .3; y < len - .1; y += .32) put(cyl3(.045, .045, .03, '#6f8f2e', {seg: 10, shadow: false}), 0, y, 0, g);
+  if (o.leaves !== false) for (let k = 0; k < 5; k++) { const l = box3(.06, .9, .012, '#5fae3e', {shadow: false}); l.position.set(0, len + .25, 0); l.rotation.set(Math.sin(k * 2.1) * .7, k * 1.26, Math.cos(k * 1.3) * .7); g.add(l); }
+  return g; }
+// instanced pile of cut cane lying along x: w (along x), d (along z), layers. userData.mat lets a scene recolour it (wilting);
+// userData.setCount(n) shows only the first n stalks (a pile that shrinks or grows)
+function canePile3(parent, x, z, d = 3, layers = 5, len = 2.6) {
+  const per = Math.floor(d / .09), n = per * layers; const geo = new THREE.CylinderGeometry(.04, .045, len, 8); geo.rotateZ(Math.PI / 2);
+  const m = new THREE.MeshToonMaterial({color: '#9cc84a', gradientMap: TOON}); const im = new THREE.InstancedMesh(geo, m, n); const q = new THREE.Object3D();
+  const slope = per / (2 * layers + 2); let k = 0; for (let l = 0; l < layers; l++) { for (let i = 0; i < per; i++) { const inRow = i >= l * slope && i < per - l * slope;
+    q.position.set((rand(k + 7) - .5) * .5, .05 + l * .075, -d / 2 + i * .09); q.rotation.set(0, (rand(k + 3) - .5) * .12, 0); q.scale.setScalar(inRow ? 1 : .0001); q.updateMatrix(); im.setMatrixAt(k++, q.matrix); } }
+  im.castShadow = im.receiveShadow = true; const g = group3(parent, x, 0, z); g.add(im);
+  g.userData.mat = m; g.userData.setCount = c => { im.count = Math.max(0, Math.min(n, Math.round(c))); }; g.userData.n = n; return g; }
+// bundle of trimmed cane tied with two rope rings, ~2.4 m along x
+function caneBundle3(len = 2.4) { const g = new THREE.Group();
+  for (let k = 0; k < 9; k++) { const s = cyl3(.035, .04, len, '#9cc84a', {seg: 8, outline: .05}); s.rotation.z = Math.PI / 2; s.position.set((rand(k) - .5) * .2, .1 + Math.floor(k / 3) * .07, (k % 3 - 1) * .075); g.add(s); }
+  [-.6, .6].forEach(x => { const r = cyl3(.14, .14, .06, '#c99a5a', {seg: 12}); r.rotation.z = Math.PI / 2; r.position.set(x, .17, 0); g.add(r); }); return g; }
+// standing cane field: instanced green canes in rows (w along x, d along z), height h. Cheap enough for a background.
+function caneField3(parent, x, z, w = 20, d = 12, h = 3.0) {
+  const nx = Math.floor(w / .55), nz = Math.floor(d / .7), n = nx * nz; const geo = new THREE.CylinderGeometry(.03, .04, h, 6); geo.translate(0, h / 2, 0);
+  const im = new THREE.InstancedMesh(geo, mat('#7fb23e'), n); const lv = new THREE.InstancedMesh(new THREE.ConeGeometry(.35, 1.2, 5), mat('#4f9a3a'), n); const q = new THREE.Object3D(); let k = 0;
+  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const xx = -w / 2 + i * .55 + (rand(k) - .5) * .2, zz = -d / 2 + j * .7 + (rand(k + 9) - .5) * .2, sc = .85 + rand(k + 4) * .3;
+    q.position.set(xx, 0, zz); q.rotation.set((rand(k + 2) - .5) * .12, 0, (rand(k + 5) - .5) * .12); q.scale.set(1, sc, 1); q.updateMatrix(); im.setMatrixAt(k, q.matrix);
+    q.position.set(xx, h * sc + .2, zz); q.rotation.set(Math.PI, rand(k) * 3, 0); q.scale.set(1, 1, 1); q.updateMatrix(); lv.setMatrixAt(k, q.matrix); k++; }
+  const g = group3(parent, x, 0, z); g.add(im); g.add(lv); im.castShadow = true; return g; }
+// Indian farm tractor: red hood, big rear wheels, small front wheels, seat, exhaust stack. Faces +x, ~3.4 m. userData.rear / front wheel lists, userData.seat
+function tractor3(o = {}) { const g = new THREE.Group(), col = o.color || '#d9302c';
+  put(box3(1.9, .75, .8, col, {outline: .02}), .7, 1.15, 0, g); put(box3(.12, .55, .7, '#3a3f45'), 1.66, 1.1, 0, g);
+  put(box3(.9, .5, 1.1, '#3a3f45', {outline: .02}), -.5, .95, 0, g);
+  put(box3(.5, .12, .5, '#22313f'), -.6, 1.55, 0, g); put(box3(.12, .5, .5, '#22313f'), -.85, 1.8, 0, g);   // seat
+  const sw = cyl3(.2, .2, .04, '#22313f'); sw.rotation.z = .9; sw.position.set(-.15, 1.85, 0); g.add(sw); put(cyl3(.03, .03, .4, '#22313f'), -.05, 1.65, 0, g);
+  put(cyl3(.06, .06, 1.0, '#5b636b', {outline: .06}), 1.1, 1.95, .25, g);   // exhaust
+  [-1, 1].forEach(sd => put(box3(.9, .08, .5, col), -.5, 1.62, sd * .85, g));   // mudguards
+  const rear = [-1, 1].map(sd => put(wheel3(.78, .45, '#2a2a2a', '#f2c14e'), -.5, .78, sd * .85, g));
+  const front = [-1, 1].map(sd => put(wheel3(.42, .25, '#2a2a2a', '#f2c14e'), 1.35, .42, sd * .55, g));
+  [-1, 1].forEach(sd => put(ball3(.1, '#fff6c8', {glow: '#fff6c8', gi: .6}), 1.62, 1.35, sd * .28, g));
+  g.userData.rear = rear; g.userData.front = front; g.userData.seat = [-.6, 1.62, 0]; return g; }
+function spinTractor(T, dist) { T.userData.rear.forEach(w => spinWheel(w, dist / .78)); T.userData.front.forEach(w => spinWheel(w, dist / .42)); }
+// two-wheel farm trolley (hitched behind a tractor at x = +2.1). o.cane: a load of cut cane stacked high over the sides
+function trolley3(o = {}) { const g = new THREE.Group(), col = o.color || '#2f7fbf';
+  put(box3(3.6, .2, 2.0, '#4a525a', {outline: .02}), 0, .95, 0, g);
+  [-1, 1].forEach(sd => put(box3(3.6, .7, .08, col, {outline: .02}), 0, 1.4, sd * .98, g)); [-1, 1].forEach(sd => put(box3(.08, .7, 2.0, col, {outline: .02}), sd * 1.78, 1.4, 0, g));
+  const hitch = box3(1.0, .1, .1, '#3a3f45'); hitch.position.set(2.2, .95, 0); g.add(hitch);
+  const wheels = [-1, 1].map(sd => put(wheel3(.55, .35), 0, .55, sd * 1.1, g));
+  if (o.cane) { const ld = group3(g, 0, 1.05, 0), geo = new THREE.CylinderGeometry(.045, .05, 4.0, 6); geo.rotateZ(Math.PI / 2);
+    const im = new THREE.InstancedMesh(geo, mat(o.dry ? '#c9b46a' : '#9cc84a'), 7 * 18); const q = new THREE.Object3D(); let k = 0;
+    for (let l = 0; l < 7; l++) for (let i = 0; i < 18 - l; i++) { q.position.set((rand(l * 20 + i) - .5) * .3, l * .09, -.8 + i * .095 + l * .045); q.updateMatrix(); im.setMatrixAt(k++, q.matrix); }
+    im.count = k; im.castShadow = true; ld.add(im); g.userData.load = ld; }
+  g.userData.wheels = wheels; return g; }
+// sugar mill: big shed, smaller boiler house, tall chimney on a pivot at its base (userData.chimney: rotate .z to topple it),
+// 'SUGAR MILL' board, gate posts. o.wheels: joke giant wagon wheels (userData.giantWheels). ~16 m wide
+function sugarMill3(parent, x, z, s = 1, o = {}) { const g = group3(parent, x, 0, z); g.scale.setScalar(s);
+  put(box3(10, 6, 7, '#f1e6cf', {outline: .008}), 0, 3, 0, g); const rf = box3(10.4, .5, 7.4, '#8b939b'); rf.position.set(0, 6.2, 0); g.add(rf);
+  for (let k = -3; k <= 3; k += 2) put(box3(1.2, 1.2, .05, '#6f8fa8'), k, 4, 3.52, g);
+  put(box3(5, 4, 5, '#d9c8a8', {outline: .01}), 7.2, 2, -.5, g);
+  const ch = group3(g, 7.2, 4, -.5); put(cyl3(.55, .8, 9, '#b5532f', {outline: .02}), 0, 4.5, 0, ch); [2, 5, 8].forEach(y => put(cyl3(.6 - y * .01, .6 - y * .01, .25, '#f4f1ea', {shadow: false}), 0, y, 0, ch));
+  const sb = new THREE.Mesh(new THREE.PlaneGeometry(7, 1.2), new THREE.MeshBasicMaterial({map: textTexture('SUGAR MILL', '#ffffff', '#1f7a4a', 1024, 180)})); sb.position.set(0, 5.2, 3.53); g.add(sb);
+  [-2.5, 2.5].forEach(a => put(box3(.5, 2.4, .5, '#c9c4b8', {outline: .02}), a, 1.2, 6.5, g));
+  if (o.wheels) g.userData.giantWheels = [[-4, 3.8], [4, 3.8], [-4, -3.8], [4, -3.8]].map(([a, b]) => { const w = wheel3(2.2, 1.0, '#5a3d24', '#a8754a'); w.position.set(a, 2.2, b); g.add(w); return w; });
+  g.userData.chimney = ch; return g; }
+// chai: steel tumbler on a saucer with a little milky tea; ~.12 m (scale up for close-ups)
+function chai3() { const g = new THREE.Group(); put(cyl3(.12, .1, .02, '#c6ccd2'), 0, .01, 0, g); put(cyl3(.06, .045, .14, '#dfe6ec', {outline: .05}), 0, .09, 0, g);
+  put(cyl3(.055, .055, .01, '#c98d55', {shadow: false}), 0, .15, 0, g); return g; }
+
 function toScreen(x, y, z) { CAM.updateMatrixWorld(); const v = v3(x, y, z).project(CAM); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; }
 
 // ---------- scene registry (shares SCENES/CUES with lib.js) ----------
