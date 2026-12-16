@@ -874,6 +874,78 @@ function sugarMill3(parent, x, z, s = 1, o = {}) { const g = group3(parent, x, 0
 function chai3() { const g = new THREE.Group(); put(cyl3(.12, .1, .02, '#c6ccd2'), 0, .01, 0, g); put(cyl3(.06, .045, .14, '#dfe6ec', {outline: .05}), 0, .09, 0, g);
   put(cyl3(.055, .055, .01, '#c98d55', {shadow: false}), 0, .15, 0, g); return g; }
 
+// ---------- INDIA MOUNTAIN kit (from EP038): Himalayan peaks, snow, a mule, hairpin road on a slope, tunnel portal + bore, cars, giant joke hairdryer ----------
+// snowy peak: rock cone + snow cap. userData.cap (snow cone, scale up to "bury" the peak)
+function mountain3(parent, x, z, s = 1, o = {}) { const g = group3(parent, x, 0, z); g.scale.setScalar(s);
+  put(cone3(10, 14, o.rock || '#8a8f99', {seg: 7, outline: .006}), 0, 7, 0, g);
+  const cap = put(cone3(4.4, 6.2, '#f7fbff', {seg: 7}), 0, 11.0, 0, g); cap.rotation.y = .2; g.userData.cap = cap; return g; }
+// snowfall: n white flakes drifting down over an area; driveSnow(l, t, cx, cz, on)
+function makeSnow(parent, n = 260, area = 26, h = 16) {
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  const p = new THREE.Points(geo, new THREE.PointsMaterial({color: 0xffffff, size: .16, transparent: true, opacity: .95})); parent.add(p); p.userData = {n, area, h}; return p; }
+function driveSnow(p, t, cx = 0, cz = 0, on = 1, cy = 0) { const {n, area, h} = p.userData, a = p.geometry.attributes.position.array;
+  for (let k = 0; k < n; k++) a.set([cx + (rand(k) - .5) * area + Math.sin(t * .9 + k) * .4, cy + h - ((t * 1.6 + rand(k + 900) * h) % h), cz + (rand(k + 500) - .5) * area], k * 3);
+  p.geometry.attributes.position.needsUpdate = true; p.visible = on > 0; }
+// mule: brown, long ears, short mane, no hump. Faces +x. Same userData.legs/head as bull3, so bullWalk() works
+function mule3(o = {}) { const g = new THREE.Group(), col = o.color || '#8a6a4f';
+  const b = put(ball3(.55, col, {outline: .03}), 0, 1.2, 0, g); b.scale.set(1.5, .8, .7);
+  const neck = put(cyl3(.18, .26, .8, col, {outline: .04}), .72, 1.55, 0, g); neck.rotation.z = -.6;
+  const head = group3(g, 1.05, 1.85, 0); put(box3(.55, .3, .3, col, {outline: .04}), .18, 0, 0, head); put(box3(.18, .22, .28, '#5a4632'), .45, -.04, 0, head);
+  [-1, 1].forEach(sd => { const e = cone3(.07, .42, col); e.position.set(-.05, .32, sd * .1); e.rotation.x = -sd * .25; head.add(e); put(ball3(.035, '#22313f', {shadow: false}), .2, .06, sd * .16, head); });
+  put(box3(.6, .12, .06, '#3b2a1c'), .55, 1.75, 0, g).rotation.z = -.6;   // mane
+  const tail = put(cyl3(.04, .08, .6, '#3b2a1c'), -.85, 1.1, 0, g); tail.rotation.z = .5;
+  if (o.saddle) put(box3(.7, .3, .9, '#b5532f', {outline: .03}), -.05, 1.62, 0, g);
+  g.userData.legs = [[.5, .25], [.5, -.25], [-.5, .25], [-.5, -.25]].map(([x, z]) => { const p = group3(g, x, .9, z); put(cyl3(.08, .07, .9, col, {outline: .04}), 0, -.45, 0, p); put(box3(.14, .1, .14, '#22313f'), 0, -.9, 0, p); return p; });
+  g.userData.head = head; return g; }
+// hairpin road on a mountain slope rising away from camera (slope angle a, radians). levels zig-zag segments of half-width span.
+// Returns group with userData.segs (road boxes, in build order) and userData.pt(k, f) = world point f (0..1) along segment k (for driving along it)
+function hairpinRoad3(parent, x, z, o = {}) { const g = group3(parent, x, 0, z), a = o.a || .55, c = 1 / Math.tan(a), lv = o.levels || 6, sp = o.span || 7, dy = o.rise || 2.2, w = o.w || 1.8;
+  const slope = mesh(new THREE.PlaneGeometry(sp * 2 + 14, (lv * dy + 6) / Math.sin(a)), o.rock || '#9a8f80', {shadow: false}); slope.rotation.x = -(Math.PI / 2 - a);
+  slope.position.set(0, (lv * dy + 6) / 2, -(lv * dy + 6) / 2 * c); g.add(slope);
+  const P = k => { const y = k * dy, xx = (k % 2 ? 1 : -1) * sp; return v3(xx, y + .12, -y * c + .12); }, segs = [];
+  for (let k = 0; k < lv; k++) { const A = P(k), B = P(k + 1), L = A.distanceTo(B); const s3 = box3(w, .14, L, '#59636e', {shadow: false});
+    s3.position.copy(A.clone().add(B).multiplyScalar(.5)); s3.quaternion.setFromUnitVectors(v3(0, 0, 1), B.clone().sub(A).normalize()); g.add(s3); segs.push(s3);   // box length (z) runs A -> B
+    const bend = put(cyl3(w * .62, w * .62, .14, '#59636e', {shadow: false, seg: 16}), B.x, B.y, B.z, g); bend.rotation.x = a * .0; segs.push(bend); }
+  g.userData = {segs, a, c, pt: (k, f) => { const A = P(k), B = P(k + 1); return g.localToWorld(A.clone().lerp(B, clamp(f))); }}; return g; }
+// tunnel portal in a rock face: concrete frame, dark horseshoe mouth, a row of lights inside. Mouth faces +z, centred at x, road level y=0
+function tunnelPortal3(parent, x, z, s = 1, label = 'TUNNEL') { const g = group3(parent, x, 0, z); g.scale.setScalar(s);
+  put(box3(26, 14, 6, '#8a8f99', {outline: .006}), 0, 7, -3.2, g);                      // rock face
+  put(box3(11, 8.4, .8, '#d6d9dc', {outline: .01}), 0, 4.2, .1, g);                       // concrete portal
+  const hole = put(cyl3(3.6, 3.6, .9, '#121820', {seg: 32, shadow: false}), 0, 3.4, .2, g); hole.rotation.x = Math.PI / 2; hole.scale.z = 1;
+  put(box3(7.2, 3.4, .92, '#121820', {shadow: false}), 0, 1.7, .2, g);
+  for (let k = 0; k < 6; k++) put(ball3(.16, '#ffd27a', {glow: '#ffb84a', gi: 1.6, shadow: false}), 0, 6.2, -.4 - k * 1.2, g);
+  const sp = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1.0), new THREE.MeshBasicMaterial({map: textTexture(label, '#ffffff', '#1f7a4a', 1024, 160)})); sp.position.set(0, 7.6, .56); g.add(sp);
+  return g; }
+// tunnel bore seen from inside, running along -z from z0: horseshoe walls, road, ceiling lights, orange SOS phone boxes every `gap` m on the left wall.
+// userData.phones = phone boxes (scale them in), userData.fans = ceiling fan rotors
+function tunnelBore3(parent, len = 120, gap = 15) { const g = group3(parent, 0, 0, 0);
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, len, 32, 1, true, Math.PI / 2, Math.PI), mat('#cfd3d6')); tube.material = tube.material.clone(); tube.material.side = THREE.BackSide;
+  tube.rotation.x = Math.PI / 2; tube.rotation.y = Math.PI / 2 * 0; tube.position.set(0, 1.2, -len / 2); tube.rotation.z = 0; g.add(tube);
+  [-1, 1].forEach(sd => put(box3(.4, 1.4, len, '#bfc4c8'), sd * 4.8, .7, -len / 2, g));
+  const rd = mesh(new THREE.PlaneGeometry(8, len), '#4a525b', {shadow: false}); rd.rotation.x = -Math.PI / 2; rd.position.set(0, .02, -len / 2); g.add(rd);
+  for (let k = 0; k < len; k += 4) { put(box3(.2, .03, 2, '#f4f1e6', {shadow: false}), 0, .04, -k, g); put(ball3(.14, '#fff2c8', {glow: '#ffe08a', gi: 1.8, shadow: false}), 0, 6.1, -k, g); }
+  const phones = [], fans = [];
+  for (let k = 6; k < len; k += gap) { const p = group3(g, -4.5, 0, -k); put(box3(.5, 2.0, 1.2, '#f28a2e', {outline: .03}), 0, 1.0, 0, p);
+    const lbl = new THREE.Mesh(new THREE.PlaneGeometry(1.0, .45), new THREE.MeshBasicMaterial({map: textTexture('SOS', '#ffffff', '#e2483d', 400, 180)})); lbl.position.set(.27, 1.55, 0); lbl.rotation.y = Math.PI / 2; p.add(lbl); phones.push(p); }
+  for (let k = 20; k < len; k += 40) { const f = group3(g, 0, 5.4, -k); put(cyl3(.9, .9, 2.6, '#8b939b', {outline: .02}), 0, 0, 0, f).rotation.x = Math.PI / 2;
+    const rot = group3(f, 0, 0, 1.35); for (let j = 0; j < 4; j++) { const b = box3(.2, .8, .05, '#22313f'); b.position.y = .4; const arm = group3(rot, 0, 0, 0); arm.rotation.z = j * Math.PI / 2; arm.add(b); } fans.push(rot); }
+  g.userData = {phones, fans}; return g; }
+// small hatchback, faces +x, ~3.8 m. userData.wheels
+function car3(col = '#e2483d') { const g = new THREE.Group(); put(box3(3.8, .8, 1.7, col, {outline: .02}), 0, .75, 0, g); put(box3(2.0, .7, 1.5, '#cfe8f7', {outline: .02}), -.3, 1.5, 0, g);
+  put(box3(2.04, .12, 1.56, col), -.3, 1.88, 0, g); const wheels = []; [[1.2, .8], [1.2, -.8], [-1.2, .8], [-1.2, -.8]].forEach(([x, zz]) => { const w = wheel3(.36, .22); w.position.set(x, .36, zz); g.add(w); wheels.push(w); });
+  put(box3(.05, .2, .4, '#ffe08a', {glow: '#ffe08a'}), 1.91, .85, .55, g); put(box3(.05, .2, .4, '#ffe08a', {glow: '#ffe08a'}), 1.91, .85, -.55, g); g.userData.wheels = wheels; return g; }
+// room heater (box with glowing bars); userData.bars glow
+function heater3() { const g = new THREE.Group(); put(box3(.6, .7, .3, '#f4f1ea', {outline: .04}), 0, .35, 0, g); const bars = [];
+  for (let k = 0; k < 3; k++) bars.push(put(box3(.46, .05, .04, '#ff7a3a', {glow: '#ff6a2a', gi: 1.4, shadow: false}), 0, .2 + k * .15, .16, g)); put(box3(.6, .06, .36, '#8b939b'), 0, .03, 0, g); g.userData.bars = bars; return g; }
+// joke: giant hairdryer (nozzle along +x). ~ 9 m long at s=1. userData.heat = glowing nozzle disc
+function hairdryer3(parent, x, y, z, s = 1, col = '#f06aa6') { const g = group3(parent, x, y, z); g.scale.setScalar(s);
+  const body = put(cyl3(2.2, 2.2, 5.5, col, {outline: .02, seg: 28}), 0, 0, 0, g); body.rotation.z = Math.PI / 2;
+  const noz = put(cyl3(1.3, 1.8, 3.4, col, {outline: .02, seg: 28}), 4.2, 0, 0, g); noz.rotation.z = Math.PI / 2;
+  const heat = put(cyl3(1.25, 1.25, .1, '#ff7a3a', {glow: '#ff5a1a', gi: 1.6, seg: 28, shadow: false}), 5.95, 0, 0, g); heat.rotation.z = Math.PI / 2;
+  const back = put(cyl3(2.0, 2.0, .3, '#22313f', {seg: 28}), -2.9, 0, 0, g); back.rotation.z = Math.PI / 2;
+  const handle = put(cyl3(.9, 1.1, 6, col, {outline: .02}), -.6, -3.6, 0, g); handle.rotation.z = -.25;
+  put(box3(.6, .9, .4, '#f2c14e'), -.2, -1.9, 1.0, g); g.userData.heat = heat; return g; }
+
 function toScreen(x, y, z) { CAM.updateMatrixWorld(); const v = v3(x, y, z).project(CAM); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; }
 
 // ---------- scene registry (shares SCENES/CUES with lib.js) ----------
