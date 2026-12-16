@@ -1,4 +1,4 @@
-# Logistown analytics, pulled 2026-12-15 23:04 UTC
+# Logistown analytics, pulled 2026-12-16 04:45 UTC
 
 **Errors:** Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
 
@@ -9,7 +9,7 @@
 | 2026-12-14 | How to build a plane that lands in Delhi fog, star | 2 | 102% | 33 | 0 | 0 | 0 |
 | 2026-12-13 | Your TV probably rode on this wooden plank #shorts | 44 | 54% | 17 | 0 | 0 | 0 |
 | 2026-12-12 | Why do planes get a hot orange shower at night? #s | 467 | 184% | 51 | 0 | 0 | 0 |
-| 2026-12-11 | Why is a moving truck bringing your parcel? #short | 89 | 33% | 9 | 1 | 0 | 0 |
+| 2026-12-11 | Why is a moving truck bringing your parcel? #short | 88 | 33% | 9 | 1 | 0 | 0 |
 | 2026-12-10 | Why this airport is busiest at midnight #shorts | 120 | 69% | 19 | 1 | 0 | 0 |
 | 2026-12-09 | Why your Christmas gift was at sea in August #shor | 137 | 44% | 12 | 2 | 0 | 0 |
 | 2026-12-08 | Christmas is the 25th. Why ship by the 17th? #shor | 52 | 60% | 16 | 3 | 0 | 0 |
