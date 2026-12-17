@@ -1,4 +1,4 @@
-# Logistown analytics, pulled 2026-12-16 14:22 UTC
+# Logistown analytics, pulled 2026-12-17 04:45 UTC
 
 **Errors:** Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
 
@@ -6,16 +6,18 @@
 
 | Published | Title | Views | Avg % viewed | Avg view (s) | Likes | Shares | Subs |
 |---|---|---|---|---|---|---|---|
+| 2026-12-16 | Ten tonnes of cut sugarcane, and the sugar is alre | 1 | 98% | 50 | 0 | 0 | 0 |
+| 2026-12-14 | Rice for a wedding 300 km away, and all he has is  | 123 | 50% | 25 | 2 | 0 | 0 |
 | 2026-12-14 | How to build a plane that lands in Delhi fog, star | 2 | 102% | 33 | 0 | 0 | 0 |
-| 2026-12-13 | Your TV probably rode on this wooden plank #shorts | 44 | 54% | 17 | 0 | 0 | 0 |
-| 2026-12-12 | Why do planes get a hot orange shower at night? #s | 467 | 184% | 51 | 0 | 0 | 0 |
-| 2026-12-11 | Why is a moving truck bringing your parcel? #short | 88 | 33% | 9 | 1 | 0 | 0 |
+| 2026-12-13 | Your TV probably rode on this wooden plank #shorts | 65 | 41% | 13 | 0 | 0 | 0 |
+| 2026-12-12 | Why do planes get a hot orange shower at night? #s | 479 | 175% | 49 | 0 | 0 | 0 |
+| 2026-12-11 | Why is a moving truck bringing your parcel? #short | 90 | 33% | 9 | 1 | 0 | 0 |
 | 2026-12-10 | Why this airport is busiest at midnight #shorts | 120 | 69% | 19 | 1 | 0 | 0 |
 | 2026-12-09 | Why your Christmas gift was at sea in August #shor | 137 | 44% | 12 | 2 | 0 | 0 |
 | 2026-12-08 | Christmas is the 25th. Why ship by the 17th? #shor | 52 | 60% | 16 | 3 | 0 | 0 |
 | 2026-12-07 | This Christmas tree was cut a month ago. Why isn't | 1053 | 77% | 18 | 9 | 0 | 1 |
 | 2026-12-05 | There's cargo under your plane seat #shorts | 1077 | 69% | 17 | 7 | 0 | 0 |
-| 2026-12-04 | Bananas cross oceans green, on purpose #shorts | 1247 | 73% | 21 | 12 | 0 | 0 |
+| 2026-12-04 | Bananas cross oceans green, on purpose #shorts | 1248 | 73% | 21 | 12 | 0 | 0 |
 | 2026-12-03 | Why trucks drive home empty (and how to stop it) # | 1101 | 67% | 22 | 19 | 0 | 0 |
 | 2026-12-02 | Why this warehouse puts socks next to TVs #shorts | 67 | 81% | 20 | 0 | 0 | 1 |
 | 2026-12-01 | Why a huge box for a tiny thing costs more #shorts | 8 | 133% | 38 | 0 | 0 | 0 |
@@ -29,7 +31,7 @@
 | 2026-11-22 | Why shops keep stock they don't need... yet | 116 | 75% | 27 | 3 | 0 | 0 |
 | 2026-11-21 | Why does 'out for delivery' take all day? | 69 | 53% | 20 | 0 | 0 | 0 |
 | 2026-11-20 | This warehouse has no shelves... on purpose | 207 | 66% | 22 | 1 | 0 | 0 |
-| 2026-11-19 | How does ice cream survive a 2,000 km trip? | 1230 | 64% | 21 | 7 | 0 | 0 |
+| 2026-11-19 | How does ice cream survive a 2,000 km trip? | 1232 | 64% | 21 | 7 | 0 | 0 |
 | 2026-11-18 | Why is the freshest milk always at the back? | 995 | 78% | 26 | 6 | 0 | 0 |
 | 2026-11-17 | Ships stack boxes higher than a house. Why don't t | 1245 | 64% | 30 | 18 | 0 | 1 |
 | 2026-11-16 | Why delivery vans hate turning across traffic | 67 | 83% | 41 | 0 | 0 | 0 |
