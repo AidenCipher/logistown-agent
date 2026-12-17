@@ -946,6 +946,57 @@ function hairdryer3(parent, x, y, z, s = 1, col = '#f06aa6') { const g = group3(
   const handle = put(cyl3(.9, 1.1, 6, col, {outline: .02}), -.6, -3.6, 0, g); handle.rotation.z = -.25;
   put(box3(.6, .9, .4, '#f2c14e'), -.2, -1.9, 1.0, g); g.userData.heat = heat; return g; }
 
+// ---------- INDIA RIVER kit (from EP039): Ganga ghats, rice sacks, log raft, joke robot legs, sandbank, dredger, channel buoys, river barge ----------
+// River surface is y = 0 and flows toward +x. Use sea3(root, RIVER) for the water and coast3(root, zEdge) for the bank behind (-z).
+const RIVER = '#5f9e96';
+// ghat: wide stone steps from the bank top (y = .6 at z = zEdge) down into the water toward +z,, with plain domed pavilions behind and a row of big umbrellas
+function ghats3(parent, x, zEdge = -3, w = 40, n = 6) { const g = group3(parent, x, 0, 0);
+  for (let k = 0; k < n; k++) put(box3(w, .3, 1.0, k % 2 ? '#d9b98f' : '#cfae84', {shadow: false}), 0, .6 - k * .3 - .15, zEdge + .5 + k * 1.0, g);
+  [[-14, '#e2483d'], [-6, '#f2c14e'], [5, '#e2483d'], [13, '#4f8fd9']].forEach(([a, c]) => { put(cyl3(.05, .05, 2.2, '#7a5a3c'), a, 1.7, zEdge - 1.2, g);
+    put(cone3(1.3, .6, c, {seg: 10, outline: .03}), a, 2.9, zEdge - 1.2, g); });
+  [[-24, 5], [-15, 7], [16, 6], [25, 5]].forEach(([a, h]) => { put(box3(6, h, 5, '#e8c9a0', {outline: .01}), a, h / 2 + .6, zEdge - 10, g); put(box3(6.6, .4, 5.6, '#c98d55'), a, h + .8, zEdge - 10, g);
+    put(mesh(new THREE.SphereGeometry(1.4, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), '#f1d7b0', {outline: .02}), a, h + 1.0, zEdge - 10, g); });
+  return g; }
+// jute rice sack (~.9 m wide), plain, no brand: slightly puffy box with a tied top
+function riceSack3(col = '#e9dcc0') { const g = new THREE.Group(); const b = put(ball3(.42, col, {outline: .04, seg: 12}), 0, .3, 0, g); b.scale.set(1.1, .7, .8);
+  put(cyl3(.08, .12, .14, '#cdbb94'), 0, .58, 0, g); return g; }
+// a pile of rice sacks in a stepped pyramid (layers from wide to narrow). Returns group, userData.sacks in build order
+function sackPile3(parent, x, y, z, base = 6, layers = 5, col) { const g = group3(parent, x, y, z), sacks = [];
+  for (let L = 0; L < layers; L++) { const n = base - L; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++)
+    sacks.push(put(riceSack3(col || (rand(L * 31 + i * 7 + j) > .7 ? '#ddcfae' : '#e9dcc0')), (i - (n - 1) / 2) * .95, L * .55, (j - (n - 1) / 2) * .85, g)); }
+  g.userData.sacks = sacks; return g; }
+// raft of 4 logs lashed with rope, along x, ~4 m. Deck top ~ y .45. userData.deck = group to put cargo on
+function raft3() { const g = new THREE.Group(); for (let k = 0; k < 4; k++) { const l = cyl3(.24, .24, 4.2, k % 2 ? '#8a5a32' : '#9b6a3e', {outline: .03, seg: 12}); l.rotation.z = Math.PI / 2; l.position.set(0, .18, (k - 1.5) * .48); g.add(l); }
+  [-1.5, 0, 1.5].forEach(x => put(cyl3(.27, .27, 1.95, '#d9c48f', {seg: 10}), x, .18, 0, g).rotation.x = Math.PI / 2);
+  g.userData.deck = group3(g, 0, .42, 0); return g; }
+// joke: giant robot legs (two jointed legs with big feet). userData.L/R = [hip, knee] groups; legsWalk(legs, phase) animates a stride
+function robotLegs3(parent, s = 1) { const g = group3(parent, 0, 0, 0); g.scale.setScalar(s); const mk = z => { const hip = group3(g, 0, 0, z);
+    put(cyl3(.35, .35, .7, '#8b939b', {outline: .03}), 0, 0, 0, hip).rotation.x = Math.PI / 2; put(box3(.45, 2.4, .45, '#c6ccd2', {outline: .03}), 0, -1.2, 0, hip);
+    const knee = group3(hip, 0, -2.4, 0); put(ball3(.34, '#f2c14e', {outline: .04}), 0, 0, 0, knee); put(box3(.4, 2.4, .4, '#c6ccd2', {outline: .03}), 0, -1.2, 0, knee);
+    put(box3(1.3, .35, .8, '#5b636b', {outline: .03}), .3, -2.5, 0, knee); return [hip, knee]; };
+  g.userData = {L: mk(-.8), R: mk(.8)}; return g; }
+function legsWalk(legs, ph, a = .45) { const {L, R} = legs.userData, q = Math.sin(ph);
+  L[0].rotation.z = q * a; L[1].rotation.z = Math.max(0, -q) * a * 1.2; R[0].rotation.z = -q * a; R[1].rotation.z = Math.max(0, q) * a * 1.2; }
+// sandbank just under / poking out of the water: flattened pale mound
+function sandbank3(parent, x, z, sx = 8, sz = 4, h = .35) { const b = put(ball3(1, '#e6d3a3', {seg: 20, shadow: false}), x, -1 + h, z, parent); b.scale.set(sx, 1, sz); return b; }
+// channel marker buoy: red (left) or green (right) can with a light. userData.bob for animation
+function buoy3(col = '#e2483d') { const g = new THREE.Group(); put(cyl3(.35, .45, .9, col, {outline: .04}), 0, .3, 0, g); put(cyl3(.08, .08, .6, '#22313f'), 0, 1.0, 0, g);
+  put(ball3(.12, '#fff2b0', {glow: '#ffe08a', gi: 1.4, shadow: false}), 0, 1.35, 0, g); return g; }
+// cutter-suction style dredger (plain): pontoon, cabin, gantry and a ladder arm with a spinning cutter head (userData.arm rotation.z, userData.cutter)
+function dredger3() { const g = new THREE.Group(); put(box3(9, 1.2, 4, '#f2c14e', {outline: .015}), 0, .2, 0, g); put(box3(3, 2.4, 3, '#f4f1ea', {outline: .02}), -2.5, 2.0, 0, g);
+  for (let k = -1; k <= 1; k++) put(box3(.05, .5, .7, '#bfe3ff', {shadow: false}), -.98, 2.5, k * .9, g);
+  put(box3(.4, 4.5, .4, '#e2483d'), 2.0, 3.0, 0, g); const arm = group3(g, 3.2, .6, 0); put(box3(6, .5, .6, '#e2483d', {outline: .02}), 3, 0, 0, arm);
+  const cutter = group3(arm, 6.1, 0, 0); for (let k = 0; k < 5; k++) { const b = box3(.15, 1.1, .5, '#5b636b'); b.rotation.x = k * Math.PI / 5; cutter.add(b); } put(ball3(.45, '#8b939b'), 0, 0, 0, cutter);
+  const pipe = cyl3(.22, .22, 10, '#22313f', {shadow: false}); pipe.rotation.z = Math.PI / 2; pipe.position.set(-9, .5, 1.6); g.add(pipe);
+  g.userData = {arm, cutter}; return g; }
+// flat river barge (open hold) faces +x, ~22 m. y = 0 waterline. userData.hold = group at the hold floor for cargo
+function barge3(o = {}) { const g = new THREE.Group(), L = o.len || 22, B = o.beam || 6;
+  const hull = mesh(hullGeo(L, B, 2.2), o.color || '#2b3a67', {outline: .008}); hull.position.y = -1.2; g.add(hull);
+  put(box3(L - 1, .2, B - .6, '#5b636b', {shadow: false}), -.5, .85, 0, g); put(box3(3, 2.8, B - .4, '#f4f1ea', {outline: .015}), -L / 2 + 2, 2.4, 0, g);
+  for (let k = -1; k <= 1; k++) put(box3(.05, .5, 1.1, '#bfe3ff', {shadow: false}), -L / 2 + 3.53, 3.1, k * 1.5, g);
+  put(cyl3(.25, .3, 1.4, '#e2483d'), -L / 2 + 1.2, 4.4, 0, g);
+  g.userData.hold = group3(g, 0, .95, 0); g.userData.len = L; return g; }
+
 function toScreen(x, y, z) { CAM.updateMatrixWorld(); const v = v3(x, y, z).project(CAM); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; }
 
 // ---------- scene registry (shares SCENES/CUES with lib.js) ----------
