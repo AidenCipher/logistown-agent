@@ -997,6 +997,47 @@ function barge3(o = {}) { const g = new THREE.Group(), L = o.len || 22, B = o.be
   put(cyl3(.25, .3, 1.4, '#e2483d'), -L / 2 + 1.2, 4.4, 0, g);
   g.userData.hold = group3(g, 0, .95, 0); g.userData.len = L; return g; }
 
+// ---------- INDIA GRAIN STORE kit (from EP040): crocodile (joke moat guard), rat, moat ring, brick plinth, tarpaulin, co-op godown ----------
+// cartoon crocodile, ~3 m, faces +x, belly near y=0. userData.jaw (rotation.z < 0 opens), userData.tail (rotation.y swishes), userData.head (rotation.z > 0 lifts)
+function croc3(s = 1) { const g = new THREE.Group(), C3 = '#4f7a3a', B3 = '#a9c46b';
+  const body = put(ball3(.6, C3, {outline: .03, seg: 16}), 0, .3, 0, g); body.scale.set(1.9, .55, .8);
+  for (let k = 0; k < 5; k++) put(cone3(.1, .2, '#3d6230', {seg: 4}), -.8 + k * .4, .62, 0, g);
+  const tail = group3(g, -1.0, .28, 0); const tl = put(cone3(.32, 1.8, C3, {outline: .03, seg: 10}), -.9, 0, 0, tail); tl.rotation.z = Math.PI / 2;
+  const head = group3(g, 1.05, .32, 0); put(box3(.9, .25, .5, C3, {outline: .03}), .45, 0, 0, head);
+  const jaw = group3(head, 0, -.12, 0); put(box3(.95, .14, .46, B3, {outline: .03}), .47, -.02, 0, jaw);
+  for (let k = 0; k < 4; k++) [-.2, .2].forEach(z => put(cone3(.04, .1, '#ffffff', {seg: 4, shadow: false}), .2 + k * .2, .1, z, jaw));
+  [-.17, .17].forEach(z => { put(ball3(.12, C3, {outline: .04}), .05, .18, z, head); put(ball3(.06, '#f2c14e', {shadow: false}), .12, .22, z, head); put(ball3(.03, '#22313f', {shadow: false}), .17, .23, z, head); });
+  [[.6, .45], [.6, -.45], [-.5, .45], [-.5, -.45]].forEach(([x, z]) => put(box3(.2, .3, .16, C3, {outline: .04}), x, .1, z, g));
+  g.userData = {jaw, tail, head}; g.scale.setScalar(s); return g; }
+// cartoon field rat, ~.8 m long incl. tail (comically big so it reads on a phone), faces +x. userData.tail
+function rat3(s = 1) { const g = new THREE.Group(); const b = put(ball3(.22, '#8b939b', {outline: .05, seg: 12}), 0, .18, 0, g); b.scale.set(1.5, .9, 1);
+  put(ball3(.13, '#9aa1a8', {outline: .05, seg: 12}), .3, .22, 0, g); put(ball3(.035, '#f2a7b5', {shadow: false}), .43, .22, 0, g);
+  [-.08, .08].forEach(z => { put(ball3(.07, '#f2a7b5', {outline: .06, seg: 10}), .26, .36, z, g); put(ball3(.025, '#22313f', {shadow: false}), .38, .27, z * 1.1, g); });
+  const tail = put(cyl3(.02, .012, .6, '#f2a7b5', {seg: 6, shadow: false}), -.55, .14, 0, g); tail.rotation.z = Math.PI / 2 - .3;
+  g.userData.tail = tail; g.scale.setScalar(s); return g; }
+// flat water ring (a moat) around (x, z), inner radius r1, outer r2
+function moat3(parent, x, z, r1 = 4, r2 = 6, col = RIVER) { const m = mesh(new THREE.RingGeometry(r1, r2, 48), col, {shadow: false}); m.rotation.x = -Math.PI / 2; m.position.set(x, .03, z); parent.add(m); return m; }
+// raised brick plinth (cover-and-plinth storage base): w x d, h tall, brick sides + a concrete top
+function plinth3(parent, x, z, w = 6, d = 5, h = .8) { const g = group3(parent, x, 0, z); put(box3(w, h, d, '#b5532f', {outline: .01}), 0, h / 2, 0, g);
+  for (let k = 1; k < 3; k++) put(box3(w + .02, .03, d + .02, '#8e3f24', {shadow: false}), 0, k * h / 3, 0, g);
+  put(box3(w + .1, .08, d + .1, '#c9c2b4'), 0, h + .04, 0, g); g.userData.top = h + .08; return g; }
+// tarpaulin over a stack: blue skirt + hipped top + yellow ropes. userData.flap = loose corner (rotation.x flaps)
+function tarp3(w = 5, h = 2.4, d = 4.4, col = '#2f6fd0') { const g = new THREE.Group(); put(box3(w, h, d, col, {outline: .01}), 0, h / 2, 0, g);
+  const top = cone3(Math.hypot(w, d) / 2, 1.0, col, {seg: 4, outline: .01}); top.rotation.y = Math.PI / 4; top.scale.set(w / Math.hypot(w, d) * 1.41, 1, d / Math.hypot(w, d) * 1.41); top.position.y = h + .5; g.add(top);
+  [-.3, .3].forEach(f => { put(box3(w + .04, .06, .06, '#f2c14e', {shadow: false}), 0, h * (.5 + f), d / 2 + .01, g); put(box3(.06, .06, d + .04, '#f2c14e', {shadow: false}), w / 2 + .01, h * (.5 + f), 0, g); });
+  const flap = group3(g, w / 2, h, d / 2); put(box3(1.2, .05, 1.2, col, {outline: .03}), -.6, 0, -.6, flap); g.userData.flap = flap; return g; }
+// village co-op godown (plain, no brand), faces +z: raised base, cream walls, grey roof, a row of air vents, roll-up shutter (userData.shutter: scale.y 1 = shut, ~0 = open), sign
+function godown3(o = {}) { const g = new THREE.Group(), L = o.len || 14, H = o.h || 5, D = o.depth || 8;
+  put(box3(L + 1, .7, D + 1, '#b9b2a4', {outline: .01}), 0, .35, 0, g); put(box3(L, H, D, '#efe6d2', {outline: .01}), 0, .7 + H / 2, 0, g);
+  [-1, 1].forEach(sd => { const r = box3(L + .8, .2, D / 2 + .9, '#8b939b', {outline: .01}); r.position.set(0, .7 + H + .9, sd * D / 4); r.rotation.x = sd * .38; g.add(r); });
+  for (let k = 0; k < 6; k++) { const vx = -L / 2 + 1.4 + k * (L - 2.8) / 5; if (Math.abs(vx) < 2) continue; put(box3(1.0, .5, .1, '#5b636b', {outline: .04}), vx, .7 + H - .7, D / 2 + .03, g);
+    for (let j = 0; j < 3; j++) put(box3(.95, .05, .12, '#c6ccd2', {shadow: false}), vx, .7 + H - .85 + j * .15, D / 2 + .07, g); }
+  put(box3(3.4, 3.4, .12, '#22313f'), 0, .7 + 1.7, D / 2 + .02, g);
+  const shutter = group3(g, 0, .7 + 3.4, D / 2 + .1); put(box3(3.2, 3.4, .08, '#9aa1a8', {outline: .01}), 0, -1.7, 0, shutter);
+  for (let k = 0; k < 8; k++) put(box3(3.2, .03, .1, '#7c848c', {shadow: false}), 0, -.2 - k * .4, .02, shutter);
+  const sg = new THREE.Mesh(new THREE.PlaneGeometry(5, .85), new THREE.MeshBasicMaterial({map: textTexture(o.sign || 'CO-OP GODOWN', '#ffffff', '#1f7a4a', 1024, 170)})); sg.position.set(0, .7 + H - .35 + .0, D / 2 + .09); sg.position.y = .7 + 3.4 + .7; g.add(sg);
+  g.userData = {shutter, len: L, h: H, depth: D}; return g; }
+
 function toScreen(x, y, z) { CAM.updateMatrixWorld(); const v = v3(x, y, z).project(CAM); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; }
 
 // ---------- scene registry (shares SCENES/CUES with lib.js) ----------
