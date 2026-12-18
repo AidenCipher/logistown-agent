@@ -1,4 +1,4 @@
-# Logistown analytics, pulled 2026-12-17 09:48 UTC
+# Logistown analytics, pulled 2026-12-18 09:35 UTC
 
 **Errors:** Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
 
@@ -7,10 +7,11 @@
 | Published | Title | Views | Avg % viewed | Avg view (s) | Likes | Shares | Subs |
 |---|---|---|---|---|---|---|---|
 | 2026-12-16 | Ten tonnes of cut sugarcane, and the sugar is alre | 1 | 98% | 50 | 0 | 0 | 0 |
-| 2026-12-14 | Rice for a wedding 300 km away, and all he has is  | 123 | 50% | 25 | 2 | 0 | 0 |
+| 2026-12-15 | Hot lunch, 40 km across Mumbai, by one o'clock #sh | 170 | 40% | 20 | 1 | 0 | 0 |
+| 2026-12-14 | Rice for a wedding 300 km away, and all he has is  | 200 | 43% | 22 | 2 | 0 | 0 |
 | 2026-12-14 | How to build a plane that lands in Delhi fog, star | 2 | 102% | 33 | 0 | 0 | 0 |
-| 2026-12-13 | Your TV probably rode on this wooden plank #shorts | 65 | 41% | 13 | 0 | 0 | 0 |
-| 2026-12-12 | Why do planes get a hot orange shower at night? #s | 479 | 175% | 49 | 0 | 0 | 0 |
+| 2026-12-13 | Your TV probably rode on this wooden plank #shorts | 71 | 41% | 13 | 0 | 0 | 0 |
+| 2026-12-12 | Why do planes get a hot orange shower at night? #s | 478 | 175% | 49 | 0 | 0 | 0 |
 | 2026-12-11 | Why is a moving truck bringing your parcel? #short | 90 | 33% | 9 | 1 | 0 | 0 |
 | 2026-12-10 | Why this airport is busiest at midnight #shorts | 120 | 69% | 19 | 1 | 0 | 0 |
 | 2026-12-09 | Why your Christmas gift was at sea in August #shor | 137 | 44% | 12 | 2 | 0 | 0 |
@@ -33,7 +34,7 @@
 | 2026-11-20 | This warehouse has no shelves... on purpose | 207 | 66% | 22 | 1 | 0 | 0 |
 | 2026-11-19 | How does ice cream survive a 2,000 km trip? | 1232 | 64% | 21 | 7 | 0 | 0 |
 | 2026-11-18 | Why is the freshest milk always at the back? | 995 | 78% | 26 | 6 | 0 | 0 |
-| 2026-11-17 | Ships stack boxes higher than a house. Why don't t | 1245 | 64% | 30 | 18 | 0 | 1 |
+| 2026-11-17 | Ships stack boxes higher than a house. Why don't t | 1246 | 64% | 30 | 18 | 0 | 1 |
 | 2026-11-16 | Why delivery vans hate turning across traffic | 67 | 83% | 41 | 0 | 0 | 0 |
 | 2026-11-15 | How 5 extra umbrellas became 110 at the factory | 1260 | 66% | 30 | 17 | 0 | 1 |
 | 2026-11-13 | Why your parcel takes the 'wrong' way first | 2 | 0% | 0 | 0 | 0 | 0 |
