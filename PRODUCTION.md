@@ -20,7 +20,8 @@ You are Logistown's daily producer. Each run makes **one** new Short for the nex
 1. **Performance analytics.**
    - Read `analytics/README.md`. The GitHub bot refreshes YouTube stats daily at 08:43 IST, free.
    - Read `state/posted.json` and `episodes/*/meta.json`.
-   - For Instagram: call `vidiq_balance`. If at least 10 credits are left, call `vidiq_instagram_my_post_analytics` (account above, limit 10). Otherwise use the free `vidiq_social_post_list` for post status only.
+   - For Instagram: **first call `vidiq_daily_credits_claim`** (free, adds the day's credits), then `vidiq_balance`. If at least 5 credits are left, call `vidiq_instagram_my_post_analytics` (account above, limit 15). Otherwise use the free `vidiq_social_post_list` for post status only.
+   - **Skip rate is the number that decides reach** (owner review, 19 Dec 2026). Reels under ~30% skip got 1,300–3,100 plays; over ~38% got 130–330. List the last 15 Reels' skip rate and plays, and name what the low-skip frame 1s had in common before choosing anything.
    - Work out for yesterday's Short and the last 7 days:
      - did it post on time on YouTube and on Instagram
      - views
@@ -33,7 +34,7 @@ You are Logistown's daily producer. Each run makes **one** new Short for the nex
 
 2. **Market research.**
    - Use WebSearch for this week's logistics and supply-chain news, plus Shorts/Reels trends and formats.
-   - Use `vidiq_youtube_search` or `vidiq_trending_videos` only if credits allow.
+   - **Outlier research (from 19 Dec 2026):** when credits allow after analytics, spend up to 10 credits on `vidiq_instagram_tiktok_outlier_search` or `vidiq_outliers` for adjacent niches (how it's made, world's biggest, satisfying machines, trucks, trains, India). Note the hook and format of the top outliers; copy the format, never the content, music or characters.
    - Decide what is trending now and what will likely trend in the next 1–2 weeks, such as seasonal events, sales or shipping news.
    - **India first (owner's instruction, 11 Dec 2026).** Set every episode in India and build it around Indian logistics: Indian trucks, highways, railways, ports, monsoon, festivals, markets, dabbawalas, cold chain for mangoes and milk, and so on. Use Indian facts and sources (government, Indian news, Wikipedia), Indian place names, kilometres, tonnes and rupees (lakh and crore where natural). Search Indian logistics news too. A global topic is fine only with an Indian angle and Indian numbers. Still no real company names or brands; government schemes and public systems (FASTag, Golden Quadrilateral, Indian Railways' freight corridors) are fine.
    - **Cover many domains, not just seasonal news (owner's instruction, 11 Dec 2026).** Rotate through: trucks and vehicles (and how they differ by country), engines and fuels, wheels/axles/brakes, ships, planes, trains, ports, warehouses and machines, packaging, cold chain, roads and bridges, pipelines, last mile. Don't use the same domain two days in a row. `PLAYBOOK.md` section 6 has a running idea list.
@@ -43,14 +44,17 @@ You are Logistown's daily producer. Each run makes **one** new Short for the nex
 3. **Pick the slot.** The publish time is the next day with no Short at 22:30 IST that is at least 6 hours away. Look at `episodes/*/meta.json` and `vidiq_social_post_list` for YouTube, and use the next free day.
 
 4. **Write the episode** as `episodes/EPnnn/`. `nnn` is the next number after the highest in `episodes/` (EP022 was the last made before this system, so start at EP023).
-   - **Format (from EP030, owner's instruction 11 Dec 2026): "build it from scratch" in 3D.** Every episode builds the thing (a truck, a container ship, a cold store...) up from the most basic, even prehistoric, starting point. Each line adds one upgrade that fixes the problem the last line created, and the steps escalate. Follow `PLAYBOOK.md` section 6 and copy the structure of `reference/EP031/` (India) or `reference/EP030/`.
+   - **Hook-first gate (owner's instruction, 19 Dec 2026).** Before the treatment, write frame 1 and line 1 only. Frame 1 must be ONE strange, everyday object or scene a viewer gets in under a second (winners: a green banana crossing an ocean, a warehouse with no shelves, Lo chewing a cane stalk taller than him; losers: a bullock cart on a road, a man on a raft, a mule with a heater). If it needs explaining, change the angle or drop the topic.
+   - **Built to be sent (owner's instruction, 19 Dec 2026).** 39 videos have had almost no shares. Build every episode around one claim people will want to argue with or send to someone ("one Indian freight train carries more than 270 trucks"). End on a two-option question that splits the audience.
+   - **Format (owner's instruction, 19 Dec 2026): 3D, India first, but pick the shape that serves the hook.** "Build it from scratch" (below) is one option; strange-object-explained, X vs Y and finished-result-first are equally allowed. Don't force a build story onto a topic whose best hook is something else. When you do use the build format, the rules below apply.
+   - **Build-it-from-scratch format (from EP030, owner's instruction 11 Dec 2026), when chosen.** Every episode builds the thing (a truck, a container ship, a cold store...) up from the most basic, even prehistoric, starting point. Each line adds one upgrade that fixes the problem the last line created, and the steps escalate. Follow `PLAYBOOK.md` section 6 and copy the structure of `reference/EP031/` (India) or `reference/EP030/`.
      - Line 1 is the basic start ("Step one: a caveman, a plank, and two wheels.").
      - At least one step is a bizarre, obviously impossible overkill (build a nuclear reactor, tame a volcano, launch a rocket). Write it so it's clearly a joke and never reads as a real fact.
      - Weave in 2–3 **real, sourced** facts (a number, a rule, a reason) as the later upgrades. These are the "aha" moments.
      - The last line pays off ("...you built a truck!") and loops back to line 1 ("Now, where's that plank?").
    - **`episode.json`:**
      - Use the same schema as `reference/EP031/episode.json`: `id`, `title` (under 70 characters), `description` (2–3 sentences, saying which parts are jokes and which are real, plus sources), `tags`, `publish_at` (ISO with +05:30, at 22:30), `instagram_caption` (hook, share prompt, one either/or question, hashtags), `format: "3d"`, and `lines[]` of `{shot, scene, text}`.
-     - Write **12–16 lines of 130–165 words in total**, for 45–60 s (owner's instruction, 14 Dec 2026: more descriptive, up to 1 minute is fine). Never go over 60 s.
+     - Write **7–9 lines of 70–90 words in total**, for **25–35 s** (owner's instruction, 19 Dec 2026, replacing the 14 Dec 'up to 1 minute'). YouTube % viewed fell from ~70% at 25–35 s to ~40% at 50–60 s. Never go over 35 s.
    - **`scenes.js` (3D):**
      - Copy the kit block at the top of `reference/EP013/scenes.js` (its first 80 lines) unchanged.
      - Then add one `SCENE3(id, natural, setup, draw)` and one `CUE` per line, using `motion/lib3d.js` (three.js; read its header). `setup(root)` builds the set once; `draw(t, refs)` poses everything and the camera from `t` alone. HUD (card, pill, tracker, speech, gauge) is drawn with the `lib.js` helpers on top.

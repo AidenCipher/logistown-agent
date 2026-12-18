@@ -8,9 +8,9 @@ The owner judged the scripts from EP023–EP034 to have **no cohesion, no emotio
 - **The same rhythm every time.** Every line had the same length and the same punch shape, and every ending used the same formula ("Now, where's that plank?").
 - **Facts were dumped, not earned.** Numbers turned up as trivia ("almost six thousand kilometres!") instead of as the answer to a problem the viewer had just felt.
 
-## Length and description (owner's instruction, 14 Dec 2026)
+## Length (owner's instruction, 19 Dec 2026, replaces 14 Dec)
 
-Videos may run up to **1 minute**: write **12–16 lines, 130–165 words**, for 45–60 s. Use the extra room to be **descriptive**, never to pad.
+Videos run **25–35 s**: write **7–9 lines, 70–90 words**. The 50–60 s scripts halved YouTube % viewed and Instagram skip rates rose above 38%. Keep the story method below, but compress: one setup line, one or two problems, one joke, one real fact, payoff.
 
 - **Set the scene in the first 2–3 lines.** Say where Lo is, what he's carrying, who it's for and why it matters to them: "a red-and-gold wedding sari for his cousin in Jaipur. The wedding's Sunday."
 - **Show, don't list.** Give every problem a picture the viewer can see, hear or feel: "the bull plants its hooves in the dust and won't budge", "rain drums on the tarpaulin", "the queue of trucks stretches past the horizon, engines ticking in the heat".
@@ -58,7 +58,7 @@ Videos may run up to **1 minute**: write **12–16 lines, 130–165 words**, for
 > Saturday morning, the feast is served, and the rice is the first thing gone.
 > And the bull? Finally on holiday.
 
-That's about 160 words. It sets the scene, gives Lo a goal and a deadline, joins every line with "but" or "so", explains how each fix works, puts tension at the low point and ends warmly. It uses no exclamation marks.
+That's about 160 words, too long under the 19 Dec rule; today it would be cut to ~85 words around the FASTag fact. It sets the scene, gives Lo a goal and a deadline, joins every line with "but" or "so", explains how each fix works, puts tension at the low point and ends warmly. It uses no exclamation marks.
 
 ## The loop (required for every script)
 
@@ -73,5 +73,8 @@ That's about 160 words. It sets the scene, gives Lo a goal and a deadline, joins
    - Are there 2 or fewer "!" in total?
    - Is the ending new, not a formula from the last 5 episodes?
    - **Read-aloud test:** read the lines in order as if telling a friend. Does any line sound like a list item or a slogan?
+   - Is frame 1 one strange everyday object a viewer gets in under a second?
+   - Is there one claim someone would send to a friend or argue with?
+   - Is it 70–90 words?
 3. **Rewrite** to fix every fail. Repeat the critique once more. Push only when every item passes.
 4. Keep the critique in `episodes/EPnnn/script_notes.md`. It is not part of the video. It's there so the owner can see the reasoning.
