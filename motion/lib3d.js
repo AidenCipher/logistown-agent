@@ -1038,6 +1038,81 @@ function godown3(o = {}) { const g = new THREE.Group(), L = o.len || 14, H = o.h
   const sg = new THREE.Mesh(new THREE.PlaneGeometry(5, .85), new THREE.MeshBasicMaterial({map: textTexture(o.sign || 'CO-OP GODOWN', '#ffffff', '#1f7a4a', 1024, 170)})); sg.position.set(0, .7 + H - .35 + .0, D / 2 + .09); sg.position.y = .7 + 3.4 + .7; g.add(sg);
   g.userData = {shutter, len: L, h: H, depth: D}; return g; }
 
+// ---------- INDIA EGG kit (from EP041): Namakkal egg mountain, eggs, 30-cell paper trays, tray stacks, egg lorry load, omelette splat, pothole, poultry shed, appam + egg roast ----------
+// one hen's egg (scaled-up cartoon size by default: s=1 is ~.12 m tall). Slightly pointed top
+function egg3(col = '#f6ecd9', s = 1) { const e = ball3(.05, col, {outline: .06, seg: 14}); e.scale.set(s, s * 1.28, s); return e; }
+// shared low-poly geometry for big instanced piles
+const _eggGeo = new THREE.SphereGeometry(1, 10, 8);
+// egg mountain: a cone of eggs (instanced on the surface) over a solid core. r radius, h height, e egg size (m). userData.mesh (InstancedMesh)
+function eggMountain3(parent, x, z, r = 6, h = 7, e = .22) { const g = group3(parent, x, 0, z);
+  put(cone3(r * .97, h * .97, '#efe2c8', {seg: 40, shadow: false}), 0, h * .97 / 2, 0, g);
+  const slant = Math.hypot(r, h), rings = Math.floor(slant / (e * 1.7)); const pts = [];
+  for (let i = 0; i <= rings; i++) { const f = i / rings, rr2 = r * (1 - f), y = h * f; const n = Math.max(1, Math.floor(2 * Math.PI * rr2 / (e * 1.75)));
+    for (let k = 0; k < n; k++) { const a = (k + (i % 2) * .5) / n * Math.PI * 2 + rand(i * 97 + k) * .05; pts.push([Math.cos(a) * rr2, y + e * .5, Math.sin(a) * rr2, rand(i * 13 + k * 7)]); } }
+  const cols = ['#f6ecd9', '#f1dcc0', '#fbf5ea', '#ecd2ae'];
+  const im = new THREE.InstancedMesh(_eggGeo, mat('#ffffff'), pts.length); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), c3 = new THREE.Color();
+  pts.forEach(([px, py, pz, rn], k) => { q.setFromEuler(new THREE.Euler(rn * .6 - .3, rn * 6, rn * .5 - .25)); sc.set(e * .5, e * .64, e * .5);
+    m4.compose(new THREE.Vector3(px, py, pz), q, sc); im.setMatrixAt(k, m4); im.setColorAt(k, c3.set(cols[(k * 7 + i0(rn)) % 4])); });
+  im.castShadow = true; im.receiveShadow = true; g.add(im); g.userData.mesh = im; return g; }
+const i0 = (v) => Math.floor(v * 10);
+// 30-cell paper-pulp egg tray (6 x 5), ~.3 m square at s=1. o.eggs: how many cells are filled (0..30). userData.eggs (in fill order)
+function eggTray3(o = {}) { const g = new THREE.Group(), n = o.eggs ?? 30, col = o.col || '#cbbd9c';
+  put(box3(.31, .012, .31, col, {outline: .03}), 0, .006, 0, g); const eggs = [];
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) { const x = (i - 2.5) * .05, z = (j - 2) * .06;
+    put(cyl3(.022, .016, .03, col, {seg: 8, shadow: false}), x, .02, z, g);
+    if (i < 5 && j < 4) put(cone3(.012, .05, col, {seg: 6, shadow: false}), x + .025, .035, z + .03, g);
+    const k = eggs.length; const e = put(egg3(['#f6ecd9', '#f1dcc0', '#fbf5ea'][(i + j) % 3], .42), x, .052, z, g); e.visible = k < n; eggs.push(e); }
+  g.userData.eggs = eggs; return g; }
+// a stack of n full trays (only the top tray's eggs shown; the rest read as tray edges). ~.035 m per tray at s=1
+function trayStack3(n = 10, col = '#cbbd9c') { const g = new THREE.Group(); const hgt = n * .062;
+  put(box3(.31, hgt, .31, col, {outline: .02}), 0, hgt / 2, 0, g);
+  for (let k = 1; k < n; k++) put(box3(.315, .006, .315, '#b3a483', {shadow: false}), 0, k * .062, 0, g);
+  const top = put(eggTray3({col}), 0, hgt, 0, g); g.userData = {top, h: hgt + .07}; return g; }
+// lorry load: columns of 10-tray stacks (cheap textured boxes: tray edges on the sides, a 6x5 egg grid on top), built in order (userData.stacks)
+let _trayTx = null;
+function trayTextures() { if (_trayTx) return _trayTx;
+  const mk = (w, h, f) => { const c2 = document.createElement('canvas'); c2.width = w; c2.height = h; f(c2.getContext('2d'), w, h); const tx = new THREE.CanvasTexture(c2); tx.encoding = THREE.sRGBEncoding; return tx; };
+  const side = mk(128, 256, (x, w, h) => { x.fillStyle = '#cbbd9c'; x.fillRect(0, 0, w, h); for (let k = 0; k < 10; k++) { x.fillStyle = '#a99876'; x.fillRect(0, k * h / 10, w, 5);
+    for (let j = 0; j < 6; j++) { x.fillStyle = '#f6ecd9'; x.beginPath(); x.ellipse((j + .5) * w / 6, k * h / 10 + 14, 8, 6, 0, 0, 7); x.fill(); } } });
+  const top = mk(192, 160, (x, w, h) => { x.fillStyle = '#cbbd9c'; x.fillRect(0, 0, w, h); for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) {
+    x.fillStyle = '#a99876'; x.beginPath(); x.arc((i + .5) * 32, (j + .5) * 32, 15, 0, 7); x.fill(); x.fillStyle = ['#f6ecd9', '#f1dcc0', '#fbf5ea'][(i + j) % 3]; x.beginPath(); x.arc((i + .5) * 32 - 1, (j + .5) * 32 - 1, 12, 0, 7); x.fill(); } });
+  _trayTx = {side: texMat(side), top: texMat(top), plain: mat('#cbbd9c')}; return _trayTx; }
+function stackBox3(n = 10) { const T = trayTextures(); const h = n * .062; const b = new THREE.Mesh(new THREE.BoxGeometry(.31, h, .31), [T.side, T.side, T.top, T.plain, T.side, T.side]);
+  b.position.y = h / 2; b.castShadow = b.receiveShadow = true; const g = new THREE.Group(); g.add(b); return g; }
+function trayLoad3(parent, x, y, z, cols = 20, rows = 7, layers = 2) { const g = group3(parent, x, y, z), stacks = [];
+  for (let L = 0; L < layers; L++) for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { const st = stackBox3(10);
+    st.position.set((i - (cols - 1) / 2) * .33, L * .64, (j - (rows - 1) / 2) * .33); g.add(st); stacks.push(st); }
+  g.userData.stacks = stacks; return g; }
+// omelette splat: wobbly white puddle with a few yolks. r radius (m). Lies on y=0
+function omelette3(parent, x, z, r = 4) { const g = group3(parent, x, .02, z); const sh = new THREE.Shape();
+  for (let k = 0; k <= 40; k++) { const a = k / 40 * Math.PI * 2, rr2 = r * (1 + .18 * Math.sin(a * 5) + .08 * Math.sin(a * 11 + 1)); const px = Math.cos(a) * rr2, pz = Math.sin(a) * rr2; k ? sh.lineTo(px, pz) : sh.moveTo(px, pz); }
+  const w = mesh(new THREE.ShapeGeometry(sh), '#fffaf0', {shadow: false}); w.rotation.x = Math.PI / 2; w.scale.z = -1; w.position.y = .01; g.add(w);
+  [[0, 0, .9], [-1.6, 1.1, .55], [1.5, -.9, .6], [1.1, 1.6, .45], [-1.2, -1.5, .5]].forEach(([a, b, s]) => { const y = put(ball3(s * r / 4, '#f7b21e', {outline: .04}), a * r / 4, 0, b * r / 4, g); y.scale.y = .35; });
+  g.userData.white = w; return g; }
+// pothole: dark irregular patch on the road (y=0.015)
+function pothole3(parent, x, z, r = .9) { const g = group3(parent, x, .015, z); const p = mesh(new THREE.CircleGeometry(r, 12), '#2f353c', {shadow: false}); p.rotation.x = -Math.PI / 2; p.scale.set(1, .7, 1); g.add(p);
+  const rim = mesh(new THREE.RingGeometry(r, r * 1.15, 12), '#7a828a', {shadow: false}); rim.rotation.x = -Math.PI / 2; rim.position.y = .004; rim.scale.set(1, .7, 1); g.add(rim); return g; }
+// poultry shed (Namakkal style): long low open-sided shed with a green roof. Along x, ~20 m
+function poultryShed3(parent, x, z, len = 20, rotY = 0) { const g = group3(parent, x, 0, z); g.rotation.y = rotY;
+  put(box3(len, .6, 4, '#e8e0d0', {outline: .01}), 0, .3, 0, g); put(box3(len, 1.4, 3.6, '#c9d2d8', {opacity: .55, shadow: false}), 0, 1.3, 0, g);
+  for (let k = 0; k <= len / 2.5; k++) [-1.8, 1.8].forEach(b => put(box3(.12, 2.2, .12, '#8b939b'), -len / 2 + k * 2.5, 1.1, b, g));
+  const roof = put(box3(len + .6, .12, 2.6, '#3e9b6a', {outline: .02}), 0, 2.6, -1.1, g); roof.rotation.x = .3;
+  const roof2 = put(box3(len + .6, .12, 2.6, '#3e9b6a', {outline: .02}), 0, 2.6, 1.1, g); roof2.rotation.x = -.3; return g; }
+// Kerala breakfast plate: two appams (lacy edge, soft centre) + a bowl of egg roast (red-orange gravy, halved eggs). ~.35 m wide at s=1
+function appamPlate3(s = 1) { const g = new THREE.Group(); g.scale.setScalar(s); put(cyl3(.2, .19, .015, '#c6ccd2', {outline: .04}), 0, .008, 0, g);
+  [[-.07, -.03], [.06, .05]].forEach(([a, b]) => { put(cyl3(.085, .085, .008, '#f0d9a6', {shadow: false}), a, .02, b, g); put(ball3(.045, '#fbf6ea', {shadow: false}), a, .02, b, g).scale.y = .25; });
+  const bowl = group3(g, .1, 0, -.09); put(cyl3(.07, .05, .045, '#dfe6ec', {outline: .05}), 0, .03, 0, bowl); put(cyl3(.064, .064, .01, '#d2552a', {shadow: false}), 0, .05, 0, bowl);
+  [[-.02, .01], [.025, -.015]].forEach(([a, b]) => { put(ball3(.022, '#fbf6ea', {shadow: false}), a, .055, b, bowl).scale.y = .6; put(ball3(.011, '#f7b21e', {shadow: false}), a, .067, b, bowl); });
+  return g; }
+// roadside tea shop (Kerala): open front, red tiled roof, counter with a big steel kettle. Faces +z, ~4 m wide
+function teaShop3(parent, x, z, rotY = 0) { const g = group3(parent, x, 0, z); g.rotation.y = rotY;
+  put(box3(4.2, 2.8, .2, '#f4e3b8', {outline: .02}), 0, 1.4, -1.5, g); [-2.05, 2.05].forEach(a => put(box3(.2, 2.8, 3, '#f4e3b8', {outline: .02}), a, 1.4, 0, g));
+  const rf = put(box3(4.8, .18, 3.8, '#b5482f', {outline: .02}), 0, 3.0, .2, g); rf.rotation.x = .12;
+  put(box3(3.6, 1.0, .7, '#7a5a3c', {outline: .02}), 0, .5, .9, g); put(box3(3.7, .08, .8, '#c6ccd2'), 0, 1.02, .9, g);
+  const k = group3(g, 1.2, 1.06, .9); put(cyl3(.18, .22, .4, '#dfe6ec', {outline: .04}), 0, .2, 0, k); put(cyl3(.05, .05, .1, '#dfe6ec'), 0, .45, 0, k);
+  const sp = put(cyl3(.03, .03, .3, '#dfe6ec'), .25, .25, 0, k); sp.rotation.z = -1.0;
+  return g; }
+
 function toScreen(x, y, z) { CAM.updateMatrixWorld(); const v = v3(x, y, z).project(CAM); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; }
 
 // ---------- scene registry (shares SCENES/CUES with lib.js) ----------
