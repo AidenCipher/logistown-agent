@@ -1,4 +1,4 @@
-# Logistown analytics, pulled 2026-12-19 04:46 UTC
+# Logistown analytics, pulled 2026-12-19 09:12 UTC
 
 **Errors:** Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
 
