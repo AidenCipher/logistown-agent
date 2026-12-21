@@ -1,4 +1,4 @@
-# Logistown analytics, pulled 2026-12-20 09:22 UTC
+# Logistown analytics, pulled 2026-12-21 10:32 UTC
 
 **Errors:** Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
 
@@ -6,8 +6,9 @@
 
 | Published | Title | Views | Avg % viewed | Avg view (s) | Likes | Shares | Subs |
 |---|---|---|---|---|---|---|---|
-| 2026-12-17 | One heater, one mule, and a Himalayan pass about t | 6 | 28% | 17 | 1 | 0 | 0 |
-| 2026-12-16 | Ten tonnes of cut sugarcane, and the sugar is alre | 552 | 129% | 65 | 9 | 0 | 0 |
+| 2026-12-18 | Two thousand tonnes of rice, one raft, and the Gan | 1 | 0% | 0 | 0 | 0 | 0 |
+| 2026-12-17 | One heater, one mule, and a Himalayan pass about t | 7 | 25% | 15 | 1 | 0 | 0 |
+| 2026-12-16 | Ten tonnes of cut sugarcane, and the sugar is alre | 555 | 129% | 65 | 9 | 0 | 0 |
 | 2026-12-15 | Hot lunch, 40 km across Mumbai, by one o'clock #sh | 226 | 39% | 20 | 2 | 0 | 0 |
 | 2026-12-14 | Rice for a wedding 300 km away, and all he has is  | 223 | 40% | 21 | 2 | 0 | 0 |
 | 2026-12-14 | How to build a plane that lands in Delhi fog, star | 2 | 102% | 33 | 0 | 0 | 0 |
@@ -20,7 +21,7 @@
 | 2026-12-07 | This Christmas tree was cut a month ago. Why isn't | 1053 | 77% | 18 | 9 | 0 | 1 |
 | 2026-12-05 | There's cargo under your plane seat #shorts | 1077 | 69% | 17 | 7 | 0 | 0 |
 | 2026-12-04 | Bananas cross oceans green, on purpose #shorts | 1249 | 73% | 21 | 12 | 0 | 0 |
-| 2026-12-03 | Why trucks drive home empty (and how to stop it) # | 1101 | 67% | 22 | 19 | 0 | 0 |
+| 2026-12-03 | Why trucks drive home empty (and how to stop it) # | 1102 | 67% | 22 | 19 | 0 | 0 |
 | 2026-12-02 | Why this warehouse puts socks next to TVs #shorts | 67 | 81% | 20 | 0 | 0 | 1 |
 | 2026-12-01 | Why a huge box for a tiny thing costs more #shorts | 8 | 133% | 38 | 0 | 0 | 0 |
 | 2026-11-30 | Why flowers fly but sofas sail #shorts | 12 | 100% | 31 | 0 | 0 | 0 |
@@ -33,7 +34,7 @@
 | 2026-11-22 | Why shops keep stock they don't need... yet | 116 | 75% | 27 | 3 | 0 | 0 |
 | 2026-11-21 | Why does 'out for delivery' take all day? | 69 | 53% | 20 | 0 | 0 | 0 |
 | 2026-11-20 | This warehouse has no shelves... on purpose | 207 | 66% | 22 | 1 | 0 | 0 |
-| 2026-11-19 | How does ice cream survive a 2,000 km trip? | 1233 | 64% | 21 | 7 | 0 | 0 |
+| 2026-11-19 | How does ice cream survive a 2,000 km trip? | 1234 | 64% | 21 | 7 | 0 | 0 |
 | 2026-11-18 | Why is the freshest milk always at the back? | 995 | 78% | 26 | 6 | 0 | 0 |
 | 2026-11-17 | Ships stack boxes higher than a house. Why don't t | 1246 | 64% | 30 | 18 | 0 | 1 |
 | 2026-11-16 | Why delivery vans hate turning across traffic | 67 | 83% | 41 | 0 | 0 | 0 |
