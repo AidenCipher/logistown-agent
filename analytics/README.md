@@ -1,4 +1,4 @@
-# Logistown analytics, pulled 2026-12-21 10:32 UTC
+# Logistown analytics, pulled 2026-12-22 10:12 UTC
 
 **Errors:** Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
 
@@ -6,6 +6,7 @@
 
 | Published | Title | Views | Avg % viewed | Avg view (s) | Likes | Shares | Subs |
 |---|---|---|---|---|---|---|---|
+| 2026-12-19 | Two lakh litres of milk, 2,300 km to Delhi, by Sat | 792 | 75% | 44 | 10 | 0 | 0 |
 | 2026-12-18 | Two thousand tonnes of rice, one raft, and the Gan | 1 | 0% | 0 | 0 | 0 | 0 |
 | 2026-12-17 | One heater, one mule, and a Himalayan pass about t | 7 | 25% | 15 | 1 | 0 | 0 |
 | 2026-12-16 | Ten tonnes of cut sugarcane, and the sugar is alre | 555 | 129% | 65 | 9 | 0 | 0 |
@@ -34,7 +35,7 @@
 | 2026-11-22 | Why shops keep stock they don't need... yet | 116 | 75% | 27 | 3 | 0 | 0 |
 | 2026-11-21 | Why does 'out for delivery' take all day? | 69 | 53% | 20 | 0 | 0 | 0 |
 | 2026-11-20 | This warehouse has no shelves... on purpose | 207 | 66% | 22 | 1 | 0 | 0 |
-| 2026-11-19 | How does ice cream survive a 2,000 km trip? | 1234 | 64% | 21 | 7 | 0 | 0 |
+| 2026-11-19 | How does ice cream survive a 2,000 km trip? | 1236 | 64% | 21 | 7 | 0 | 0 |
 | 2026-11-18 | Why is the freshest milk always at the back? | 995 | 78% | 26 | 6 | 0 | 0 |
 | 2026-11-17 | Ships stack boxes higher than a house. Why don't t | 1246 | 64% | 30 | 18 | 0 | 1 |
 | 2026-11-16 | Why delivery vans hate turning across traffic | 67 | 83% | 41 | 0 | 0 | 0 |
