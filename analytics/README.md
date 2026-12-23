@@ -1,4 +1,4 @@
-# Logistown analytics, pulled 2026-12-22 10:12 UTC
+# Logistown analytics, pulled 2026-12-23 09:58 UTC
 
 **Errors:** Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
 
@@ -6,10 +6,11 @@
 
 | Published | Title | Views | Avg % viewed | Avg view (s) | Likes | Shares | Subs |
 |---|---|---|---|---|---|---|---|
-| 2026-12-19 | Two lakh litres of milk, 2,300 km to Delhi, by Sat | 792 | 75% | 44 | 10 | 0 | 0 |
+| 2026-12-20 | Why is Lo guarding fifty sacks of rice with crocod | 479 | 57% | 35 | 11 | 0 | 0 |
+| 2026-12-19 | Two lakh litres of milk, 2,300 km to Delhi, by Sat | 844 | 74% | 43 | 10 | 0 | 0 |
 | 2026-12-18 | Two thousand tonnes of rice, one raft, and the Gan | 1 | 0% | 0 | 0 | 0 | 0 |
 | 2026-12-17 | One heater, one mule, and a Himalayan pass about t | 7 | 25% | 15 | 1 | 0 | 0 |
-| 2026-12-16 | Ten tonnes of cut sugarcane, and the sugar is alre | 555 | 129% | 65 | 9 | 0 | 0 |
+| 2026-12-16 | Ten tonnes of cut sugarcane, and the sugar is alre | 556 | 129% | 65 | 9 | 0 | 0 |
 | 2026-12-15 | Hot lunch, 40 km across Mumbai, by one o'clock #sh | 226 | 39% | 20 | 2 | 0 | 0 |
 | 2026-12-14 | Rice for a wedding 300 km away, and all he has is  | 223 | 40% | 21 | 2 | 0 | 0 |
 | 2026-12-14 | How to build a plane that lands in Delhi fog, star | 2 | 102% | 33 | 0 | 0 | 0 |
@@ -31,11 +32,11 @@
 | 2026-11-26 | Why one truck visiting 6 suppliers beats 6 trucks | 1243 | 78% | 24 | 11 | 0 | 0 |
 | 2026-11-25 | Why can one stuck ship jam a whole ocean? | 1178 | 69% | 23 | 22 | 2 | 0 |
 | 2026-11-24 | The little card that stopped a factory drowning in | 51 | 66% | 24 | 1 | 0 | 0 |
-| 2026-11-23 | Where does your returned parcel actually go? | 245 | 53% | 16 | 2 | 0 | 0 |
+| 2026-11-23 | Where does your returned parcel actually go? | 246 | 53% | 16 | 2 | 0 | 0 |
 | 2026-11-22 | Why shops keep stock they don't need... yet | 116 | 75% | 27 | 3 | 0 | 0 |
 | 2026-11-21 | Why does 'out for delivery' take all day? | 69 | 53% | 20 | 0 | 0 | 0 |
 | 2026-11-20 | This warehouse has no shelves... on purpose | 207 | 66% | 22 | 1 | 0 | 0 |
-| 2026-11-19 | How does ice cream survive a 2,000 km trip? | 1236 | 64% | 21 | 7 | 0 | 0 |
+| 2026-11-19 | How does ice cream survive a 2,000 km trip? | 1240 | 65% | 21 | 7 | 0 | 0 |
 | 2026-11-18 | Why is the freshest milk always at the back? | 995 | 78% | 26 | 6 | 0 | 0 |
 | 2026-11-17 | Ships stack boxes higher than a house. Why don't t | 1246 | 64% | 30 | 18 | 0 | 1 |
 | 2026-11-16 | Why delivery vans hate turning across traffic | 67 | 83% | 41 | 0 | 0 | 0 |
