@@ -1,4 +1,4 @@
-# Logistown analytics, pulled 2026-12-23 09:58 UTC
+# Logistown analytics, pulled 2026-12-24 10:22 UTC
 
 **Errors:** Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
 
@@ -6,8 +6,9 @@
 
 | Published | Title | Views | Avg % viewed | Avg view (s) | Likes | Shares | Subs |
 |---|---|---|---|---|---|---|---|
-| 2026-12-20 | Why is Lo guarding fifty sacks of rice with crocod | 479 | 57% | 35 | 11 | 0 | 0 |
-| 2026-12-19 | Two lakh litres of milk, 2,300 km to Delhi, by Sat | 844 | 74% | 43 | 10 | 0 | 0 |
+| 2026-12-21 | This mountain is one day of eggs, from one distric | 2 | 23% | 6 | 0 | 0 | 0 |
+| 2026-12-20 | Why is Lo guarding fifty sacks of rice with crocod | 516 | 58% | 35 | 11 | 0 | 0 |
+| 2026-12-19 | Two lakh litres of milk, 2,300 km to Delhi, by Sat | 848 | 74% | 43 | 10 | 0 | 0 |
 | 2026-12-18 | Two thousand tonnes of rice, one raft, and the Gan | 1 | 0% | 0 | 0 | 0 | 0 |
 | 2026-12-17 | One heater, one mule, and a Himalayan pass about t | 7 | 25% | 15 | 1 | 0 | 0 |
 | 2026-12-16 | Ten tonnes of cut sugarcane, and the sugar is alre | 556 | 129% | 65 | 9 | 0 | 0 |
