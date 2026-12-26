@@ -1,4 +1,4 @@
-# Logistown analytics, pulled 2026-12-25 10:30 UTC
+# Logistown analytics, pulled 2026-12-26 09:57 UTC
 
 **Errors:** Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
 
@@ -6,12 +6,12 @@
 
 | Published | Title | Views | Avg % viewed | Avg view (s) | Likes | Shares | Subs |
 |---|---|---|---|---|---|---|---|
-| 2026-12-21 | This mountain is one day of eggs, from one distric | 6 | 62% | 17 | 1 | 0 | 0 |
-| 2026-12-20 | Why is Lo guarding fifty sacks of rice with crocod | 521 | 58% | 35 | 11 | 0 | 0 |
-| 2026-12-19 | Two lakh litres of milk, 2,300 km to Delhi, by Sat | 850 | 74% | 43 | 10 | 0 | 0 |
+| 2026-12-21 | This mountain is one day of eggs, from one distric | 8 | 62% | 17 | 1 | 0 | 0 |
+| 2026-12-20 | Why is Lo guarding fifty sacks of rice with crocod | 522 | 58% | 35 | 11 | 0 | 0 |
+| 2026-12-19 | Two lakh litres of milk, 2,300 km to Delhi, by Sat | 852 | 74% | 43 | 10 | 0 | 0 |
 | 2026-12-18 | Two thousand tonnes of rice, one raft, and the Gan | 1 | 0% | 0 | 0 | 0 | 0 |
 | 2026-12-17 | One heater, one mule, and a Himalayan pass about t | 7 | 25% | 15 | 1 | 0 | 0 |
-| 2026-12-16 | Ten tonnes of cut sugarcane, and the sugar is alre | 556 | 129% | 65 | 9 | 0 | 0 |
+| 2026-12-16 | Ten tonnes of cut sugarcane, and the sugar is alre | 557 | 129% | 65 | 9 | 0 | 0 |
 | 2026-12-15 | Hot lunch, 40 km across Mumbai, by one o'clock #sh | 226 | 39% | 20 | 2 | 0 | 0 |
 | 2026-12-14 | Rice for a wedding 300 km away, and all he has is  | 223 | 40% | 21 | 2 | 0 | 0 |
 | 2026-12-14 | How to build a plane that lands in Delhi fog, star | 2 | 102% | 33 | 0 | 0 | 0 |
@@ -37,7 +37,7 @@
 | 2026-11-22 | Why shops keep stock they don't need... yet | 116 | 75% | 27 | 3 | 0 | 0 |
 | 2026-11-21 | Why does 'out for delivery' take all day? | 69 | 53% | 20 | 0 | 0 | 0 |
 | 2026-11-20 | This warehouse has no shelves... on purpose | 207 | 66% | 22 | 1 | 0 | 0 |
-| 2026-11-19 | How does ice cream survive a 2,000 km trip? | 1241 | 65% | 21 | 7 | 0 | 0 |
+| 2026-11-19 | How does ice cream survive a 2,000 km trip? | 1242 | 64% | 21 | 7 | 0 | 0 |
 | 2026-11-18 | Why is the freshest milk always at the back? | 995 | 78% | 26 | 6 | 0 | 0 |
 | 2026-11-17 | Ships stack boxes higher than a house. Why don't t | 1246 | 64% | 30 | 18 | 0 | 1 |
 | 2026-11-16 | Why delivery vans hate turning across traffic | 67 | 83% | 41 | 0 | 0 | 0 |
