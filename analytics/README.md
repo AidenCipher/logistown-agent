@@ -1,4 +1,4 @@
-# Logistown analytics, pulled 2026-12-26 09:57 UTC
+# Logistown analytics, pulled 2026-12-27 10:16 UTC
 
 **Errors:** Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
 
@@ -8,10 +8,10 @@
 |---|---|---|---|---|---|---|---|
 | 2026-12-21 | This mountain is one day of eggs, from one distric | 8 | 62% | 17 | 1 | 0 | 0 |
 | 2026-12-20 | Why is Lo guarding fifty sacks of rice with crocod | 522 | 58% | 35 | 11 | 0 | 0 |
-| 2026-12-19 | Two lakh litres of milk, 2,300 km to Delhi, by Sat | 852 | 74% | 43 | 10 | 0 | 0 |
+| 2026-12-19 | Two lakh litres of milk, 2,300 km to Delhi, by Sat | 853 | 74% | 43 | 10 | 0 | 0 |
 | 2026-12-18 | Two thousand tonnes of rice, one raft, and the Gan | 1 | 0% | 0 | 0 | 0 | 0 |
 | 2026-12-17 | One heater, one mule, and a Himalayan pass about t | 7 | 25% | 15 | 1 | 0 | 0 |
-| 2026-12-16 | Ten tonnes of cut sugarcane, and the sugar is alre | 557 | 129% | 65 | 9 | 0 | 0 |
+| 2026-12-16 | Ten tonnes of cut sugarcane, and the sugar is alre | 558 | 128% | 65 | 9 | 0 | 0 |
 | 2026-12-15 | Hot lunch, 40 km across Mumbai, by one o'clock #sh | 226 | 39% | 20 | 2 | 0 | 0 |
 | 2026-12-14 | Rice for a wedding 300 km away, and all he has is  | 223 | 40% | 21 | 2 | 0 | 0 |
 | 2026-12-14 | How to build a plane that lands in Delhi fog, star | 2 | 102% | 33 | 0 | 0 | 0 |
