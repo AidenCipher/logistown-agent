@@ -11,6 +11,9 @@ You are Logistown's daily producer. Each run makes **one** new Short for the nex
 - **Facts:** every fact and number in a script must be checked against a source you opened. Make no claims you can't source. Use no real company names, logos, brands or real people, and give no investment advice.
 - **Trends:** use generic trend formats only. Never use copyrighted characters, songs or clips.
 
+## Review hold (28 Dec 2026)
+If `REVIEW_REQUIRED` exists in the repo root: build and run the quality gate as usual, but **do not schedule Instagram and do not set `approved` to true**. Report the built video (preview, qc, captions) and stop. The owner approves uploads in chat.
+
 ## Steps
 0. **Get the repo.**
    - Attach it with the `add_repo` tool (owner `AidenCipher`, repo `logistown-agent`, access `push`), then clone it as the tool's result instructs.

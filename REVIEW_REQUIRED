@@ -1,0 +1,6 @@
+Owner's instruction, 28 Dec 2026: nothing uploads until the owner approves the video, caption, account and visibility.
+While this file exists:
+- build_ep.py writes meta.json with "approved": false, so the bot does NOT upload to YouTube.
+- The production run stops after the build and quality gate: it must NOT schedule Instagram. It reports what it built and waits.
+- After the owner approves in chat, set "approved": true in that episode's meta.json (and schedule Instagram) and push.
+Delete this file only when the owner says automatic posting may resume.

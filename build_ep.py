@@ -39,7 +39,7 @@ def meta_for(ep_dir):
         desc = desc + "\n\n" + DESC_TAIL
     yt_at = dt.datetime.fromisoformat(e["publish_at"])
     return {
-        "id": e["id"], "approved": True, "auto": True,
+        "id": e["id"], "approved": not (ROOT / "REVIEW_REQUIRED").exists(), "auto": True,
         "title": title, "description": desc, "tags": e.get("tags", []), "category_id": 27,
         "yt_publish_at": yt_at.isoformat(),
         "instagram_caption": e["instagram_caption"],
