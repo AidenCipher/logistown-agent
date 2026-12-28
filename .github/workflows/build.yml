@@ -17,7 +17,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 150   # realistic look renders ~3.5x slower than toon on the CPU runner
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
