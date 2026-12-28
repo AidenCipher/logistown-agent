@@ -76,3 +76,48 @@ def audio_qc(video: Path, out_json: Path):
     for w in r["warnings"]:
         print(f"::warning::{video.parent.name}: {w}")
     return r
+
+
+def video_qc(video: Path, out_json: Path, settings_retakes=None):
+    """Pre-upload quality gate (28 Dec 2026). Returns a list of problems; empty means pass.
+    Checks: size/fps/bitrate, black frames, frozen stretches, flicker (sudden brightness jumps that are not
+    at a shot cut), loudness, dead air, and a 2-second hook (something must move in the first 2 s).
+    Results are merged into qc.json under "video"."""
+    import json, re
+    problems, r = [], {}
+    pr = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                    "stream=width,height,r_frame_rate,bit_rate:format=duration,bit_rate", "-of", "json", str(video)],
+                                   capture_output=True, text=True).stdout)
+    st, fm = pr["streams"][0], pr["format"]
+    r["size"] = f'{st["width"]}x{st["height"]}'; r["fps"] = st["r_frame_rate"]; r["mbps"] = round(int(fm.get("bit_rate", 0)) / 1e6, 2)
+    if (st["width"], st["height"]) not in [(1080, 1920), (1920, 1080)]:
+        problems.append(f"size {r['size']} is not 1080x1920 (Shorts/Reels) or 1920x1080")
+    if r["mbps"] < 4:
+        problems.append(f"bitrate {r['mbps']} Mbps is below 4 Mbps; platforms will smear it")
+    log = subprocess.run(["ffmpeg", "-i", str(video), "-vf",
+                          "blackdetect=d=0.3:pix_th=0.06,freezedetect=n=0.002:d=1.2,signalstats,metadata=print:key=lavfi.signalstats.YAVG",
+                          "-an", "-f", "null", "-"], capture_output=True, text=True).stderr
+    blacks = re.findall(r"black_start:([\d.]+)", log)
+    freezes = re.findall(r"freeze_start: ([\d.]+)", log)
+    ys = [float(v) for v in re.findall(r"YAVG=([\d.]+)", log)]
+    r["black_at_s"] = [round(float(b), 1) for b in blacks]
+    r["frozen_at_s"] = [round(float(f), 1) for f in freezes]
+    if blacks: problems.append(f"black frames at {r['black_at_s']} s")
+    if freezes: problems.append(f"picture frozen for over 1.2 s at {r['frozen_at_s']} s")
+    # flicker: brightness jumps back and forth within 3 frames (a cut jumps once; flicker returns)
+    flick = [i for i in range(1, len(ys) - 2) if abs(ys[i] - ys[i - 1]) > 18 and abs(ys[i + 2] - ys[i - 1]) < 4]
+    r["flicker_frames"] = flick[:10]
+    if flick: problems.append(f"flicker at frames {flick[:5]}")
+    # hook: the first 2 s must not be a still
+    if len(ys) > 60 and max(ys[:60]) - min(ys[:60]) < 1.0:
+        sc = subprocess.run(["ffmpeg", "-t", "2", "-i", str(video), "-vf", "select='gt(scene,0.02)',showinfo", "-f", "null", "-"],
+                            capture_output=True, text=True).stderr.count("pts_time")
+        if sc == 0: problems.append("first 2 s look static: no visual hook")
+    q = json.loads(out_json.read_text()) if out_json.exists() else {}
+    lufs = q.get("integrated_lufs")
+    if lufs is not None and not (-16.5 <= lufs <= -12.5): problems.append(f"loudness {lufs} LUFS (target -14)")
+    if (q.get("longest_silence_s") or 0) > 1.2: problems.append(f"dead air of {q['longest_silence_s']} s")
+    r["problems"] = problems
+    q["video"] = r
+    out_json.write_text(json.dumps(q, indent=1) + "\n")
+    return problems

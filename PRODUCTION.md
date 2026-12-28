@@ -109,3 +109,13 @@ If `REVIEW_REQUIRED` exists in the repo root: build and run the quality gate as 
    - any problem that needs him, said plainly
 
    If anything failed, put it first.
+
+## Realism and shot rules (28 Dec 2026, owner-approved fixes 1-7)
+- **Look:** `"look": "real"` in episode.json (or settings.json once the owner approves it as default) renders physically based materials, filmic tone mapping, sky-lit environment, soft long shadows, light haze and a lens vignette, with no outlines and no game HUD (title cards, ticks/crosses, LEVEL bars are switched off; captions carry the words). Rocks, ground and props must be irregular and to scale; never let a character be larger than the vehicle or building beside it.
+- **One shot = 4-8 s, one main action, one camera move.** Write each shot in TREATMENT.md as: *subject + one action / camera move (push-in, pan, orbit, crane, static) / lens (24, 35, 50, 85 mm) / light direction and time of day / two real surface textures / what has weight (what sinks, bounces, settles) / ambient sound*. Banned words: epic, cinematic, 8K, ultra-realistic, stunning, amazing.
+- **Hook:** something must move in the first 2 s, and the first frame must show the thing the question is about.
+- **On-screen numbers** must match the script and episode.json exactly (no "1,438 KM" next to a "2,300 KM" sign).
+- **Quality gate:** build_ep.py runs `video_qc` after `audio_qc` (size, bitrate >= 4 Mbps, black frames, freezes, flicker, static hook, loudness, dead air). Any problem sets `approved: false` with `hold_reason`. Look at preview.jpg and 3 stills (start, middle, end) for warped faces/hands and garbled text before reporting.
+- **Retakes:** at most 1 automatic retake per shot and 3 per video (settings.json `retakes`). After that, hold the episode and report why.
+- **Export:** one encode at CRF 17, max 10 Mbps, 1080x1920 30 fps; the delivery file is a stream copy of the master. 16:9 1920x1080 only for regular (long-form) YouTube videos.
+- **AI disclosure:** YouTube upload sets `containsSyntheticMedia`. Instagram (vidIQ cannot set Meta's AI label) gets the caption line "Animation and voice made with AI." until the owner turns on the label in the app.

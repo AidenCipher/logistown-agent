@@ -404,7 +404,7 @@ function pill(cx, cy, text, color = C.green, s = 1) {
 }
 // progress tracker (top-left): e.g. tracker(t, 'FIX', 1, 3)
 function tracker(label, n, total, s = 1, color = C.green) {
-  if (s <= 0) return;
+  if (s <= 0 || window.LOOK === 'real') return;   // no game-style level bar in the realistic look
   at(60, 70, s, () => {
     ctx.font = `900 30px ${FONT}`; const txt = `${label} ${n}/${total}`; const w = ctx.measureText(txt).width + 40 + total * 30;
     ctx.fillStyle = 'rgba(34,49,63,.85)'; rr(0, -28, w, 56, 28); ctx.fill();

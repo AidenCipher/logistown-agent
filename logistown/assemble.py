@@ -113,8 +113,8 @@ def build(ep, dry_tts=False):
     mix += f";{labels}amix=inputs={n}:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
     run(["ffmpeg", "-y"] + inputs + [
         "-filter_complex", mix + ";[0:v]subtitles=captions.ass[vout]",
-        "-map", "[vout]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
-        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(final)], cwd=work)
+        "-map", "[vout]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "17",
+        "-maxrate", "10M", "-bufsize", "20M", "-profile:v", "high", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(final)], cwd=work)
     print(f"Rendered {final} ({probe_duration(final):.1f}s)")
 
     d = drive_root()

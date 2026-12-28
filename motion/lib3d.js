@@ -19,6 +19,41 @@ SUN.shadow.mapSize.set(2048, 2048); Object.assign(SUN.shadow.camera, {left: -26,
 S3.add(SUN); S3.add(SUN.target);
 let ROOT3 = new THREE.Group(); S3.add(ROOT3);
 
+// ---------- realistic look (settings.json "look": "real", from 28 Dec 2026) ----------
+// Physically based materials with fine surface texture, filmic tone mapping, sky-lit environment,
+// soft long shadows, atmospheric haze, and a film layer (grain + vignette) under the HUD. No outlines.
+const REAL = window.LOOK === 'real';
+let NOISE = null, FILM = null;
+if (REAL) {
+  R3.toneMapping = THREE.ACESFilmicToneMapping; R3.toneMappingExposure = .95;
+  HEMI.intensity = 0; HEMI.color.set(0xcfe6ff); HEMI.groundColor.set(0x6b5a40);
+  SUN.intensity = 1.6; SUN.color.set(0xffe2b8); SUN.position.set(18, 22, 12);
+  SUN.shadow.mapSize.set(4096, 4096); SUN.shadow.bias = -.0003; SUN.shadow.normalBias = .02;
+  // fine, tileable value-noise: multiplies albedo (subtle wear) and drives bump (surface grain)
+  NOISE = (() => { const n = 512, cv = document.createElement('canvas'); cv.width = cv.height = n; const g = cv.getContext('2d');
+    const im = g.createImageData(n, n); let s = 1234567; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const layer = (cells, amp, buf) => { const v = []; for (let i = 0; i < cells * cells; i++) v.push(r());
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const fx = x / n * cells, fy = y / n * cells, x0 = fx | 0, y0 = fy | 0, tx = fx - x0, ty = fy - y0;
+        const q = (a, b) => v[((b % cells) * cells) + (a % cells)], sm = k => k * k * (3 - 2 * k);
+        const a = q(x0, y0) + (q(x0 + 1, y0) - q(x0, y0)) * sm(tx), b = q(x0, y0 + 1) + (q(x0 + 1, y0 + 1) - q(x0, y0 + 1)) * sm(tx);
+        buf[y * n + x] += (a + (b - a) * sm(ty)) * amp; } };
+    const buf = new Float32Array(n * n); layer(4, .55, buf); layer(16, .3, buf); layer(64, .15, buf);
+    for (let i = 0; i < n * n; i++) { const v = 228 + buf[i] * 27; im.data.set([v, v, v, 255], i * 4); }
+    g.putImageData(im, 0, 0); const tx = new THREE.CanvasTexture(cv); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.anisotropy = 8; return tx; })();
+  // sky-lit environment so every surface picks up soft sky and ground bounce light
+  const pm = new THREE.PMREMGenerator(R3), es = new THREE.Scene();
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false,
+    vertexShader: 'varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'varying vec3 p; void main(){ float h = p.y; vec3 sky = mix(vec3(0.85,0.9,0.95), vec3(0.35,0.55,0.85), clamp(h,0.,1.)); vec3 gnd = vec3(0.32,0.27,0.2); gl_FragColor = vec4(h > 0. ? sky : mix(vec3(0.6,0.58,0.52), gnd, clamp(-h*3.,0.,1.)), 1.0); }'}));
+  es.add(dome); S3.environment = pm.fromScene(es, .04).texture;
+  // static lens vignette between the 3D canvas and the HUD canvas (no grain: it eats bitrate and smears after recompression)
+  FILM = document.createElement('div');
+  Object.assign(FILM.style, {position: 'absolute', left: 0, top: 0, width: W + 'px', height: H + 'px', pointerEvents: 'none',
+    background: 'radial-gradient(ellipse 75% 60% at 50% 45%, rgba(0,0,0,0) 55%, rgba(12,9,5,.30) 100%)'});
+  G3.after(FILM);
+}
+function drawFilm(t) {}
+
 // toon shading: 3 hard bands + a thin dark outline (inverted hull) = clean "cartoon 3D" look
 const TOON = (() => { const d = new Uint8Array([90, 90, 90, 255, 175, 175, 175, 255, 255, 255, 255, 255]);
   const tx = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); tx.minFilter = tx.magFilter = THREE.NearestFilter; tx.needsUpdate = true; return tx; })();
@@ -26,6 +61,9 @@ const _mats = {};
 function mat(color, o = {}) {
   const k = color + JSON.stringify(o);
   if (!_mats[k]) _mats[k] = o.flat ? new THREE.MeshBasicMaterial({color, transparent: o.opacity !== undefined, opacity: o.opacity ?? 1})
+    : REAL ? new THREE.MeshStandardMaterial({color, map: NOISE, bumpMap: NOISE, bumpScale: o.bump ?? .006,
+        roughness: o.rough ?? .82, metalness: o.metal ?? 0, emissive: o.glow || 0x000000, emissiveIntensity: o.glow ? (o.gi || .8) : 0,
+        transparent: o.opacity !== undefined, opacity: o.opacity ?? 1, envMapIntensity: .45})
     : new THREE.MeshToonMaterial({color, gradientMap: TOON, emissive: o.glow || 0x000000, emissiveIntensity: o.glow ? (o.gi || .8) : 0,
       transparent: o.opacity !== undefined, opacity: o.opacity ?? 1});
   return _mats[k];
@@ -33,7 +71,7 @@ function mat(color, o = {}) {
 const OUTLINE = new THREE.MeshBasicMaterial({color: 0x1d2733, side: THREE.BackSide});
 function mesh(geo, color, o = {}) {
   const m3 = new THREE.Mesh(geo, mat(color, o)); m3.castShadow = o.shadow !== false; m3.receiveShadow = true;
-  if (o.outline) { const ol = new THREE.Mesh(geo, OUTLINE); ol.scale.setScalar(1 + o.outline); m3.add(ol); }
+  if (o.outline && !REAL) { const ol = new THREE.Mesh(geo, OUTLINE); ol.scale.setScalar(1 + o.outline); m3.add(ol); }
   return m3;
 }
 function put(obj, x = 0, y = 0, z = 0, parent = null) { obj.position.set(x, y, z); if (parent) parent.add(obj); return obj; }
@@ -65,10 +103,12 @@ function sky3(top = '#8fd3ff', bottom = '#e8f7ff', fog = true) {
   const cv2 = document.createElement('canvas'); cv2.width = 4; cv2.height = 256; const g2 = cv2.getContext('2d');
   const gr = g2.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, top); gr.addColorStop(1, bottom); g2.fillStyle = gr; g2.fillRect(0, 0, 4, 256);
   const tx = new THREE.CanvasTexture(cv2); tx.encoding = THREE.sRGBEncoding; S3.background = tx;
-  S3.fog = fog ? new THREE.Fog(bottom, 60, 220) : null;
+  S3.fog = fog ? (REAL ? new THREE.FogExp2(bottom, .0035) : new THREE.Fog(bottom, 60, 220)) : null;
 }
 function ground3(parent, color = '#8fd16a', size = 400) {
-  const g = mesh(new THREE.CircleGeometry(size, 48), color, {shadow: false}); g.rotation.x = -Math.PI / 2; parent.add(g); return g;
+  const g = mesh(new THREE.CircleGeometry(size, 48), color, {shadow: false}); g.rotation.x = -Math.PI / 2;
+  if (REAL) { const m = g.material.clone(); m.map = m.bumpMap = NOISE.clone(); m.map.repeat.set(size / 3, size / 3); m.map.needsUpdate = true; m.bumpScale = .02; m.roughness = .95; g.material = m; }
+  parent.add(g); return g;
 }
 function road3(parent, len = 200, w = 7, x = 0, z = 0, rotY = 0) {
   const g = group3(parent, x, 0, z); g.rotation.y = rotY;
@@ -304,7 +344,7 @@ function artTexture(base = '#f2c14e', seed = 1, w = 512, h = 256, words = null) 
   if (words) { x.fillStyle = 'rgba(255,255,255,.9)'; x.fillRect(w * .06, h * .3, w * .88, h * .4); x.fillStyle = '#e2483d'; x.font = `900 ${h * .2}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(words, w / 2, h / 2 + 3); }
   const tx = new THREE.CanvasTexture(c2); tx.encoding = THREE.sRGBEncoding; return tx;
 }
-function texMat(tx) { return new THREE.MeshToonMaterial({map: tx, gradientMap: TOON}); }
+function texMat(tx) { return REAL ? new THREE.MeshStandardMaterial({map: tx, roughness: .7, bumpMap: NOISE, bumpScale: .004}) : new THREE.MeshToonMaterial({map: tx, gradientMap: TOON}); }
 function texBox(w, h, d, tx, side = '#f2c14e') { const m = mat(side); const t = texMat(tx);
   const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [m, m, m, m, t, t]); b.castShadow = b.receiveShadow = true; return b; }   // texture on the ±z faces
 // Indian highway truck: cab-over-engine, hand-painted body, 'HORN OK PLEASE' on the tail board, tassels and a lemon-chilli charm. Faces +x, ~9 m long
@@ -1117,7 +1157,9 @@ function teaShop3(parent, x, z, rotY = 0) { const g = group3(parent, x, 0, z); g
 // Stones are stylised (~18 cm across; real ballast is ~50 mm) so they read on a phone. Track runs along x, rails at z = ±GAUGE/2.
 // ballastBed3(parent, len, x, z, o) -> group; userData {stones: InstancedMesh, base: [[x,y,z,rx,ry,rz,s]...], sleepers: [], rails: []}
 //   o.round: smooth tan pebbles instead of sharp grey stones; o.n: stone count; o.width: bed width (m)
-const _stoneGeo = new THREE.OctahedronGeometry(.1, 0), _pebbleGeo = new THREE.SphereGeometry(.09, 10, 7);
+const _stoneGeo = REAL ? (() => { let g = new THREE.IcosahedronGeometry(.1, 1); g = g.toNonIndexed(); const p = g.attributes.position, key = (x, y, z) => `${x.toFixed(3)},${y.toFixed(3)},${z.toFixed(3)}`, off = {};
+    for (let i = 0; i < p.count; i++) { const k = key(p.getX(i), p.getY(i), p.getZ(i)); if (!(k in off)) off[k] = .72 + rand(Object.keys(off).length * 5 + 3) * .5; const f = off[k]; p.setXYZ(i, p.getX(i) * f, p.getY(i) * f, p.getZ(i) * f); }
+    g.computeVertexNormals(); return g; })() : new THREE.OctahedronGeometry(.1, 0), _pebbleGeo = new THREE.SphereGeometry(.09, 10, 7);
 function ballastBed3(parent, len = 24, x = 0, z = 0, o = {}) {
   const g = group3(parent, x, 0, z), W2 = (o.width || 3.6) / 2, n = o.n || Math.round(len * W2 * 2 * 75), round = !!o.round;
   put(box3(len, .2, W2 * 2, round ? '#b59f7f' : '#7f8287', {shadow: false}), 0, .1, 0, g);
@@ -1142,7 +1184,7 @@ function sagTrack(g, dip) { const {sleepers, rails} = g.userData;
   sleepers.forEach(s => s.position.y = .36 - dip(s.position.x)); rails.forEach(r => { r.position.y = .54 - dip(r.position.x); r.rotation.z = -(dip(r.position.x + .5) - dip(r.position.x - .5)); });
   poseStones(g, (k, b) => [b[0], b[1] - dip(b[0]) * .9, b[2], b[3], b[4], b[5], b[6]]); }
 // one big hero stone (frame 1): angular grey rock, ~s m across
-function heroStone3(s = .5, col = '#9a9ea4') { const g = new THREE.Group(); const r = mesh(new THREE.OctahedronGeometry(s / 2, 0), col, {outline: .03}); r.scale.set(1.15, .75, .9); r.rotation.set(.4, .7, .2); g.add(r);
+function heroStone3(s = .5, col = '#9a9ea4') { const g = new THREE.Group(); const r = REAL ? mesh(_stoneGeo.clone().scale(s / .2, s / .2, s / .2), col, {rough: .9}) : mesh(new THREE.OctahedronGeometry(s / 2, 0), col, {outline: .03}); r.scale.set(1.15, .75, .9); r.rotation.set(.4, .7, .2); g.add(r);
   const r2 = mesh(new THREE.TetrahedronGeometry(s * .28, 0), '#8a8f96'); r2.position.set(s * .18, s * .1, s * .14); r2.rotation.set(1, .3, .5); g.add(r2); return g; }
 // shovel (attach to Lo's arm): wooden handle + steel blade, ~1.2 m
 function shovel3() { const g = new THREE.Group(); put(cyl3(.03, .03, 1.1, '#a8754a'), 0, -.2, 0, g); put(box3(.26, .32, .03, '#8b939b', {outline: .04}), 0, -.86, .03, g); return g; }
@@ -1178,7 +1220,7 @@ function renderShot(id, t, D) {
   ctx.save(); ctx.clearRect(0, 0, W, H);
   if (SETUP3[id]) { const refs = useScene3(id); LOOP3 = null; sc.draw(tt, refs);
     if (LOOP3) { const lid = LOOP3; ctx.clearRect(0, 0, W, H); const r2 = useScene3(lid); SCENES[lid].draw(0, r2); }
-    R3.render(S3, CAM); }
+    R3.render(S3, CAM); drawFilm(t); }
   else sc.draw(tt);
   ctx.restore();
 }

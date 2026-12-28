@@ -15,17 +15,54 @@
   "explained"
  ],
  "publish_at": "2026-12-28T22:30:00+05:30",
- "instagram_caption": "Every kilometre of railway track sits on about 4,000 TONNES of these stones 🪨🚆 That's 250 lorry loads. Lo tries smooth pebbles instead. It goes about as well as you'd think 😅 Send this to the friend who stares out of the train window 🪟\n\nSpot Pidge? 🐦 Stones or concrete: which track would you build?\n\n#indianrailways #trains #railway #logistics #india",
+ "instagram_caption": "Every kilometre of railway track sits on about 4,000 TONNES of these stones 🪨🚆 That's 250 lorry loads. Lo tries smooth pebbles instead. It goes about as well as you'd think 😅 Send this to the friend who stares out of the train window 🪟\n\nSpot Pidge? 🐦 Stones or concrete: which track would you build?\n\nAnimation and voice made with AI.\n\n#indianrailways #trains #railway #logistics #india",
  "format": "3d",
  "lines": [
-  {"shot": "01", "scene": "01", "text": "Why does every Indian railway track sit on sharp stones?"},
-  {"shot": "02", "scene": "02", "text": "Lo must fix this sagging track before the five a.m. express."},
-  {"shot": "03", "scene": "03", "text": "So he swaps them for smooth river pebbles."},
-  {"shot": "04", "scene": "04", "text": "But the first wagon rolls, and so do the pebbles."},
-  {"shot": "05", "scene": "05", "text": "Sharp stones lock together like fists, and rain runs straight through."},
-  {"shot": "06", "scene": "06", "text": "So he shovels. Four a.m. Each kilometre needs about four thousand tonnes..."},
-  {"shot": "07", "scene": "07", "text": "That's two hundred and fifty truckloads."},
-  {"shot": "08", "scene": "08", "text": "So in rolls the tamping machine, packing stone under every sleeper."},
-  {"shot": "09", "scene": "09", "text": "Five a.m. Not one stone moves. Stones, or concrete?"}
- ]
+  {
+   "shot": "01",
+   "scene": "01",
+   "text": "Why does every Indian railway track sit on sharp stones?"
+  },
+  {
+   "shot": "02",
+   "scene": "02",
+   "text": "Lo must fix this sagging track before the five a.m. express."
+  },
+  {
+   "shot": "03",
+   "scene": "03",
+   "text": "So he swaps them for smooth river pebbles."
+  },
+  {
+   "shot": "04",
+   "scene": "04",
+   "text": "But the first wagon rolls, and so do the pebbles."
+  },
+  {
+   "shot": "05",
+   "scene": "05",
+   "text": "Sharp stones lock together like fists, and rain runs straight through."
+  },
+  {
+   "shot": "06",
+   "scene": "06",
+   "text": "So he shovels. Four a.m. Each kilometre needs about four thousand tonnes..."
+  },
+  {
+   "shot": "07",
+   "scene": "07",
+   "text": "That's two hundred and fifty truckloads."
+  },
+  {
+   "shot": "08",
+   "scene": "08",
+   "text": "So in rolls the tamping machine, packing stone under every sleeper."
+  },
+  {
+   "shot": "09",
+   "scene": "09",
+   "text": "Five a.m. Not one stone moves. Stones, or concrete?"
+  }
+ ],
+ "look": "real"
 }

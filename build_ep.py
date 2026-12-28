@@ -91,15 +91,20 @@ def build_one(ep):
     render_inserts(ep_dir)
     final = build(ep)
     small = ep_dir / "video.mp4"
-    # keep the repo light: ~2-4 MB per Short, still sharp at 1080x1920
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(final), "-c:v", "libx264", "-preset", "medium",
-                    "-crf", "26", "-maxrate", "1400k", "-bufsize", "2800k", "-c:a", "aac", "-b:a", "128k",
+    # one clean high-bitrate delivery file (~8-10 Mbps at 1080x1920) so Reels/Shorts re-compress from a sharp source
+    # (the master is already encoded once at that quality: copy, never re-compress)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(final), "-c", "copy",
                     "-movflags", "+faststart", str(small)], check=True)
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                                 str(small)], capture_output=True, text=True).stdout.strip())
     contact_sheet(small, ep_dir / "preview.jpg")
     audio_qc(small, ep_dir / "qc.json")
+    from tools_inserts import video_qc
+    problems = video_qc(small, ep_dir / "qc.json")
     m = meta_for(ep_dir)
+    if problems:   # quality gate: hold the episode, never upload it
+        m["approved"] = False; m["hold_reason"] = problems
+        print("::warning::" + ep + " held by the quality gate: " + "; ".join(problems))
     m["duration_s"] = round(dur, 1)
     (ep_dir / "meta.json").write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n")
     shutil.rmtree(ep_dir / "work", ignore_errors=True)

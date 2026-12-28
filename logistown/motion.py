@@ -1,7 +1,7 @@
 """Code-animated shots: renders a scene from episodes/EPxxx/scenes.js (built on motion/lib.js)
 to an MP4 of an exact length, frame by frame, in a headless browser."""
 import asyncio, os, subprocess
-from .common import ROOT, episode_dir
+from .common import ROOT, episode_dir, settings
 
 def _add_sfx(video, cues, seconds):
     """Mixes the scene's sound cues ([[t, name, vol], ...]) under the clip as its audio track."""
@@ -33,7 +33,8 @@ def _page_html(ep):
     scenes = (episode_dir(ep) / "scenes.js").read_text()
     fmt = json.loads((episode_dir(ep) / "episode.json").read_text()).get("format", "code")
     head = scenes[:400]
-    plug = ""
+    look = json.loads((episode_dir(ep) / "episode.json").read_text()).get("look") or settings().get("look", "toon")
+    plug = "<script>window.LOOK = %s;</script>" % json.dumps(look)
     if "@use rapier" in head or "@use pixelfx" in head:
         if "@use rapier" in head:
             plug += "<script>" + (ROOT / "motion" / "vendor" / "rapier.js").read_text() + "</script>"
@@ -69,6 +70,8 @@ async def _render_all(ep, jobs, size):
         await page.set_content(html)
         if await page.evaluate("!!(window.RAPIER && RAPIER.init)"):   # Rapier's WASM must init before scenes run
             await page.evaluate("RAPIER.init()")
+        # realistic look: no game HUD (title cards, ticks/crosses, level bars) - captions carry the words
+        await page.evaluate("if (window.LOOK === 'real') for (const f of ['card', 'tick', 'cross', 'tracker']) if (typeof window[f] === 'function') window[f] = () => {};")
         if errors:
             raise SystemExit("scenes.js error: " + errors[0])
         for scene_id, seconds, out in jobs:

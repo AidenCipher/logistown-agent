@@ -19,5 +19,10 @@
  "caption_margin_v": 440,
  "kokoro_voice": "af_heart",
  "kokoro_speed": 1.08,
- "drive_pipeline_glob": "/nonexistent/*"
+ "drive_pipeline_glob": "/nonexistent/*",
+ "look": "toon",
+ "retakes": {
+  "per_shot": 1,
+  "per_video": 3
+ }
 }
