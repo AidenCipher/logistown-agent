@@ -18,6 +18,16 @@ Videos run **25–35 s**: write **7–9 lines, 70–90 words**. The 50–60 s sc
 - **Give the real fact its moment.** Set it up, pause on it ("..."), then say why it matters.
 - **Keep the pace alive.** Every 2–3 lines something changes: a new problem, a twist or a turn of the clock. Description serves the story; cut any sentence that only decorates.
 
+## Flow (owner's note, 28 Dec 2026: "choppy dialogues", missing adjectives and conjunctions)
+
+The narration is **one continuous story told in full sentences**, not a string of captions.
+- **No fragments.** Never "So he shovels. Four a.m." or "Five a.m. Not one stone moves." Every line has a subject and a verb.
+- **Join the beats with conjunctions**: so, but, because, while, though, until, which, when, then. A sentence may run across two shots: end the first line with a comma (or nothing) and start the next with the conjunction ("So he swaps the stones for smooth river pebbles," / "but the moment a wagon rolls in, the pebbles roll right out."). The build adds no pause there.
+- **Give nouns a concrete adjective or detail** when it helps the picture: *sharp* stones, *smooth river* pebbles, *the five a.m.* express. One per noun at most; no empty ones (amazing, huge, epic).
+- **Sentences of 9–18 words**, read in one breath each. Full stops only where the thought really ends, usually 4–6 in a whole script.
+- **Read it aloud before building.** If any line sounds like a headline or a caption, rewrite it as something you'd say to a friend.
+- This replaces the old advice to mix in one- or two-word lines.
+
 ## The method
 
 1. **One character, one goal, one deadline.** Lo needs to get *one specific thing* to *one specific person* by *a specific time*, for example a wedding sari to Jaipur by Sunday or medicine to a village before the monsoon road closes. State the goal in line 1 or 2. Every later line moves Lo closer to it or knocks him further from it.
@@ -32,7 +42,7 @@ Videos run **25–35 s**: write **7–9 lines, 70–90 words**. The 50–60 s sc
 
    Emotion comes from **concrete, sensory detail**, such as "the cardboard's going soft in the rain", not from punctuation.
 6. **Vary the rhythm on purpose.**
-   - Mix very short lines ("Nothing.", "It sat down.") with longer ones that flow.
+   - Vary sentence length a little, but keep every line a full, flowing sentence (see Flow above).
    - Use **at most 2 exclamation marks in the whole script**, saved for the biggest surprise and the payoff.
    - Use "..." once or twice, only right before a reveal. Most lines end in a plain full stop.
    - Questions only when the narrator genuinely asks the viewer something.

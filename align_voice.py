@@ -19,7 +19,7 @@ def words_of(text):
             else: print("  OOV skipped:", p)
     return out
 
-PAUSE = {",": .16, ";": .24, ":": .30, ".": .32, "!": .34, "?": .40, "—": .26, "–": .26, "...": .48, "…": .48}
+PAUSE = {",": .06, ";": .14, ":": .18, ".": .20, "!": .24, "?": .30, "—": .14, "–": .14, "...": .40, "…": .40}   # 28 Dec: lighter, Kokoro already breathes; heavier beats sounded choppy
 
 def punct_after(text):
     """For each aligned word in a line, the silence (s) the punctuation after it should get."""
@@ -75,6 +75,8 @@ def align(ep_dir):
         # keep Puck's natural breath after each line (capped), so the pacing never feels rushed;
         # the hook question (line 1) always gets at least a 0.35 s beat to land
         gap = min(.45, max(.12, nxt - b - .03)) if k + 1 < len(spans) else .25
+        if k + 1 < len(spans) and not texts[k].rstrip().endswith((".", "?", "!", "...", "…")):
+            gap = min(.18, max(.01, nxt - b - .01))   # the sentence carries on into the next shot: no hitch
         if k == 0: gap = max(gap, min(.35, nxt - b - .03) if nxt - b > .38 else gap)
         a2 = max(prv, a - .05); b2 = min(nxt - .02, b + gap) if k + 1 < len(spans) else min(nxt, b + gap)
         if texts[k].rstrip().endswith(("?", "!", "...", "…")) and k + 1 < len(spans):
