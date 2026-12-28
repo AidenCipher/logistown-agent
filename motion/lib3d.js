@@ -1113,6 +1113,53 @@ function teaShop3(parent, x, z, rotY = 0) { const g = group3(parent, x, 0, z); g
   const sp = put(cyl3(.03, .03, .3, '#dfe6ec'), .25, .25, 0, k); sp.rotation.z = -1.0;
   return g; }
 
+// ---------- INDIA TRACK-BED kit (EP042): ballast stones, smooth river pebbles, concrete sleepers, a sag, a shovel, a tamping machine ----------
+// Stones are stylised (~18 cm across; real ballast is ~50 mm) so they read on a phone. Track runs along x, rails at z = ±GAUGE/2.
+// ballastBed3(parent, len, x, z, o) -> group; userData {stones: InstancedMesh, base: [[x,y,z,rx,ry,rz,s]...], sleepers: [], rails: []}
+//   o.round: smooth tan pebbles instead of sharp grey stones; o.n: stone count; o.width: bed width (m)
+const _stoneGeo = new THREE.OctahedronGeometry(.1, 0), _pebbleGeo = new THREE.SphereGeometry(.09, 10, 7);
+function ballastBed3(parent, len = 24, x = 0, z = 0, o = {}) {
+  const g = group3(parent, x, 0, z), W2 = (o.width || 3.6) / 2, n = o.n || Math.round(len * W2 * 2 * 75), round = !!o.round;
+  put(box3(len, .2, W2 * 2, round ? '#b59f7f' : '#7f8287', {shadow: false}), 0, .1, 0, g);
+  const im = new THREE.InstancedMesh(round ? _pebbleGeo : _stoneGeo, mat('#ffffff'), n); im.receiveShadow = true; im.castShadow = false;
+  const base = [], m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), ps = new THREE.Vector3();
+  for (let k = 0; k < n; k++) { const bx = (rand(k * 3 + 1) - .5) * len, bz = (rand(k * 3 + 2) - .5) * W2 * 2;
+    const edge = Math.max(0, (Math.abs(bz) - (W2 - .6)) / .6); const by = .2 + rand(k * 7 + 5) * .12 - edge * .14;
+    const b = [bx, by, bz, rand(k + 11) * 6, rand(k + 13) * 6, rand(k + 17) * 6, (.75 + rand(k + 19) * .6) * (round ? 1.05 : 1)]; base.push(b);
+    e.set(b[3], b[4], b[5]); q.setFromEuler(e); sc.set(b[6] * (round ? 1 : 1.15), b[6] * (round ? .7 : .75), b[6] * (round ? 1 : .9)); ps.set(b[0], b[1], b[2]); m4.compose(ps, q, sc); im.setMatrixAt(k, m4);
+    im.setColorAt(k, new THREE.Color(round ? ['#d9c29a', '#cdb184', '#e2cfaa'][k % 3] : ['#9a9ea4', '#8a8f96', '#a9adb2', '#7d828a'][k % 4])); }
+  g.add(im);
+  const sleepers = []; for (let sx = -len / 2 + .3; sx < len / 2; sx += .6) sleepers.push(put(box3(.26, .2, 2.75, '#958e84', {outline: .02}), sx, .36, 0, g));
+  const rails = []; for (let rx = -len / 2 + .5; rx < len / 2; rx += 1) [-1, 1].forEach(sd => rails.push(put(box3(1.02, .16, .1, '#c6ccd2', {shadow: false}), rx, .54, sd * GAUGE / 2, g)));
+  g.userData = {stones: im, base, sleepers, rails, len, round}; return g;
+}
+// pose the stones: f(k, base) returns [x,y,z,rx,ry,rz,s] or null to keep the base pose. Call once per frame when stones move.
+function poseStones(g, f) { const {stones, base, round} = g.userData, m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), ps = new THREE.Vector3();
+  base.forEach((b0, k) => { const b = f(k, b0) || b0; e.set(b[3], b[4], b[5]); q.setFromEuler(e); sc.set(b[6] * (round ? 1 : 1.15), b[6] * (round ? .7 : .75), b[6] * (round ? 1 : .9)); ps.set(b[0], b[1], b[2]); m4.compose(ps, q, sc); stones.setMatrixAt(k, m4); });
+  stones.instanceMatrix.needsUpdate = true; }
+// sag the track: dip(x) -> metres down (>= 0). Moves sleepers, rails and stones together.
+function sagTrack(g, dip) { const {sleepers, rails} = g.userData;
+  sleepers.forEach(s => s.position.y = .36 - dip(s.position.x)); rails.forEach(r => { r.position.y = .54 - dip(r.position.x); r.rotation.z = -(dip(r.position.x + .5) - dip(r.position.x - .5)); });
+  poseStones(g, (k, b) => [b[0], b[1] - dip(b[0]) * .9, b[2], b[3], b[4], b[5], b[6]]); }
+// one big hero stone (frame 1): angular grey rock, ~s m across
+function heroStone3(s = .5, col = '#9a9ea4') { const g = new THREE.Group(); const r = mesh(new THREE.OctahedronGeometry(s / 2, 0), col, {outline: .03}); r.scale.set(1.15, .75, .9); r.rotation.set(.4, .7, .2); g.add(r);
+  const r2 = mesh(new THREE.TetrahedronGeometry(s * .28, 0), '#8a8f96'); r2.position.set(s * .18, s * .1, s * .14); r2.rotation.set(1, .3, .5); g.add(r2); return g; }
+// shovel (attach to Lo's arm): wooden handle + steel blade, ~1.2 m
+function shovel3() { const g = new THREE.Group(); put(cyl3(.03, .03, 1.1, '#a8754a'), 0, -.2, 0, g); put(box3(.26, .32, .03, '#8b939b', {outline: .04}), 0, -.86, .03, g); return g; }
+// ballast tamping machine (generic, no brand): long yellow body on rail wheels, cabs at both ends, a tamping unit under the middle.
+// userData.tines (group): set .position.y between 0 (raised) and -.45 (plunged into the ballast); userData.wheels for spinWheel; len 16 m; faces +x
+function tamper3() { const g = new THREE.Group(), wheels = [];
+  put(box3(16, .45, 2.6, '#3a4048', {outline: .012}), 0, RAIL_Y + 1.0, 0, g);
+  put(box3(10, 2.0, 2.8, '#f2c14e', {outline: .012}), -1, RAIL_Y + 2.3, 0, g); put(box3(10.02, .3, 2.82, '#22313f'), -1, RAIL_Y + 1.5, 0, g);
+  [-1, 1].forEach(sd => { const c = put(box3(2.4, 2.6, 2.9, '#f2c14e', {outline: .012}), sd * 6.8, RAIL_Y + 2.6, 0, g);
+    put(box3(.05, 1.0, 2.3, '#bfe3ff'), sd * 1.21, .35, 0, c); put(ball3(.14, '#fff6c8', {glow: '#fff6c8'}), sd * 1.22, -.7, .9, c); put(ball3(.14, '#fff6c8', {glow: '#fff6c8'}), sd * 1.22, -.7, -.9, c);
+    put(cyl3(.12, .12, .2, '#f28a2e', {glow: '#f28a2e', gi: 1}), 0, 1.45, 0, c); });
+  for (let k = -4; k <= 3; k += 1.4) put(box3(.7, .5, .04, '#22313f', {shadow: false, opacity: .3}), k, RAIL_Y + 2.5, 1.42, g);
+  const unit = group3(g, 2.6, RAIL_Y + .7, 0); put(box3(1.4, .5, 2.9, '#e2483d', {outline: .02}), 0, .1, 0, unit);
+  const tines = group3(unit, 0, 0, 0); [-.35, .35].forEach(x => [-1.1, -.55, .55, 1.1].forEach(zz => put(box3(.08, .7, .12, '#8b939b', {outline: .04}), x, -.3, zz, tines)));
+  [6.2, 5.0, -5.0, -6.2].forEach(x => _railWheel(g, x, wheels, .45));
+  g.userData = {wheels, tines, len: 16}; return g; }
+
 function toScreen(x, y, z) { CAM.updateMatrixWorld(); const v = v3(x, y, z).project(CAM); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; }
 
 // ---------- scene registry (shares SCENES/CUES with lib.js) ----------
