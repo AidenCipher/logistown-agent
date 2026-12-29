@@ -102,18 +102,19 @@ function holdBag(lo) { const b = put(iceBag3(), 0, -.78, .12, lo.userData.rig.ar
 
 // 01 "On New Year's Eve, one app delivered a hundred and nineteen kilos of ice... in one minute."  (frame 1: a heap of ice bags, more tumbling on; low push-in)
 const F1 = [[3.2, 1.2, 7.4], [.4, 1.0, 0]];
-const DROPS = [[-.5, .1, 1.5], [.4, -.1, 1.75], [-.1, .2, 2.0], [.6, .05, 2.2], [-.7, -.1, 2.45], [.15, 0, 2.7], [-.35, .15, 2.95], [.5, .1, 3.2]];
+const F0 = [[5.4, 2.6, 10.6], [.4, 1.2, 0]];   // opening framing (07 ends on it for the loop)
+const DROPS = [[-.5, .1, .25], [.4, -.1, .45], [-.1, .2, .65], [.6, .05, .85], [-.7, -.1, 1.05], [.15, 0, 1.25], [-.35, .15, 1.45], [.5, .1, 1.65], [-.2, -.15, 1.85], [.3, .2, 2.05], [-.6, .05, 2.3], [.05, -.05, 2.6]];
 SCENE3('01', 5.6, root => { street(root); const heap = iceHeap3(root, 0, 0); const lo = kurtaLo(1.9, 0, 1.4, -.5, root); const bag = holdBag(lo);
   const drops = DROPS.map(([x, z], k) => put(iceBag3({lite: true, band: k % 2 ? '#2fb39a' : '#4f8fd9'}), x, 9, z * 0, root)); return {heap, lo, bag, drops}; }, (t, r) => {
-  r.drops.forEach((b, k) => { const [x, z, t0] = DROPS[k], top = 1.35 + (k % 3) * .06, q = t - (t0 - 1.6);   // each lands at t0
+  r.drops.forEach((b, k) => { const [x, z, t0] = DROPS[k], top = 1.35 + (k % 3) * .06 + (k > 7 ? .25 : 0), q = t - (t0 - .55);   // each lands at t0
     if (q < 0) { b.position.set(x, 9, z); b.visible = false; return; } b.visible = true;
-    const fall = clamp(q / .55), y = lerp(5.0, top, fall * fall) + (q > .55 && q < .8 ? Math.sin((q - .55) * 12.5) * .08 : 0);
+    const fall = clamp(q / .55), y = lerp(6.0, top, fall * fall) + (q > .55 && q < .8 ? Math.sin((q - .55) * 12.5) * .08 : 0);
     b.position.set(x, y, z); b.rotation.set(0, k * 1.3, (1 - fall) * (k % 2 ? .8 : -.8)); });
   lo3dPose(r.lo, 'idle', t); r.lo.userData.rig.armR.rotation.z = 2.3; r.lo.userData.rig.head.rotation.x = -.15; r.bag.rotation.y = Math.sin(t * 1.4) * .3;
-  camMove(seg(t, 0, 5.6), [[4.6, .9, 9.6], [.5, 1.1, 0]], F1, 40, 38);
+  if (t < 2.4) camMove(seg(t, 0, 2.4), F0, F1, 44, 38); else cam([F1[0][0] + (t - 2.4) * .22, F1[0][1], F1[0][2] - (t - 2.4) * .12], F1[1], 38, 0, t);
   numBox(1070, '119 KG OF ICE', 'DELIVERED IN ONE MINUTE · NEW YEAR\'S EVE', C.blue, seg(t, 2.8, 3.1), 104);
 });
-CUE('01', [[0, 'whoosh', .7], [.15, 'thud', .5], [.4, 'thud', .5], [.65, 'thud', .5], [.9, 'thud', .5], [1.15, 'thud', .5], [1.4, 'thud', .5], [2.8, 'pop'], [3.4, 'chime', .5]]);
+CUE('01', [[0, 'whoosh', .7], [.25, 'thud', .5], [.65, 'thud', .5], [1.05, 'thud', .5], [1.45, 'thud', .5], [1.85, 'thud', .5], [2.3, 'thud', .5], [2.8, 'pop'], [3.4, 'chime', .5]]);
 
 // 02 "Lo needs one bag by midnight, but the ice factory is thirty kilometres away."  (dolly right along the party street: empty cooler, Lo panics, the 30 km sign)
 SCENE3('02', 4.6, root => { street(root, {bx: -6});
@@ -203,7 +204,7 @@ SCENE3('07', 4.4, root => { street(root); const aw = put(box3(4, .12, 1.4, '#e24
   r.bag.rotation.y = t * .5; meltBag(r.bag, 0);
   lo3dPose(r.lo, t > 1.0 ? 'cheer' : 'idle', t); lo3dPose(r.rider, 'idle', t); r.rider.userData.rig.armR.rotation.x = -1.3 * (1 - seg(t, .9, 1.2));
   driveConfetti(r.conf, t, 1.0, [0, 4, 0], 6);
-  camMove(seg(t, 0, 4.4), [[-1.8, 1.6, 5.8], [.1, 1.4, .9]], [[3.2, 1.2, 7.4], [.4, 1.0, 0]], 40, 38, shake(t, 1.0, .3, .03), t);
+  camMove(seg(t, 0, 4.4), [[-1.8, 1.6, 5.8], [.1, 1.4, .9]], F0, 40, 44, shake(t, 1.0, .3, .03), t);
   pill(540, 330, '11:59 PM · STILL FROZEN', C.blue, back(seg(t, .3, .6)) * (1 - seg(t, 1.9, 2.1)));
   qBubble(540, 640, 'ICE OR SNACKS?', back(seg(t, 2.0, 2.3)) * (1 - seg(t, 3.8, 4.0)));
   followCard(t, 2.6, 43);

@@ -17,3 +17,6 @@ Added "by midnight" as the deadline, cut "through the traffic", "instead", "all 
 - Dark store serving radius 2.5–3 km; about 2 minutes from picking an order to handing it to the rider; deliveries typically within 10 minutes; a dedicated cooling/freezing room plus a separate deep-freezing room — ITLN, "How everything delivered in minutes works". Script lines 5–6; on screen "3 KM AWAY", "ABOUT 2 MINUTES", "UNDER 10 MIN".
 - Dark stores are small warehouses (typically 3,500–6,000 sq ft) with ambient, chilled and frozen zones, aiming at sub-11-minute delivery for 90% of orders — California Management Review (Jan 2026). Background for the description.
 - Story / jokes, clearly not facts: Lo, the party, the 30 km ice factory, the melted bag, the party moved into a freezer truck, 11:00/11:58/11:59 pm clocks.
+
+## Retake 1 (29 Dec 2026)
+The quality gate held build 1 for "first 2 s look static: no visual hook" (the push-in was spread over 5.6 s and only a few small bags fell). Scene 01 now pushes in from a wider framing over the first 2.4 s while twelve bags drop between 0.25 s and 2.6 s; scene 07 ends on that opening framing so the loop still matches.
