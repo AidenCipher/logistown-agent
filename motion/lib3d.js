@@ -1202,6 +1202,75 @@ function tamper3() { const g = new THREE.Group(), wheels = [];
   [6.2, 5.0, -5.0, -6.2].forEach(x => _railWheel(g, x, wheels, .45));
   g.userData = {wheels, tines, len: 16}; return g; }
 
+// ---------- ICE + QUICK-DELIVERY kit (EP043): clear 2 kg bag of ice cubes (meltBag melts it), a heap of bags, a delivery scooter,
+// a joke freezer truck with an open back, a small "hidden" store (no signboard) with a deep-freeze room, fairy lights, a flat ring marker ----------
+function iceBag3(o = {}) { const g = new THREE.Group(), cubes = [], n = o.lite ? 4 : 12;
+  const bag = put(box3(.46, .3, .32, '#eef8ff', {opacity: .38, rough: .15, shadow: false}), 0, .15, 0, g);
+  for (let k = 0; k < n; k++) { const c = box3(.1, .1, .1, '#d6efff', {opacity: .88, rough: .08, glow: '#a9dcff', gi: .1, shadow: false});
+    const y0 = o.lite ? .1 + (k % 2) * .1 : .06 + Math.floor(k / 4) * .085; c.position.set((o.lite ? ((k % 2) - .5) * .2 : ((k % 4) - 1.5) * .1) + (rand(k) - .5) * .03, y0, (rand(k + 9) - .5) * .14);
+    c.rotation.set(rand(k + 1) * .8, rand(k + 2) * 1.5, rand(k + 3) * .8); c.userData.y0 = y0; g.add(c); cubes.push(c); }
+  const water = put(box3(.44, .02, .3, '#7fc3ef', {opacity: .72, rough: .05, shadow: false}), 0, .012, 0, g);
+  const band = put(box3(.47, .07, .33, o.band || '#4f8fd9'), 0, .23, 0, g); const knot = put(cone3(.045, .12, '#eef8ff', {opacity: .5, shadow: false}), 0, .35, 0, g);
+  g.userData = {bag, cubes, water, band, knot}; return g; }
+// m = 0 (frozen) .. 1 (a sagging bag of water)
+function meltBag(B, m) { const u = B.userData, sq = 1 - m * .45;
+  u.cubes.forEach((c, k) => { c.scale.setScalar(Math.max(.001, 1 - m * (.92 + rand(k) * .08))); c.position.y = lerp(c.userData.y0, .03, m); });
+  u.water.scale.y = 1 + m * 6.5; u.water.position.y = .012 + m * .065;
+  u.bag.scale.set(1 + m * .14, sq, 1 + m * .14); u.bag.position.y = .15 * sq; u.band.position.y = .23 * sq; u.knot.position.y = .35 * sq - m * .02; }
+// a heap of lite bags (base bx x bz, shrinking each layer); returns the group; userData.bags in build order
+function iceHeap3(parent, x, z, bx = 6, bz = 5) { const g = group3(parent, x, 0, z), bags = []; let L = 0;
+  for (let nx = bx, nz = bz; nx > 0 && nz > 0; nx--, nz--, L++) for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const k = bags.length;
+    const b = put(iceBag3({lite: true, band: ['#4f8fd9', '#2fb39a', '#4f8fd9'][k % 3]}), (i - (nx - 1) / 2) * .47 + (rand(k) - .5) * .06, L * .27, (j - (nz - 1) / 2) * .33 + (rand(k + 5) - .5) * .05, g);
+    b.rotation.y = (rand(k + 2) - .5) * .5; b.rotation.z = (rand(k + 3) - .5) * .12; bags.push(b); }
+  g.userData.bags = bags; return g; }
+function scooter3(col = '#e2483d', boxCol = '#f2c14e') { const g = new THREE.Group(), wheels = [];
+  [.62, -.6].forEach(x => { const w = wheel3(.26, .14); w.position.set(x, .26, 0); g.add(w); wheels.push(w); });
+  put(box3(1.05, .16, .4, col), 0, .4, 0, g); put(box3(.55, .4, .46, col), -.36, .62, 0, g); put(box3(.6, .1, .36, '#22313f'), -.34, .87, 0, g);
+  const stem = put(box3(.12, .78, .16, col), .56, .76, 0, g); stem.rotation.z = -.28; put(box3(.3, .3, .5, col), .5, .55, 0, g);
+  put(box3(.06, .06, .7, '#5b636b'), .7, 1.13, 0, g); put(ball3(.08, '#fff6c8', {glow: '#fff6c8', gi: 1.4, shadow: false}), .74, .98, 0, g);
+  const box = put(box3(.5, .46, .5, boxCol), -.66, 1.15, 0, g); g.userData = {wheels, box}; return g; }
+// Lo (any lo3d) seated on a scooter3, facing +x like the scooter; call lo3dPose(lo, 'sit') each frame, then rideArms(lo)
+function rideOn(sc, lo) { put(lo, -.22, .46, 0, sc); lo.rotation.y = Math.PI / 2; return lo; }
+function rideArms(lo) { const r = lo.userData.rig; r.armL.rotation.x = r.armR.rotation.x = -1.25; r.legL.rotation.x = r.legR.rotation.x = -1.5; }
+// JOKE prop (never a real fact): refrigerated box truck with its back doors flung open; floor top at y = 1.25, inside 2.6 m tall, open end at x = -4.6
+function freezerTruck3() { const g = new THREE.Group(), wheels = [], wall = '#f4f7fa', th = .07;
+  const cab = group3(g, 2.9, 0, 0); put(box3(1.9, 2.2, 2.4, '#4f8fd9'), 0, 2.2, 0, cab); put(box3(.05, .9, 2.0, '#bfe3ff', {rough: .1}), .96, 2.7, 0, cab);
+  [-1, 1].forEach(sd => put(ball3(.15, '#fff6c8', {glow: '#fff6c8', gi: 1.4, shadow: false}), .97, 1.45, sd * .9, cab));
+  const bx = -1.3, L = 6.6, Hh = 2.7, Dd = 2.5, y0 = 1.25;
+  put(box3(L, th, Dd, wall), bx, y0 - th / 2, 0, g); put(box3(L, th, Dd, wall), bx, y0 + Hh, 0, g);
+  [-1, 1].forEach(sd => put(box3(L, Hh, th, wall), bx, y0 + Hh / 2, sd * Dd / 2, g)); put(box3(th, Hh, Dd, wall), bx + L / 2, y0 + Hh / 2, 0, g);
+  [-1, 1].forEach(sd => { const p = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 1.0), new THREE.MeshBasicMaterial({map: textTexture('FREEZER', '#4f8fd9', null, 1024, 240), transparent: true}));
+    p.position.set(bx + .4, y0 + 1.6, sd * (Dd / 2 + .04)); if (sd < 0) p.rotation.y = Math.PI; g.add(p); });
+  const doors = [-1, 1].map(sd => { const h = group3(g, bx - L / 2, y0 + Hh / 2, sd * Dd / 2); put(box3(th, Hh, Dd / 2, wall), 0, 0, -sd * Dd / 4, h); h.rotation.y = sd * 1.9; return h; });
+  put(box3(L + 1.6, .25, 2.2, '#4a525a'), -.6, 1.0, 0, g);
+  const glow = new THREE.PointLight('#bfe3ff', 1.4, 9); glow.position.set(bx, y0 + 2.2, 0); g.add(glow);
+  const addAxle = (x, dual) => [-1, 1].forEach(sd => { const w = wheel3(.5, dual ? .5 : .3); w.position.set(x, .5, sd * (dual ? 1.0 : 1.1)); g.add(w); wheels.push(w); });
+  addAxle(3.1, false); addAxle(-2.8, true); addAxle(-3.9, true);
+  g.userData = {wheels, doors, floorY: y0, openX: bx - L / 2}; return g; }
+// string of glowing party bulbs sagging between two points (x0..x1 at height y, depth z)
+function fairyLights3(parent, x0, x1, y, z, n = 40, sag = .6) { const g = group3(parent, 0, 0, 0), cols = ['#ffd166', '#ff6b6b', '#6bd6ff', '#9dff8a', '#ff9f1c'];
+  for (let k = 0; k < n; k++) { const q = k / (n - 1), x = lerp(x0, x1, q), yy = y - sag * 4 * q * (1 - q);
+    put(ball3(.07, cols[k % 5], {glow: cols[k % 5], gi: 2.2, shadow: false, seg: 8}), x, yy, z, g); }
+  const w = cyl3(.008, .008, x1 - x0, '#22313f', {shadow: false, seg: 4}); w.rotation.z = Math.PI / 2; w.position.set((x0 + x1) / 2, y - sag * .7, z); g.add(w); return g; }
+// small shop with no signboard and a half-raised shutter, cold blue light inside (a "dark store": a warehouse that only serves deliveries)
+function darkStore3(parent, x, z, rotY = 0) { const g = group3(parent, x, 0, z); g.rotation.y = rotY;
+  put(box3(7, 4.2, 5, '#8d939a'), 0, 2.1, 0, g); put(box3(7.2, .25, 5.2, '#6f757c'), 0, 4.3, 0, g);
+  const inside = put(box3(5.2, 2.9, .05, '#9fd4ff', {glow: '#9fd4ff', gi: 1.3, shadow: false}), 0, 1.45, 2.51, g);
+  const shutter = put(box3(5.4, 1.4, .08, '#b9bec4'), 0, 2.25, 2.58, g); for (let k = 0; k < 7; k++) put(box3(5.4, .03, .1, '#9aa0a6', {shadow: false}), 0, 1.6 + k * .2, 2.6, g);
+  const l = new THREE.PointLight('#9fd4ff', 1.2, 10); l.position.set(0, 1.4, 3.6); g.add(l);
+  g.userData = {inside, shutter}; return g; }
+// deep-freeze room: frosted walls, three steel racks of ice bags (lite), cold strip lights. Front is open toward +z. Returns {g, racks:[[bags]]}
+function freezerRoom3(parent) { const g = group3(parent, 0, 0, 0), racks = [];
+  put(box3(12, .1, 9, '#d9e6ee', {rough: .35}), 0, -.05, 0, g); put(box3(12, 4, .1, '#e8f1f6'), 0, 2, -4.5, g);
+  [-1, 1].forEach(sd => put(box3(.1, 4, 9, '#e8f1f6'), sd * 6, 2, 0, g)); put(box3(12, .1, 9, '#eef4f8'), 0, 4.05, 0, g);
+  [-3.6, 0, 3.6].forEach((rx, ri) => { const bags = []; [0, 1].forEach(sd => put(box3(.06, 3.0, .06, '#9aa3ab'), rx + (sd - .5) * 2.8, 1.5, -3.6, g));
+    for (let tier = 0; tier < 4; tier++) { const y = .35 + tier * .75; put(box3(2.9, .05, .9, '#b9c2ca', {metal: .6, rough: .4}), rx, y, -3.6, g);
+      for (let k = 0; k < 5; k++) { const b = put(iceBag3({lite: true}), rx + (k - 2) * .52, y + .03, -3.6 + (rand(ri * 40 + tier * 5 + k) - .5) * .2, g); b.rotation.y = (rand(k + tier) - .5) * .3; bags.push(b); } }
+    racks.push(bags); });
+  [-3, 0, 3].forEach(x => { put(box3(1.6, .06, .2, '#eaf6ff', {glow: '#eaf6ff', gi: 1.6, shadow: false}), x, 3.95, -1, g); const l = new THREE.PointLight('#cfeaff', .9, 12); l.position.set(x, 3.6, -.5); g.add(l); });
+  return {g, racks}; }
+function ring3(parent, x, z, r, w = .25, col = '#6bd6ff', y = .04) { const m = mesh(new THREE.RingGeometry(r - w, r, 64), col, {shadow: false, glow: col, gi: 1.5, opacity: .9}); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); parent.add(m); return m; }
+
 function toScreen(x, y, z) { CAM.updateMatrixWorld(); const v = v3(x, y, z).project(CAM); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; }
 
 // ---------- scene registry (shares SCENES/CUES with lib.js) ----------

@@ -145,6 +145,7 @@ India idea list (cross off when used; vary the domain day to day):
 - Build a mango's trip from a tree to a city: ripening, cold storage, mandis (wholesale markets).
 - ~~Build a sugar run from one stalk of cane: cut cane loses up to a tenth of its weight in ~3 days, mill supply slip (cut only on your turn), mills at least 15 km apart by law, each with its own cane area — EP037~~
 - (EP042 used: track ballast, sharp vs round stones, ~4,000 t/km, tamping)
+- (EP043 used: New Year's Eve ice, 119 kg delivered in one minute, dark store ~2.5–3 km radius with a deep-freeze room, ~2 min to pack, under 10 min to the door)
 - Build a milk network from one cow: village collection centres, chilling, tankers.
 - ~~Build a port from a fishing jetty: breakwater, ~20 m natural depth, near the east-west shipping lane, transshipment at home (Vizhinjam) — EP033~~
 - ~~Build a grain store from a pile of sacks: dew and rats, open cover-and-plinth storage (raised plinth + tarpaulin, still exposed to weather and pests), village co-op (PACS) godowns with ventilation and advances against stored grain so farmers avoid distress sales, Amravati co-op ~300 farmers / ~32,000 bags — EP040~~
