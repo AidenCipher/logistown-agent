@@ -118,4 +118,4 @@ If `REVIEW_REQUIRED` exists in the repo root: build and run the quality gate as 
 - **Quality gate:** build_ep.py runs `video_qc` after `audio_qc` (size, bitrate >= 4 Mbps, black frames, freezes, flicker, static hook, loudness, dead air). Any problem sets `approved: false` with `hold_reason`. Look at preview.jpg and 3 stills (start, middle, end) for warped faces/hands and garbled text before reporting.
 - **Retakes:** at most 1 automatic retake per shot and 3 per video (settings.json `retakes`). After that, hold the episode and report why.
 - **Export:** one encode at CRF 17, max 10 Mbps, 1080x1920 30 fps; the delivery file is a stream copy of the master. 16:9 1920x1080 only for regular (long-form) YouTube videos.
-- **AI disclosure:** YouTube upload sets `containsSyntheticMedia`. Instagram (vidIQ cannot set Meta's AI label) gets the caption line "Animation and voice made with AI." until the owner turns on the label in the app.
+- **AI disclosure:** YouTube upload sets `containsSyntheticMedia`. Instagram: set `isAiGenerated: true` on the vidIQ draft (available since 29 Dec 2026) and keep the caption line "Animation and voice made with AI."
