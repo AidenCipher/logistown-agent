@@ -18,3 +18,6 @@ Re-check: goal + deadline in line 2; lines 3-5 joined by but / because / so; low
 - About 60% of the gap between supply and demand met by imports; northern households mainly use mustard oil — Business Standard (23 Dec 2026). Supports line 1 and Nani's mustard oil.
 - About 50 vessels waiting to discharge at Deendayal Port, Kandla, waits of 8-10 days (possibly nearly two weeks); slow evacuation by buyers limited tank availability; palm and soybean oil — Maritime Gateway (16 Dec 2026). Lines 3-4; on screen "NEARLY 50 SHIPS · WAITING OFF KANDLA · DECEMBER 2026", "UP TO 10 DAYS · WAITING FOR ROOM IN THE SHORE TANKS".
 - Story / jokes, clearly not facts: Lo, the pakoras, a tanker carrying "his" oil, the 30 km straw, the fish, Nani's village press, 9 pm / 11:59 pm clocks. The 48 ships drawn stand for "nearly 50".
+
+## Retake 1 (30 Dec 2026)
+Build 1 passed the gate (29.8 s, -14.3 LUFS, no warnings), but the stills showed the kadhai close-up lasting only ~0.3 s: by 0.5 s the pull-back already showed the ship, so frame 1's familiar food barely registered. Scene 01 now holds the close-up (with a slight creep in) for ~1 s while all six pakoras land, then pulls back to the tanker by ~2.3 s; cues and the number card moved to match. Frame 1 and the loop framing are unchanged.

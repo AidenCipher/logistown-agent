@@ -116,13 +116,13 @@ SCENE3('01', 5.0, root => { lightDusk(); sky3('#f6b27a', '#ffe8c8'); const sea =
   const st = group3(root, 6, dy - .95, 2.3); const K = stoveKadhai3(st, 0, 0); K.children[0].visible = K.children[1].visible = false;
   const pool = DROPS.map(() => put(pakora3(1.15), 0, -9, 0, K)); const lo = kurtaLo(6.9, dy, 3.0, -.7, root);
   return {sea, K, pool, lo, base: [6, dy - .95, 2.3]}; }, (t, r) => {
-  driveSea(r.sea, t); sizzle(r.K, t, 1); dropPakoras(r.pool, t, r.base);
-  lo3dPose(r.lo, t > 2.3 ? 'point' : 'idle', t);
+  driveSea(r.sea, t); sizzle(r.K, t, 1); dropPakoras(r.pool, t * 1.3 + .1, r.base);
+  lo3dPose(r.lo, t > 2.6 ? 'point' : 'idle', t);
   const F0 = rel(r.base, KF0), F1 = [[r.base[0] + 26, r.base[1] + 15, 38], [r.base[0] - 10, r.base[1] + 1.5, 0]];
-  if (t < 2.4) camMove(easeOut(seg(t, .15, 2.4)), F0, F1, 44, 40); else cam([F1[0][0] + (t - 2.4) * .6, F1[0][1], F1[0][2] - (t - 2.4) * .5], F1[1], 40, 0, t);
-  numBox(1070, '6 IN EVERY 10', "SPOONFULS OF INDIA'S COOKING OIL ARRIVE BY SHIP", C.orange, seg(t, 2.6, 2.9), 100);
+  if (t < 2.8) camMove(easeOut(seg(t, 1.2, 2.8)), [[F0[0][0], F0[0][1] + .12 * seg(t, 0, 1.2), F0[0][2] - .25 * seg(t, 0, 1.2)], F0[1]], F1, 44, 40); else cam([F1[0][0] + (t - 2.8) * .6, F1[0][1], F1[0][2] - (t - 2.8) * .5], F1[1], 40, 0, t);
+  numBox(1070, '6 IN EVERY 10', "SPOONFULS OF INDIA'S COOKING OIL ARRIVE BY SHIP", C.orange, seg(t, 2.9, 3.2), 100);
 });
-CUE('01', [[0, 'hiss', .5], [.2, 'pop', .4], [.45, 'pop', .4], [.7, 'pop', .4], [.95, 'pop', .4], [1.2, 'whoosh', .7], [2.6, 'pop'], [3.1, 'chime', .5]]);
+CUE('01', [[0, 'hiss', .5], [.12, 'pop', .4], [.31, 'pop', .4], [.5, 'pop', .4], [.7, 'pop', .4], [1.2, 'whoosh', .7], [2.9, 'pop'], [3.3, 'chime', .5]]);
 
 // 02 "Tonight Lo's bottle runs dry, and the pakoras are due by midnight."  (kitchen at night: low push-in; Lo shakes an empty bottle over the cold kadhai, one last drop, panic)
 SCENE3('02', 4.4, root => { lightKitchen(); const kt = kitchen3(root); const K = kt.userData.K;
