@@ -1273,6 +1273,71 @@ function ring3(parent, x, z, r, w = .25, col = '#6bd6ff', y = .04) { const m = m
 
 function toScreen(x, y, z) { CAM.updateMatrixWorld(); const v = v3(x, y, z).project(CAM); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; }
 
+// ---------- COOKING OIL + TANKER kit (EP044): edible-oil tanker, home kitchen with a gas stove and kadhai, pakoras, oil bottle,
+// a jar of mustard oil, white shore storage tanks with a level band, and a joke striped drinking straw ----------
+const OILC = '#e8b730';   // golden cooking oil
+// product tanker (no brand): long low hull, red bottom paint, deck pipe run + manifold, white accommodation block aft. Faces +x; y = 0 is the waterline
+function tanker3(o = {}) { const g = new THREE.Group(), L = o.len || 46, B = o.beam || 8, h = o.h || 4.2, dr = o.draft || 2.4;
+  const hull = mesh(hullGeo(L, B, h), o.color || '#7a2f2a', {outline: .008}); hull.position.y = -dr; g.add(hull);
+  const red = mesh(hullGeo(L + .04, B + .04, dr * .8), '#2b3a67', {shadow: false}); red.position.y = -dr - .01; g.add(red);
+  const top = h - dr; put(box3(L - B * .9, .12, B - .5, '#5d7a5a', {shadow: false}), -B * .25, top + .06, 0, g);
+  const pipe = cyl3(.16, .16, L - 12, '#c6ccd2', {seg: 10}); pipe.rotation.z = Math.PI / 2; pipe.position.set(-1, top + .5, 0); g.add(pipe);
+  for (let x = -L / 2 + 9; x < L / 2 - 6; x += 3.2) put(box3(.12, .5, .12, '#8b939b', {shadow: false}), x, top + .3, 0, g);
+  put(box3(1.2, 1.2, B - 1.4, '#c6ccd2'), 1, top + .6, 0, g); [-1, 1].forEach(sd => put(cyl3(.22, .22, .6, '#e2483d', {seg: 10}), 1, top + 1.2, sd * (B / 2 - 1.2), g));
+  put(box3(5, 5.4, B - .8, '#f4f1ea', {outline: .015}), -L / 2 + 3.2, top + 2.7, 0, g); put(box3(5.6, .3, B + .4, '#f4f1ea'), -L / 2 + 3.6, top + 5.1, 0, g);
+  for (let k = -1; k <= 1; k++) put(box3(.05, .6, 1.3, '#bfe3ff', {shadow: false}), -L / 2 + 5.73, top + 4.3, k * 1.8, g);
+  put(cyl3(.7, .8, 2.4, '#22313f', {outline: .03}), -L / 2 + 2, top + 6.6, 0, g);
+  g.userData = {top, len: L, beam: B}; return g; }
+// one pakora: a lumpy golden-brown fritter (~9 cm)
+function pakora3(s = 1) { const g = new THREE.Group(); g.scale.setScalar(s);
+  [[0, 0, 0, .045], [.03, .015, .01, .03], [-.03, .01, .02, .03], [0, .02, -.03, .028], [.015, -.01, .03, .025]].forEach(([x, y, z, r], k) => put(ball3(r, k % 2 ? '#c8862e' : '#b5701f', {seg: 10, rough: .95}), x, y, z, g));
+  return g; }
+// home gas stove on a counter with a steel kadhai of hot oil. Counter top at y = .9; kadhai rim ~y 1.08; userData.oil (surface), userData.bubbles, userData.flame
+function stoveKadhai3(parent, x, z) { const g = group3(parent, x, 0, z);
+  put(box3(2.6, .9, .7, '#8a6a4f'), 0, .45, 0, g); put(box3(2.7, .05, .75, '#3d4650', {rough: .4}), 0, .925, 0, g);
+  put(box3(.62, .07, .45, '#22313f', {rough: .5, metal: .4}), 0, .985, 0, g);
+  const flame = put(cyl3(.1, .12, .03, '#4f8fd9', {glow: '#4f8fd9', gi: 2, shadow: false}), 0, 1.03, 0, g);
+  const pts = [[0, 0], [.09, .005], [.17, .04], [.22, .1], [.23, .12]].map(([a, b]) => new THREE.Vector2(a, b));
+  const w = mesh(new THREE.LatheGeometry(pts, 32), '#5b636b', {rough: .35, metal: .7}); w.material = w.material.clone(); w.material.side = THREE.DoubleSide; w.position.y = 1.03; g.add(w);
+  [-1, 1].forEach(sd => { const hd = mesh(new THREE.TorusGeometry(.04, .01, 6, 12, Math.PI), '#5b636b', {rough: .4, metal: .6}); hd.position.set(sd * .245, 1.15, 0); hd.rotation.y = Math.PI / 2; g.add(hd); });
+  const oil = put(cyl3(.2, .2, .01, OILC, {rough: .15, glow: '#b07a10', gi: .25, shadow: false}), 0, 1.12, 0, g);
+  const bubbles = []; for (let k = 0; k < 14; k++) bubbles.push(put(ball3(.012, '#fff3c4', {seg: 6, shadow: false, opacity: .9}), Math.cos(k * 2.4) * .14 * rand(k), 1.125, Math.sin(k * 2.4) * .14 * rand(k + 1), g));
+  g.userData = {oil, bubbles, flame, rimY: 1.15}; return g; }
+// sizzle: on = 0..1 (0 = cold oil, no bubbles)
+function sizzle(K, t, on = 1) { K.userData.bubbles.forEach((b, k) => { const q = (t * 3 + rand(k)) % 1; b.visible = on > 0 && rand(k + 9) < on + .1; b.scale.setScalar(.4 + q * 1.2); b.position.y = 1.125 + q * .012; }); }
+// 1-litre plastic oil bottle with a gold cap; fill 0..1 via oilLevel(b, f). ~28 cm tall
+function oilBottle3() { const g = new THREE.Group(); put(cyl3(.045, .045, .24, '#f2f6f8', {opacity: .35, rough: .1, shadow: false}), 0, .12, 0, g);
+  put(cyl3(.022, .04, .04, '#f2f6f8', {opacity: .35, rough: .1, shadow: false}), 0, .26, 0, g); put(cyl3(.024, .024, .025, '#f2c14e'), 0, .29, 0, g);
+  const oil = put(cyl3(.042, .042, .22, OILC, {opacity: .85, rough: .1, shadow: false}), 0, .115, 0, g); put(box3(.092, .08, .092, '#e2483d', {shadow: false}), 0, .13, 0, g).scale.set(1, 1, 1);
+  g.userData.oil = oil; return g; }
+function oilLevel(b, f) { const o = b.userData.oil; o.visible = f > .01; o.scale.y = Math.max(.01, f); o.position.y = .005 + .11 * f; }
+// glass jar of mustard oil with a cloth tied over the lid (~22 cm)
+function mustardJar3() { const g = new THREE.Group(); put(cyl3(.08, .08, .2, '#eef4f6', {opacity: .3, rough: .1, shadow: false}), 0, .1, 0, g);
+  put(cyl3(.075, .075, .17, '#c9a21e', {opacity: .9, rough: .1, glow: '#8a6a00', gi: .2, shadow: false}), 0, .09, 0, g);
+  put(cyl3(.09, .085, .04, '#e2483d', {rough: .95}), 0, .215, 0, g); return g; }
+// white shore storage tank (r x h) with a ladder and a level band; tankLevel(T, f) fills the band 0..1
+function shoreTank3(parent, x, z, r = 4, h = 7) { const g = group3(parent, x, 0, z); put(cyl3(r, r, h, '#eef0ee', {seg: 32, rough: .6}), 0, h / 2, 0, g);
+  put(cyl3(r * 1.01, r * 1.01, .25, '#c6ccd2', {seg: 32}), 0, h, 0, g); const lad = box3(.4, h, .1, '#8b939b', {shadow: false}); lad.position.set(0, h / 2, r + .06); g.add(lad);
+  const band = put(box3(.5, h * .9, .06, '#22313f', {shadow: false}), r * .55, h * .5, r * .84, g); band.rotation.y = .58;
+  const lvl = put(box3(.42, 1, .07, '#e2483d', {glow: '#e2483d', gi: .6, shadow: false}), r * .55, 0, r * .845, g); lvl.rotation.y = .58;
+  g.userData = {lvl, h}; tankLevel(g, .2); return g; }
+function tankLevel(T, f) { const {lvl, h} = T.userData, hh = Math.max(.05, h * .88 * f); lvl.scale.y = hh; lvl.position.y = h * .06 + hh / 2; }
+// JOKE prop (never a real fact): a striped drinking straw, len metres along +x from its origin, radius r
+function straw3(len = 30, r = .12) { const g = new THREE.Group(), n = Math.ceil(len / (r * 6));
+  for (let k = 0; k < n; k++) { const s = cyl3(r, r, len / n + .002, k % 2 ? '#ffffff' : '#e2483d', {seg: 14, shadow: false}); s.rotation.z = Math.PI / 2; s.position.x = (k + .5) * len / n; g.add(s); }
+  return g; }
+// small home kitchen at night: tiled back wall with a window (fairy lights outside), counter + stove + kadhai, a shelf. Front is open toward +z
+function kitchen3(root) { const g = group3(root, 0, 0, 0); ground3(g, '#b9a58a', 40);
+  put(box3(9, 3.2, .2, '#f1e3c8'), 0, 1.6, -1.0, g); for (let k = 0; k < 9; k++) put(box3(.02, .7, .01, '#d9c7a5', {shadow: false}), -2 + k * .5, 1.3, -.89, g);
+  put(box3(1.6, 1.0, .05, '#0d1533', {glow: '#1a2350', gi: .6}), 1.6, 1.9, -.88, g); put(box3(1.7, .06, .1, '#f4f1ea'), 1.6, 1.38, -.86, g);
+  fairyLights3(g, .9, 2.3, 2.25, -.84, 12, .12);
+  put(box3(9, .2, 4, '#e8dcc4'), 0, 3.3, 1, g); put(box3(.2, 3.2, 4, '#f1e3c8'), -4.4, 1.6, 1, g);
+  const K = stoveKadhai3(g, 0, -.5); put(box3(1.2, .04, .25, '#a8754a'), -1.6, 1.85, -.78, g);
+  [[-1.95, '#f2c14e'], [-1.75, '#e2483d'], [-1.55, '#2fb39a'], [-1.3, '#c6ccd2']].forEach(([x, c]) => put(cyl3(.05, .05, .14, c, {seg: 10}), x, 1.94, -.76, g));
+  const bowl = put(cyl3(.16, .1, .08, '#c6ccd2', {rough: .35, metal: .6}), .62, .99, -.45, g); const batter = []; for (let k = 0; k < 6; k++) batter.push(put(pakora3(.9), .58 + (k % 3) * .05, 1.04, -.47 + (k / 3 | 0) * .05, g));
+  const lamp = new THREE.PointLight('#ffd9a0', 1.2, 9); lamp.position.set(0, 2.9, .6); g.add(lamp);
+  g.userData = {K, bowl, batter}; return g; }
+
 // ---------- scene registry (shares SCENES/CUES with lib.js) ----------
 const SETUP3 = {}; let CUR3 = null, REFS3 = null;
 function SCENE3(id, natural, setup, draw) { SETUP3[id] = setup; SCENES[id] = {natural, draw}; }
