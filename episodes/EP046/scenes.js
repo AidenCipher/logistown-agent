@@ -8,7 +8,7 @@ function outdoors(root) { sky3('#5fa8dc', '#e9eef0'); ground3(root, '#86914f').p
   for (let k = 0; k < 26; k++) { const a = -1.3 + k * .1, r = 120 + rand(k) * 40, h = put(ball3(1, k % 2 ? '#6f8456' : '#7d8f60', {shadow: false}), ...onArc(a, k % 3 ? -r + 150 : r), root); h.scale.set(22 + rand(k + 2) * 14, 6 + rand(k + 5) * 7, 16); }
   for (let k = 0; k < 60; k++) { const a = -.95 + rand(k) * 1.9, r = RT - 14 - rand(k + 9) * 34, tr = group3(root, ...onArc(a, r)); const s = .8 + rand(k + 3) * .9; tr.scale.setScalar(s);
     put(cyl3(.16, .24, 2.4, '#5d4634'), 0, 1.2, 0, tr); [[0, 3.6, 0, 1.6], [.9, 3.0, .3, 1.15], [-.8, 3.1, -.3, 1.2], [.1, 4.5, .1, 1.05]].forEach(([x, y, z, q], j) => put(ball3(q, j % 2 ? '#4f6b36' : '#5b7a3e', {seg: 14}), x, y, z, tr)); } }
-function trainSet(root, n) { trackArc3(root, RT, -1.0, 1.0, {ballast: true, stones: 14000, sleeper: '#b3aea4'}); const cars = []; for (let k = 0; k < n; k++) { const c = k ? freightCar3({color: PAL[k % 9]}) : freightLoco3(); root.add(c); cars.push(c); } return cars; }
+function trainSet(root, n) { trackArc3(root, RT, -1.0, 1.0, {ballast: true, stones: 9000, sleeper: '#b3aea4'}); const cars = []; for (let k = 0; k < n; k++) { const c = k ? freightCar3({color: PAL[k % 9]}) : freightLoco3(); root.add(c); cars.push(c); } return cars; }
 function runTrain(cars, a, dist) { cars.forEach((c, k) => carOnArc(c, a - (k ? .012 : 0) - k * STEP, RT, dist)); }
 function resetSun() { SUN.target.position.set(0, 0, 0); SUN.target.updateMatrixWorld(); }
 const RM = 7;             // demo curve radius for the studio shots (tight, so the bend reads)

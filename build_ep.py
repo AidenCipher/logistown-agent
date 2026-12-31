@@ -93,6 +93,8 @@ def build_hindi(ep):
         audio_qc(src / "video_hi.mp4", src / "qc_hi.json")
         problems = video_qc(src / "video_hi.mp4", src / "qc_hi.json")
         contact_sheet(src / "video_hi.mp4", src / "preview_hi.jpg")
+        if problems:
+            print(f"::warning::{ep}: Hindi version failed the quality gate: {problems} (see qc_hi.json; Instagram should use video.mp4)")
         return problems
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -137,20 +139,29 @@ def build_one(ep):
         m["approved"] = False; m["hold_reason"] = problems
         print("::warning::" + ep + " held by the quality gate: " + "; ".join(problems))
     m["duration_s"] = round(dur, 1)
-    try:
-        hi = build_hindi(ep)
-        if hi is not None:
-            m["ig_video"] = "video_hi.mp4" if not hi else "video.mp4"
-            if hi: m["hindi_hold"] = hi
-    except BaseException as ex:
-        print(f"::warning::{ep}: Hindi version failed ({str(ex)[:300]}); Instagram uses the English video")
+    e = json.loads((ep_dir / "episode.json").read_text())
+    if all(l.get("voice_hi") and l.get("cap_hi") for l in e["lines"]):
+        m["ig_video"] = "video_hi.mp4"   # built by the parallel "hindi" job in build.yml
     (ep_dir / "meta.json").write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n")
     shutil.rmtree(ep_dir / "work", ignore_errors=True)
     shutil.rmtree(ep_dir / "render", ignore_errors=True)
     print(f"{ep}: built {dur:.1f}s, {small.stat().st_size // 1024} KB")
 
 
+def pending_hindi():
+    return [p.parent.name for p in sorted((ROOT / "episodes").glob("EP*/episode.json"))
+            if not (p.parent / "video_hi.mp4").exists() and (p.parent / "scenes.js").exists()
+            and all(l.get("voice_hi") for l in json.loads(p.read_text())["lines"])]
+
+
 def main():
+    if sys.argv[1:2] == ["--hindi"]:
+        for ep in sys.argv[2:] or pending_hindi():
+            build_hindi(ep)
+        return
+    if sys.argv[1:2] == ["--pending-hindi"]:
+        print("todo=" + " ".join(pending_hindi()))
+        return
     eps = sys.argv[1:] or pending()
     if not eps:
         print("Nothing to build.")

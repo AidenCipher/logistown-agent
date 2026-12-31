@@ -1395,6 +1395,7 @@ function arcBand(r0, r1, a0, a1, h, col, o = {}) {      // flat curved slab, top
   for (let k = n; k >= 0; k--) { const a = lerp(a0, a1, k / n); s.lineTo(Math.sin(a) * r0, Math.cos(a) * r0); }
   const g = new THREE.ExtrudeGeometry(s, {depth: h, bevelEnabled: false, curveSegments: 1}); g.rotateX(Math.PI / 2); return mesh(g, col, o);
 }
+const STONE_LITE = (() => { const g = new THREE.IcosahedronGeometry(.1, 0), p = g.attributes.position, off = {}; for (let i = 0; i < p.count; i++) { const k = [p.getX(i), p.getY(i), p.getZ(i)].map(v => v.toFixed(3)).join(), f = off[k] ??= .75 + rand(Object.keys(off).length * 5 + 3) * .5; p.setXYZ(i, p.getX(i) * f, p.getY(i) * f * .85, p.getZ(i) * f); } g.computeVertexNormals(); return g; })();   // 20 faces: thousands of stones stay cheap
 const RAIL_H = .2, HGAUGE = .78;      // rail height, half the distance between rail centres
 // a curved (or, with a huge radius, nearly straight) track: foot + web + head per rail, sleepers, optional ballast
 function trackArc3(parent, R, a0, a1, o = {}) {
@@ -1408,7 +1409,7 @@ function trackArc3(parent, R, a0, a1, o = {}) {
     for (let k = 0; k < n; k++) { const a = a0 + (k + .5) * (a1 - a0) / n; e.set(0, a, 0); q.setFromEuler(e); m.compose(v3(...onArc(a, R, y0 - .07)), q, v3(1, 1, 1)); im.setMatrixAt(k, m); }
     im.castShadow = im.receiveShadow = true; g.add(im); }
   if (o.ballast) { put(arcBand(R - 2.1, R + 2.1, a0, a1, .3, '#8d8880', {rough: 1}), 0, y0 - .09, 0, g);
-    const N = o.stones || 5000, im = new THREE.InstancedMesh(_stoneGeo, mat('#9b968d', {rough: 1}), N), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color();
+    const N = o.stones || 5000, im = new THREE.InstancedMesh(STONE_LITE, mat('#9b968d', {rough: 1}), N), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color();
     for (let k = 0; k < N; k++) { const a = lerp(a0, a1, rand(k * 3 + 1)), r = R + (rand(k * 3 + 2) - .5) * 4.3, s = .45 + rand(k + 7) * .5; e.set(rand(k) * 6, rand(k + 1) * 6, rand(k + 2) * 6); q.setFromEuler(e);
       m.compose(v3(...onArc(a, r, y0 - .085)), q, v3(s, s, s)); im.setMatrixAt(k, m); im.setColorAt(k, c.setHSL(.09, .06, .45 + rand(k + 4) * .3)); }
     im.receiveShadow = true; g.add(im); }

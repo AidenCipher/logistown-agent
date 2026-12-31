@@ -74,7 +74,7 @@ Seven MECHANISM episodes, English on YouTube, Hindi on Instagram. Baselines to b
 
 5. **Push and build.**
    - Commit and push the two files. The GitHub Action `build.yml` then makes the voice (Kokoro, free), renders, commits `video.mp4`, `meta.json` and `preview.jpg`, and uploads to YouTube as private with `publishAt`, so YouTube makes it public itself.
-   - Poll with `git pull` every ~60 s for up to 40 min.
+   - English and Hindi render in two parallel jobs, about 70 min each on the free runner. Poll with `git pull` every ~2 min for up to 110 min, until both `video.mp4` and `video_hi.mp4` exist. Keep outdoor shots to 01 and 09: they cost 2-3x a studio shot. Test speed before pushing: over ~1.5 s per frame here on average is too slow.
    - If `build_error.txt` appears, read it, fix the episode, delete the error file, push again, and wait again. Make at most 3 attempts.
    - Look at `preview.jpg`. If something is clearly broken, fix it: delete `video.mp4` and `meta.json` and push again.
 
