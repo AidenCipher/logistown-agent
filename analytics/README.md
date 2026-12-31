@@ -1,4 +1,4 @@
-# Logistown analytics, pulled 2026-12-30 10:44 UTC
+# Logistown analytics, pulled 2026-12-31 10:53 UTC
 
 **Errors:** Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
 
@@ -6,7 +6,7 @@
 
 | Published | Title | Views | Avg % viewed | Avg view (s) | Likes | Shares | Subs |
 |---|---|---|---|---|---|---|---|
-| 2026-12-21 | This mountain is one day of eggs, from one distric | 9 | 50% | 13 | 1 | 0 | 0 |
+| 2026-12-21 | This mountain is one day of eggs, from one distric | 11 | 50% | 13 | 2 | 0 | 0 |
 | 2026-12-20 | Why is Lo guarding fifty sacks of rice with crocod | 522 | 58% | 35 | 11 | 0 | 0 |
 | 2026-12-19 | Two lakh litres of milk, 2,300 km to Delhi, by Sat | 854 | 74% | 43 | 10 | 0 | 0 |
 | 2026-12-18 | Two thousand tonnes of rice, one raft, and the Gan | 1 | 0% | 0 | 0 | 0 | 0 |
