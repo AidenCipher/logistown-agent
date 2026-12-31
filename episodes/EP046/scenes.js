@@ -27,7 +27,7 @@ SCENE3('02', 4.2, root => { resetSun(); studio3(root); const ws = wheelset3({k: 
   const x = -1.3 + t * .62; r.ws.position.set(x, RAIL_H + WR, 0); r.ws.userData.spin.rotation.z = -(x * 1) / WR;
   camMove(seg(t, 0, 4.2), [[x + 3.6, 2.0, 3.9], [x, .5, 0]], [[x + 5.3, 2.0, 1.3], [x, .5, 0]], 42, 38);
   tag3(T('ONE SOLID AXLE', 'EK HI THOS AXLE'), [x, RAIL_H + WR + .08, 0], 0, -330, '#e9eef2', seg(t, .9, 1.2));
-  banner(T('ALWAYS SPIN TOGETHER', 'HAMESHA SAATH GHOOMTE'), 1225, '#ffd21f', seg(t, 2.5, 2.8), 56);
+  banner(T('ALWAYS SPIN TOGETHER', 'HAMESHA SAATH GHOOMTE'), 1150, '#ffd21f', seg(t, 2.5, 2.8), 56);
 });
 CUE('02', [[0, 'whoosh', .5], [.9, 'click', .8], [2.5, 'pop', .6]]);
 
@@ -72,7 +72,7 @@ SCENE3('06', 6.4, root => { resetSun(); studio3(root); [-1, 1].forEach(sd => { p
   const ws = wheelset3({k: .25, paint: true, cols: [M_IN, M_OUT]}); root.add(ws); const rings = [rollRing(ws, -1, WR, '#c9f0ff'), rollRing(ws, 1, WR, '#ffe3bd')]; return {ws, rings}; }, (t, r) => {
   const s = .062 * ease(seg(t, .7, 2.2)), k = .25; r.ws.position.set(0, RAIL_H + WR, s); r.ws.rotation.x = -Math.atan2(2 * k * s, 2 * HGAUGE); r.ws.userData.spin.rotation.z = -t * 1.6;
   const R1 = WR + k * s, R0 = WR - k * s; r.rings[1].scale.setScalar(R1 + .008); r.rings[0].scale.setScalar(R0 + .008); r.rings[1].position.z = HGAUGE - s; r.rings[0].position.z = -HGAUGE - s;
-  const f = seg(t, 0, 2.4); camMove(f, [[6.6, 1.15, .3], [0, .58, 0]], [[5.9, 1.2, -.7], [0, .56, 0]], 37, 37);
+  const f = seg(t, 0, 2.4), g = seg(t, 2.4, 6.4); if (t < 2.4) camMove(f, [[6.6, 1.15, .3], [0, .58, 0]], [[5.9, 1.2, -.7], [0, .56, 0]], 37, 37); else { const an = lerp(-.118, .24, g), rd = lerp(5.94, 5.75, g); cam([Math.cos(an) * rd, lerp(1.2, .95, g), Math.sin(an) * rd], [0, .56, 0], 37); }
   if (t < 2.6) { const [x0, y0] = toScreen(0, 1.45, -.25), [x1] = toScreen(0, 1.45, .5); arrowM(x0, 640, x1, 640, '#ffd21f', 26, ease(seg(t, .5, 1.2)) ); }
   tag3(T('BIG CIRCLE', 'BADA CHAKKAR'), [.1, RAIL_H + 2 * WR, HGAUGE], 60, -330, M_OUT, seg(t, 2.6, 2.9), 50);
   tag3(T('SMALL CIRCLE', 'CHHOTA CHAKKAR'), [.1, RAIL_H + 2 * WR, -HGAUGE], -60, -190, M_IN, seg(t, 4.4, 4.7), 50);

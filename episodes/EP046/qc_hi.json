@@ -8,14 +8,10 @@
  "video": {
   "size": "1080x1920",
   "fps": "30/1",
-  "mbps": 4.72,
+  "mbps": 4.8,
   "black_at_s": [],
-  "frozen_at_s": [
-   29.5
-  ],
+  "frozen_at_s": [],
   "flicker_frames": [],
-  "problems": [
-   "picture frozen for over 1.2 s at [29.5] s"
-  ]
+  "problems": []
  }
 }
