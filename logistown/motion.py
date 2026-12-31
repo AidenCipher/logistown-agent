@@ -1,6 +1,6 @@
 """Code-animated shots: renders a scene from episodes/EPxxx/scenes.js (built on motion/lib.js)
 to an MP4 of an exact length, frame by frame, in a headless browser."""
-import asyncio, os, subprocess
+import asyncio, base64, os, subprocess
 from .common import ROOT, episode_dir, settings
 
 def _add_sfx(video, cues, seconds):
@@ -82,7 +82,8 @@ async def _render_all(ep, jobs, size):
                                    "-crf", "18", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
             for f in range(n):
                 await page.evaluate(f"renderShot('{scene_id}', {f / FPS}, {seconds})")
-                ff.stdin.write(await page.screenshot(type="jpeg", quality=92))
+                b64 = await page.evaluate("window.grabFrame ? grabFrame() : null")   # 3D: flattened in the page
+                ff.stdin.write(base64.b64decode(b64) if b64 else await page.screenshot(type="jpeg", quality=92))
             ff.stdin.close()
             if ff.wait() != 0:
                 raise SystemExit(f"ffmpeg failed on scene {scene_id}")

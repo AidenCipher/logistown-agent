@@ -1482,6 +1482,8 @@ function renderShot(id, t, D) {
   const sc = SCENES[id]; if (!sc) throw new Error('No scene ' + id);
   const tt = Math.min(D ? t * sc.natural / D : t, sc.natural);
   ctx.save(); ctx.clearRect(0, 0, W, H);
+  // a frame that only clears the HUD canvas is not presented by headless Chromium, so the last labels would linger: always draw one invisible-to-the-eye pixel
+  ctx.fillStyle = `rgba(0,0,0,${.01 + (Math.round(t * 30) % 2) * .01})`; ctx.fillRect(0, 0, 2, 2);
   if (SETUP3[id]) { const refs = useScene3(id); LOOP3 = null; sc.draw(tt, refs);
     if (LOOP3) { const lid = LOOP3; ctx.clearRect(0, 0, W, H); const r2 = useScene3(lid); SCENES[lid].draw(0, r2); }
     R3.render(S3, CAM); drawFilm(t); }
@@ -1489,3 +1491,9 @@ function renderShot(id, t, D) {
   ctx.restore();
 }
 window.renderShot = renderShot;
+// One flattened frame (3D + vignette + HUD) composed in JS. Screenshots of stacked canvases showed labels from the
+// previous scene lingering on GitHub's Chromium (1 Jan 2027), so motion.py grabs frames from here instead.
+const FLAT = document.createElement('canvas'); FLAT.width = W; FLAT.height = H; const fctx = FLAT.getContext('2d', {alpha: false, willReadFrequently: true});
+let VIGN = null; if (REAL) { VIGN = document.createElement('canvas'); VIGN.width = W; VIGN.height = H; const g = VIGN.getContext('2d'); g.save(); g.translate(W * .5, H * .45); g.scale(W * .75, H * .6);
+  const gr = g.createRadialGradient(0, 0, 0, 0, 0, 1); gr.addColorStop(.55, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(12,9,5,.30)'); g.fillStyle = gr; g.fillRect(-2, -2, 4, 4); g.restore(); }
+window.grabFrame = () => { fctx.drawImage(G3, 0, 0, W, H); if (VIGN) fctx.drawImage(VIGN, 0, 0); fctx.drawImage(cv, 0, 0); return FLAT.toDataURL('image/jpeg', .92).slice(23); };
