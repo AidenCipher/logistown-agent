@@ -1338,6 +1338,41 @@ function kitchen3(root) { const g = group3(root, 0, 0, 0); ground3(g, '#b9a58a',
   const lamp = new THREE.PointLight('#ffd9a0', 1.2, 9); lamp.position.set(0, 2.9, .6); g.add(lamp);
   g.userData = {K, bowl, batter}; return g; }
 
+// ---------- LIFT AXLE kit (EP045): an Indian lorry with a liftable third axle, party balloons, a highway dhaba ----------
+// liftTruck3: indiaTruck3 plus a single-tyre lift axle just ahead of the rear duals (x = -1.65). Faces +x.
+// userData.lift = axle group (setLift(tr, p): p = 1 fully raised, 0 on the road); userData.liftWheels; userData.roadWheels (front + rear, they spin).
+// o.load: put a stack of sacks on the open top of the body (userData.load group; toggle .visible or move sacks yourself).
+function liftTruck3(o = {}) { const g = indiaTruck3({tarp: o.load ? false : (o.tarp ?? false), cab: o.cab});
+  g.userData.roadWheels = g.userData.wheels.slice(); const ax = group3(g, -1.65, 0, 0), lw = [];
+  g.children.forEach(c => c.children.forEach(m3 => { if (m3.geometry && m3.geometry.type === 'ConeGeometry' && Math.abs(c.position.x + m3.position.x + 1.65) < .6 && m3.position.y < 1.2) m3.visible = false; }));   // no tassel over the lift wheels
+  put(box3(.18, .18, 2.0, '#3a4148'), 0, .52, 0, ax); put(box3(.5, .12, .25, '#4a525a'), 0, .82, -.7, ax); put(box3(.5, .12, .25, '#4a525a'), 0, .82, .7, ax);
+  [-1, 1].forEach(sd => { const w = wheel3(.52, .28); w.position.set(0, .52, sd * 1.1); ax.add(w); lw.push(w); });
+  const bag = put(cyl3(.22, .22, .3, '#22313f', {seg: 14}), 0, 1.0, 0, ax);   // air bag that raises the axle
+  g.userData.lift = ax; g.userData.liftWheels = lw; g.userData.bag = bag;
+  if (o.load) { const L = group3(g, -1.6, 2.8, 0); for (let i = 0; i < 6; i++) for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++)
+    put(riceSack3(rand(i * 5 + j * 3 + k) > .6 ? '#ddcfae' : '#e9dcc0'), (i - 2.5) * 1.1, k * .5, (j - .5) * 1.0, L); g.userData.load = L; }
+  return g; }
+function setLift(tr, p) { const ax = tr.userData.lift; ax.position.y = .45 * clamp(p); tr.userData.bag.scale.set(1, lerp(.6, 1.5, clamp(p)), 1); }
+// spin the road wheels by distance d (m); the lift wheels spin only when they touch the road (p < .05)
+function rollTruck(tr, d, p = 1) { tr.userData.roadWheels.forEach(w => spinWheel(w, d / .52)); tr.userData.liftWheels.forEach(w => spinWheel(w, p < .05 ? d / .52 : 1.3)); }
+// party balloon on a string: userData.str (line3) from the knot down to `len`
+function balloon3(col = '#e2483d', len = 3) { const g = new THREE.Group(); const b = put(ball3(.45, col, {rough: .3, seg: 16}), 0, len, 0, g); b.scale.set(1, 1.18, 1);
+  put(cone3(.07, .12, col, {seg: 8}), 0, len - .55, 0, g); const s = line3(g, '#f4f1ea'); aimLine(s, [0, 0, 0], [0, len - .6, 0]); return g; }
+// a bunch of n balloons tied to one point (local origin), spread over a dome above it
+function balloonBunch3(parent, x, y, z, n = 24, len = 6) { const g = group3(parent, x, y, z), cols = ['#e2483d', '#f2c14e', '#4f8fd9', '#2fb39a', '#f28bb0', '#8e6bd1', '#f28a2e'];
+  for (let k = 0; k < n; k++) { const a = k * 2.4, r = 1.2 + (k % 5) * .55, b = balloon3(cols[k % 7], len + (k % 4) * .6); b.rotation.set(Math.sin(a) * r * .07, 0, Math.cos(a) * r * .07); g.add(b); }
+  return g; }
+// roadside dhaba: tin-roofed stall with a counter, a steel kettle, a bench and two charpai cots; signboard 'DHABA'. Front faces +z
+function dhaba3(parent, x, z, rotY = 0) { const g = group3(parent, x, 0, z); g.rotation.y = rotY;
+  put(box3(6, .15, 4, '#cdb892', {shadow: false}), 0, .07, 0, g); [[-2.8, -1.8], [2.8, -1.8], [-2.8, 1.8], [2.8, 1.8]].forEach(([a, b]) => put(cyl3(.08, .08, 3, '#7a5a3c'), a, 1.5, b, g));
+  const roof = box3(6.4, .08, 4.4, '#9aa6b0', {metal: .4, rough: .5}); roof.position.y = 3.05; roof.rotation.x = .06; g.add(roof);
+  put(box3(5.6, 2.6, .12, '#f1d7b0'), 0, 1.35, -1.9, g); put(box3(3, 1, .8, '#b5532f'), -.8, .5, -1.2, g);
+  put(cyl3(.16, .2, .35, '#c6ccd2', {metal: .6, rough: .35}), -1.4, 1.17, -1.2, g); for (let k = 0; k < 4; k++) put(chai3(), -.6 + k * .25, 1.0, -1.1, g);
+  [[1.6, .6], [1.6, -.6]].forEach(([a, b]) => { put(box3(1.9, .1, .9, '#d9b37a'), a, .5, b, g); [[-.85, -.4], [.85, -.4], [-.85, .4], [.85, .4]].forEach(([c, d]) => put(cyl3(.04, .04, .5, '#7a5a3c'), a + c, .25, b + d, g)); });
+  const sp = new THREE.Mesh(new THREE.PlaneGeometry(3.2, .7), new THREE.MeshBasicMaterial({map: textTexture('DHABA', '#ffffff', '#e2483d', 700, 160)})); sp.position.set(0, 3.5, 2.05); g.add(sp);
+  put(box3(.08, .6, .08, '#7a5a3c'), -1.2, 3.25, 2.05, g); put(box3(.08, .6, .08, '#7a5a3c'), 1.2, 3.25, 2.05, g);
+  return g; }
+
 // ---------- scene registry (shares SCENES/CUES with lib.js) ----------
 const SETUP3 = {}; let CUR3 = null, REFS3 = null;
 function SCENE3(id, natural, setup, draw) { SETUP3[id] = setup; SCENES[id] = {natural, draw}; }

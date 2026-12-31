@@ -1,0 +1,59 @@
+{
+ "id": "EP045",
+ "title": "Why does this lorry drive with two wheels in the air?",
+ "description": "Lo has promised that his new lorry tyres will last all year. Lo, the trip home, the hundred balloons, the flight and the old driver at the dhaba are jokes and story details. The real bits: many heavy Indian lorries carry a lift axle, a set of wheels that can be raised off the road; India's Central Motor Vehicles Rules, 1989 (rule 93) describe an axle-lift device as one permanently fitted to raise or lower the load on an axle, so that tyre wear is reduced when the vehicle is not fully laden and starting on slippery ground is easier; and with a heavy load the axle is lowered so that more tyres share the weight and each axle stays within its legal limit.\n\nSources: Central Motor Vehicles Rules, 1989, rule 93(6), via Indian Kanoon; Motor1, 'Why some semi truck tires don't touch the ground'; PIB, Ministry of Road Transport and Highways, 'Revision of safe axle weights' (18 Jul 2018).",
+ "tags": [
+  "lift axle",
+  "truck tyres",
+  "indian trucks",
+  "lorry",
+  "axle",
+  "tyres",
+  "highway",
+  "dhaba",
+  "india",
+  "logistics",
+  "explained"
+ ],
+ "publish_at": "2027-01-01T22:30:00+05:30",
+ "instagram_caption": "This lorry drives with TWO WHEELS IN THE AIR 🚚🛞 It isn't broken. It's on purpose 👀 Lo's New Year promise was tyres that last all year, so he tried balloons first 🎈😅 Send this to the friend who stares at every truck on the highway 🛣️\n\nSpot Pidge? 🐦 Broken or on purpose: what did YOU think?\n\nAnimation and voice made with AI.\n\n#trucks #liftaxle #indiantrucks #highway #india",
+ "format": "3d",
+ "lines": [
+  {
+   "shot": "01",
+   "scene": "01",
+   "text": "This lorry drives with two wheels in the air, on purpose."
+  },
+  {
+   "shot": "02",
+   "scene": "02",
+   "text": "Lo has promised that his new tyres will last all year."
+  },
+  {
+   "shot": "03",
+   "scene": "03",
+   "text": "But driving home empty, every tyre still scrubs on the hot road,"
+  },
+  {
+   "shot": "04",
+   "scene": "04",
+   "text": "so he ties the lorry to a hundred balloons... and floats away."
+  },
+  {
+   "shot": "05",
+   "scene": "05",
+   "text": "He bumps down at a dhaba, where an old driver shows him the lift axle."
+  },
+  {
+   "shot": "06",
+   "scene": "06",
+   "text": "By Indian rules it saves tyres when empty, and drops to share heavy loads."
+  },
+  {
+   "shot": "07",
+   "scene": "07",
+   "text": "The tyres last all year! Broken or on purpose: what did you think?"
+  }
+ ],
+ "look": "real"
+}
