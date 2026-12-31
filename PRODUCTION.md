@@ -20,6 +20,13 @@ Note (YouTube Help, YPP eligibility): watch hours from Shorts-feed views do NOT 
 
 Old rule, for when the file exists: If `REVIEW_REQUIRED` exists in the repo root: build and run the quality gate as usual, but **do not schedule Instagram and do not set `approved` to true**. Report the built video (preview, qc, captions) and stop. The owner approves uploads in chat.
 
+## The experiment running now (from EP046, 2 Jan 2027)
+Seven MECHANISM episodes, English on YouTube, Hindi on Instagram. Baselines to beat: Instagram median about 350 plays and best 3,098; YouTube best about 1,260 views. After each episode has been up 3 days, log plays, skip rate, % viewed and shares in PLAYBOOK.md.
+- If 2 or more of the 7 pass 5,000 on a platform: keep the format there and make more on the closest neighbouring topics.
+- If Instagram's median skip rate is above 35%: rework frame 1 and the first line before anything else.
+- If Hindi does not beat the old Instagram median after 7: go back to English there and say so.
+- Change one thing at a time, and say in the report what was changed and why.
+
 ## Steps
 0. **Get the repo.**
    - Attach it with the `add_repo` tool (owner `AidenCipher`, repo `logistown-agent`, access `push`), then clone it as the tool's result instructs.
@@ -45,50 +52,25 @@ Old rule, for when the file exists: If `REVIEW_REQUIRED` exists in the repo root
    - Use WebSearch for this week's logistics and supply-chain news, plus Shorts/Reels trends and formats.
    - **Outlier research (from 19 Dec 2026):** when credits allow after analytics, spend up to 10 credits on `vidiq_instagram_tiktok_outlier_search` or `vidiq_outliers` for adjacent niches (how it's made, world's biggest, satisfying machines, trucks, trains, India). Note the hook and format of the top outliers; copy the format, never the content, music or characters.
    - Decide what is trending now and what will likely trend in the next 1–2 weeks, such as seasonal events, sales or shipping news.
-   - **India first (owner's instruction, 11 Dec 2026).** Set every episode in India and build it around Indian logistics: Indian trucks, highways, railways, ports, monsoon, festivals, markets, dabbawalas, cold chain for mangoes and milk, and so on. Use Indian facts and sources (government, Indian news, Wikipedia), Indian place names, kilometres, tonnes and rupees (lakh and crore where natural). Search Indian logistics news too. A global topic is fine only with an Indian angle and Indian numbers. Still no real company names or brands; government schemes and public systems (FASTag, Golden Quadrilateral, Indian Railways' freight corridors) are fine.
+   - **Topic scope (31 Dec 2026, replaces India-first):** things people see every day in both India and the US. Don't build an episode on an Indian place, scheme or festival: it loses YouTube's mostly US audience, and Instagram gets its Indian fit from the Hindi voice.
    - **Cover many domains, not just seasonal news (owner's instruction, 11 Dec 2026).** Rotate through: trucks and vehicles (and how they differ by country), engines and fuels, wheels/axles/brakes, ships, planes, trains, ports, warehouses and machines, packaging, cold chain, roads and bridges, pipelines, last mile. Don't use the same domain two days in a row. `PLAYBOOK.md` section 6 has a running idea list.
    - Pick **one** topic that fits the trend, the channel's niche and what the analytics say works.
    - Don't repeat a topic that is already in `episodes/` or `reference/`.
 
 3. **Pick the slot.** The publish time is the next day with no Short at 22:30 IST that is at least 6 hours away. Look at `episodes/*/meta.json` and `vidiq_social_post_list` for YouTube, and use the next free day.
 
-4. **Write the episode** as `episodes/EPnnn/`. `nnn` is the next number after the highest in `episodes/` (EP022 was the last made before this system, so start at EP023).
-   - **Hook-first gate (owner's instruction, 19 Dec 2026).** Before the treatment, write frame 1 and line 1 only. Frame 1 must be ONE strange, everyday object or scene a viewer gets in under a second (winners: a green banana crossing an ocean, a warehouse with no shelves, Lo chewing a cane stalk taller than him; losers: a bullock cart on a road, a man on a raft, a mule with a heater). If it needs explaining, change the angle or drop the topic.
-   - **Built to be sent (owner's instruction, 19 Dec 2026).** 39 videos have had almost no shares. Build every episode around one claim people will want to argue with or send to someone ("one Indian freight train carries more than 270 trucks"). End on a two-option question that splits the audience.
-   - **Format (owner's instruction, 19 Dec 2026): 3D, India first, but pick the shape that serves the hook.** "Build it from scratch" (below) is one option; strange-object-explained, X vs Y and finished-result-first are equally allowed. Don't force a build story onto a topic whose best hook is something else. When you do use the build format, the rules below apply.
-   - **Build-it-from-scratch format (from EP030, owner's instruction 11 Dec 2026), when chosen.** Every episode builds the thing (a truck, a container ship, a cold store...) up from the most basic, even prehistoric, starting point. Each line adds one upgrade that fixes the problem the last line created, and the steps escalate. Follow `PLAYBOOK.md` section 6 and copy the structure of `reference/EP031/` (India) or `reference/EP030/`.
-     - Line 1 is the basic start ("Step one: a caveman, a plank, and two wheels.").
-     - At least one step is a bizarre, obviously impossible overkill (build a nuclear reactor, tame a volcano, launch a rocket). Write it so it's clearly a joke and never reads as a real fact.
-     - Weave in 2–3 **real, sourced** facts (a number, a rule, a reason) as the later upgrades. These are the "aha" moments.
-     - The last line pays off ("...you built a truck!") and loops back to line 1 ("Now, where's that plank?").
-   - **`episode.json`:**
-     - Use the same schema as `reference/EP031/episode.json`: `id`, `title` (under 70 characters), `description` (2–3 sentences, saying which parts are jokes and which are real, plus sources), `tags`, `publish_at` (ISO with +05:30, at 22:30), `instagram_caption` (hook, share prompt, one either/or question, hashtags), `format: "3d"`, and `lines[]` of `{shot, scene, text}`.
-     - Write **7–9 lines of 70–90 words in total**, for **25–35 s** (owner's instruction, 19 Dec 2026, replacing the 14 Dec 'up to 1 minute'). YouTube % viewed fell from ~70% at 25–35 s to ~40% at 50–60 s. Never go over 35 s.
-   - **`scenes.js` (3D):**
-     - Copy the kit block at the top of `reference/EP013/scenes.js` (its first 80 lines) unchanged.
-     - Then add one `SCENE3(id, natural, setup, draw)` and one `CUE` per line, using `motion/lib3d.js` (three.js; read its header). `setup(root)` builds the set once; `draw(t, refs)` poses everything and the camera from `t` alone. HUD (card, pill, tracker, speech, gauge) is drawn with the `lib.js` helpers on top.
-     - **Camera:** every scene uses a different angle or move (low hero angle, top-down crane, orbit, tracking side shot, dolly). Never two static shots in a row.
-     - **Bizarre character animation:** Lo does at least one dance or odd move for no reason (`lo3dPose` modes `dance_floss`, `dance_robot`, `dance_spin`, `dance_hips`, `cheer`, `panic`). Lo's outfit can evolve with the era (`caveman` → `courier` → `hazmat`).
-     - **Indian look:** build sets with the India kit in `motion/lib3d.js`: `envIndia(root, 'village'|'city'|'highway')`, `indiaTruck3` (hand-painted, HORN OK PLEASE), `autoRickshaw3`, `bullockCart3`, `bull3` (also cows), `neem3`, `hut3`, `cityBlock3`, `sign3` (green highway signs), `tollPlaza3`, `MARIGOLD` confetti, Lo's `kurta` outfit and `bhangra` dance. Add new Indian props to the kit (with a comment) when an episode needs them. Never draw a map outline of India; use schematic layouts with city signs instead.
-     - Use a `LEVEL n/N` tracker instead of FIX 1/2/3, put Pidge (`pidge3d`) hidden in one shot, `followCard` in the last scene, and end the last scene with `loopCut(t, N, '01')`.
-     - Keep HUD between y=250 and y=1260, and keep y=1270–1520 clear for captions. Frame the subject in the middle of the screen. The 3D world may fill the whole frame.
-   - **Direct it first.** Before writing the script, write `episodes/EPnnn/TREATMENT.md`, following Lemo-Opuscar's `DIRECTOR.md` §2–4 (`.skills/lemo-opuscar`):
-     - a benchmark
-     - 3 candidate structures, and the one you chose
-     - logline and arc
-     - a shot list naming a video-shotcraft shot card per shot
-     - a beat sheet
-     - a sound design table
-     - which toolkit pieces you'll use (Manim, Blender, pixelfx, Rapier) and why
-   - **Script craft. This matters more than anything else in the episode.** (Owner feedback, 14 Dec 2026: the scripts had "no cohesion, no emotion, very monotonous".) Read `SCRIPTING.md` and follow it for every script, including the draft → critique → rewrite loop. A script that fails its checklist must not be pushed.
-- **What the data says works:**
-     - The first frame is a strange, concrete picture or an X-vs-Y comparison, never an abstract question.
-     - The goal and the first problem land by about 6 s, even in a 1-minute video.
-     - There's no recap; end with a one-line payoff that loops back to the hook.
-     - Ask the viewer an either/or question.
-   - **Final review:** run video-shotcraft's `references/final-review.md` checklist on your contact sheets. After the build, read `qc.json` (librosa) and fix any warning.
-   - **Check before pushing:** render contact sheets with Playwright (a few frames per scene via `window.renderShot`; use `logistown.motion._page_html` and launch Chromium with `logistown.motion.GL_ARGS` so WebGL works), **look at them**, and fix bad framing (subject cut off, hidden behind props, too small), overlaps, unreadable text and JS errors.
-   - The old 2D `format: "code"` (`lib.js` only, `reference/EP013`) still builds, but use it only if the 3D build fails three times.
+4. **Write the episode** as `episodes/EPnnn/` in the **MECHANISM format** (owner, 31 Dec 2026: "change any aspect of these videos by learning what works"). This replaces every older format rule: no build-it-from-scratch, no jokes or absurd steps, no Lo, no Pidge, no follow card, no LEVEL tracker, no story about a deadline. **Copy the structure of `episodes/EP046/`.**
+   - **Why.** 46 videos of mascot stories never passed about 3,100 plays. In the same weeks, 3D channels with 150-15,000 followers got 200K-5M views in our niche with one recipe: something everyone has seen, one hidden mechanism, opened up. On Instagram almost all of the Indian ones were in **Hindi**. On YouTube our viewers are 58% US and 16% India, and the winners there are plain English with a global topic.
+   - **Topic test (all four must be yes, or pick another):** (1) most people have *seen* this thing with their own eyes, in India and in the US; (2) almost nobody knows why it is like that; (3) the answer is one mechanism you can *show* moving; (4) the kit can model it well from simple shapes (wheels, pipes, rails, gears, hooks, containers, valves).
+   - **Title/hook:** a plain question about the visible thing ("Trains have no steering. So how do they turn?"). Frame 1 is a close-up of the real thing in motion, with a two-line `hookTitle` already on screen.
+   - **Shape, 9 lines, 90-115 English words, 35-45 s:** 1 question over the real thing in action; 2 isolate the part (studio, colour-coded, tagged); 3 the problem it must solve; 4 **show it FAILING without the clever bit** (sparks, snap, crash); 5 the reveal, with a big banner; 6-7 how it works, step by step, one tag per idea; 8 the detail people argue about; 9 back to the real thing whole, one-line payoff, `loopCut` to 01.
+   - **Look:** `"look": "real"`. Real-world shots outdoors for 01 and 09; `studio3` (dark, clean) for the mechanism. One colour per part for the whole video. Every shot has one action and one camera move. In a 9:16 frame, run tracks, roads and pipes **up** the frame. Use the MECHANISM kit in `motion/lib3d.js` (`studio3`, `tag3`, `banner`, `hookTitle`, `sparks3`, `wheelset3`, `trackArc3`, `freightCar3`...) and add new parts to it with a comment.
+   - **Honest mechanics:** check how it works against two sources you opened. If you exaggerate a shape or slope, say so on screen. Simplify, never invent.
+   - **Two languages from one animation.** Each line in `episode.json` has `text` (English), `voice_hi` (Devanagari, natural spoken Hindi, common English words in Devanagari such as एक्सल) and `cap_hi` (the same sentence in Hinglish, Latin letters, for captions). Every on-screen label goes through `T('English', 'Hinglish')`. The build makes `video.mp4` (English, YouTube) and `video_hi.mp4` (Hindi, Instagram). `instagram_caption` is Hinglish; `title` and `description` are English.
+   - **Script:** follow the Flow rules in `SCRIPTING.md` (full sentences joined by so/but/because). Say "you". No filler, no hype words.
+   - **`episode.json` fields:** `id`, `title` (under 70 characters), `description` (the mechanism in 3 sentences, then sources), `tags`, `publish_at` (22:30 +05:30), `instagram_caption`, `format: "3d"`, `look: "real"`, `lines[]`. Also write a short `TREATMENT.md` (the build requires it).
+   - **Check before pushing:** render a contact sheet of at least 2 frames per scene in **both** languages and look at it: whole subject in frame, tags pointing at the right part, nothing covering the mechanism, HUD between y=250 and y=1260.
+   - **Topic queue (check each against `episodes/`):** why trucks hiss when they park (no air = brakes ON); how a train's couplers lock by themselves; why railway wires zigzag; how a container ship drops cargo locks (twist-locks); why the last wagon can stop the whole train; why bridges have gaps; how a forklift doesn't tip over; how a tower crane climbs its own building; why ship bows have a bulb; how escalator steps go flat; why tyres on parked planes stay cool (fuse plugs); how a petrol pump knows the tank is full; why manhole covers are round; how a truck's fifth wheel grabs a trailer; why rails have no gaps now.
 
 5. **Push and build.**
    - Commit and push the two files. The GitHub Action `build.yml` then makes the voice (Kokoro, free), renders, commits `video.mp4`, `meta.json` and `preview.jpg`, and uploads to YouTube as private with `publishAt`, so YouTube makes it public itself.
@@ -97,7 +79,7 @@ Old rule, for when the file exists: If `REVIEW_REQUIRED` exists in the repo root
    - Look at `preview.jpg`. If something is clearly broken, fix it: delete `video.mp4` and `meta.json` and push again.
 
 6. **Instagram.**
-   - Once `video.mp4` exists, call `vidiq_video_upload` with `url = https://raw.githubusercontent.com/AidenCipher/logistown-agent/main/episodes/EPnnn/video.mp4`.
+   - Once `video.mp4` exists, call `vidiq_video_upload` with `url = https://raw.githubusercontent.com/AidenCipher/logistown-agent/main/episodes/EPnnn/<ig_video from meta.json>` (the Hindi `video_hi.mp4` when it exists; if `hindi_hold` is set or it is missing, use `video.mp4` and say so in the report).
    - Then call `vidiq_social_post_draft_create` with only an INSTAGRAM destination (`28373228259018267`), `text` set to `instagram_caption`, and `publishAt` set to `ig_publish_at` from `meta.json`.
    - Then call `vidiq_social_post_publish`. Automatic posting is the owner's standing approval.
    - Write `"ig_vidiq_post_id"` into `meta.json` and push.

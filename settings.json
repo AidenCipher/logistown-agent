@@ -24,5 +24,7 @@
  "retakes": {
   "per_shot": 1,
   "per_video": 3
- }
+ },
+ "kokoro_voice_hi": "hf_alpha",
+ "kokoro_speed_hi": 1.15
 }

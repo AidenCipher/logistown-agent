@@ -39,6 +39,21 @@ def synth_line(text, out_path, dry=False):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
 
 
+def synth_hindi(text, out_path):
+    """One Hindi line (Devanagari) with Kokoro's Hindi voice; trimmed, with a short natural tail."""
+    import numpy as np
+    s = settings()
+    samples, sr = _kokoro().create(text, voice=s.get("kokoro_voice_hi", "hf_alpha"),
+                                   speed=float(s.get("kokoro_speed_hi", 1.05)), lang="hi")
+    a = np.asarray(samples, dtype=np.float32)
+    idx = np.where(np.abs(a) > 0.01)[0]
+    if len(idx):
+        a = a[max(0, idx[0] - int(0.03 * sr)): min(len(a), idx[-1] + int(0.14 * sr))]
+    pcm = (np.clip(a, -1, 1) * 32767).astype(np.int16)
+    with wave.open(str(out_path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
+
+
 def synth_full(lines, out_path):
     """Reads the whole script in one go, so pacing and intonation flow naturally across lines."""
     import numpy as np

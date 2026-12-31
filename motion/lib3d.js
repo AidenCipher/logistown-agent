@@ -1375,6 +1375,100 @@ function dhaba3(parent, x, z, rotY = 0) { const g = group3(parent, x, 0, z); g.r
 
 // ---------- scene registry (shares SCENES/CUES with lib.js) ----------
 const SETUP3 = {}; let CUR3 = null, REFS3 = null;
+// ---------- MECHANISM kit (from EP046, 31 Dec 2026): "one hidden thing, opened up" explainers ----------
+// T('English', 'Hinglish') picks the label for the language being rendered (episode.json "lang").
+const LANG = window.LANG || 'en';
+const T = (en, hi) => LANG === 'hi' ? hi : en;
+const M_OUT = '#ff8a1f', M_IN = '#21b6ff';      // colour code: one colour per part, kept through the whole video
+// dark, clean studio for cutaways: subject pops, nothing else to look at
+function studio3(root, o = {}) {
+  sky3(o.top || '#0f1b29', o.bottom || '#34506b', false);
+  const f = mesh(new THREE.CircleGeometry(o.size || 60, 64), o.floor || '#22364a', {shadow: false, rough: .95}); f.rotation.x = -Math.PI / 2; f.position.y = o.y || 0; root.add(f);
+  if (o.grid !== false) { const g = new THREE.GridHelper(o.gridSize || 40, o.gridN || 40, 0x4a6a88, 0x31495f); g.position.y = (o.y || 0) + .004; root.add(g); }
+  SUN.position.set(8, 16, 9); SUN.intensity = REAL ? 2.0 : 1.05; SUN.color.set(0xfff4e2); return f;
+}
+// point on a curve of radius r (centre at the origin); a vehicle there gets rotation.y = a, moves along its local +x, and its local +z faces OUTWARD
+const onArc = (a, r, y = 0) => [Math.sin(a) * r, y, Math.cos(a) * r];
+function arcBand(r0, r1, a0, a1, h, col, o = {}) {      // flat curved slab, top at y = 0
+  const s = new THREE.Shape(), n = o.n || 120;
+  for (let k = 0; k <= n; k++) { const a = lerp(a0, a1, k / n), x = Math.sin(a) * r1, y = Math.cos(a) * r1; k ? s.lineTo(x, y) : s.moveTo(x, y); }
+  for (let k = n; k >= 0; k--) { const a = lerp(a0, a1, k / n); s.lineTo(Math.sin(a) * r0, Math.cos(a) * r0); }
+  const g = new THREE.ExtrudeGeometry(s, {depth: h, bevelEnabled: false, curveSegments: 1}); g.rotateX(Math.PI / 2); return mesh(g, col, o);
+}
+const RAIL_H = .2, HGAUGE = .78;      // rail height, half the distance between rail centres
+// a curved (or, with a huge radius, nearly straight) track: foot + web + head per rail, sleepers, optional ballast
+function trackArc3(parent, R, a0, a1, o = {}) {
+  const g = group3(parent), y0 = o.y || 0, cols = o.cols || ['#b9c2ca', '#b9c2ca'], heads = [];
+  [-1, 1].forEach((sd, k) => { const r = R + sd * HGAUGE;
+    put(arcBand(r - .075, r + .075, a0, a1, .025, '#6d5a4c', {rough: .8}), 0, y0 + .025, 0, g);
+    put(arcBand(r - .014, r + .014, a0, a1, .13, '#6d5a4c', {rough: .8}), 0, y0 + .15, 0, g);
+    heads.push(put(arcBand(r - .037, r + .037, a0, a1, .05, cols[k], {metal: .55, rough: .32, ...(o.glow ? {glow: cols[k], gi: .35} : {})}), 0, y0 + RAIL_H, 0, g)); });
+  const n = Math.round((a1 - a0) * R / (o.pitch || .6));
+  if (o.sleepers !== false) { const im = new THREE.InstancedMesh(new THREE.BoxGeometry(.24, .14, 2.5), mat(o.sleeper || '#a9a59c', {rough: .95}), n), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+    for (let k = 0; k < n; k++) { const a = a0 + (k + .5) * (a1 - a0) / n; e.set(0, a, 0); q.setFromEuler(e); m.compose(v3(...onArc(a, R, y0 - .07)), q, v3(1, 1, 1)); im.setMatrixAt(k, m); }
+    im.castShadow = im.receiveShadow = true; g.add(im); }
+  if (o.ballast) { put(arcBand(R - 2.1, R + 2.1, a0, a1, .3, '#8d8880', {rough: 1}), 0, y0 - .09, 0, g);
+    const N = o.stones || 5000, im = new THREE.InstancedMesh(_stoneGeo, mat('#9b968d', {rough: 1}), N), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color();
+    for (let k = 0; k < N; k++) { const a = lerp(a0, a1, rand(k * 3 + 1)), r = R + (rand(k * 3 + 2) - .5) * 4.3, s = .45 + rand(k + 7) * .5; e.set(rand(k) * 6, rand(k + 1) * 6, rand(k + 2) * 6); q.setFromEuler(e);
+      m.compose(v3(...onArc(a, r, y0 - .085)), q, v3(s, s, s)); im.setMatrixAt(k, m); im.setColorAt(k, c.setHSL(.09, .06, .45 + rand(k + 4) * .3)); }
+    im.receiveShadow = true; g.add(im); }
+  g.userData.heads = heads; return g;
+}
+// railway wheelset, axle along local z. o.k = tread slope (0 = flat; .05 is the real 1 in 20; .25 reads clearly on screen), o.cols = [inner(-z), outer(+z)] tread colours
+const WR = .46, WW = .17;
+function wheelset3(o = {}) {
+  const g = new THREE.Group(), spin = group3(g), k = o.k ?? .25, w = WW, fl = o.flange ?? .055, cols = o.cols || ['#9aa3ab', '#9aa3ab'], treads = [], flanges = [];
+  const steel = {metal: .5, rough: .42};
+  const ax = cyl3(.085, .085, 2 * HGAUGE, o.axle || '#7d868e', {...steel, seg: 28}); ax.rotation.x = Math.PI / 2; spin.add(ax);
+  const nub = cyl3(.06, .06, 2 * HGAUGE + .55, '#59626a', {...steel, seg: 20}); nub.rotation.x = Math.PI / 2; spin.add(nub);
+  [-1, 1].forEach((sd, i) => { const W3 = group3(spin, 0, 0, sd * HGAUGE); if (sd < 0) W3.rotation.y = Math.PI;
+    const lat = (pts, col, op) => { const m = mesh(new THREE.LatheGeometry(pts.map(q => new THREE.Vector2(q[0], q[1])), 72), col, op); m.material = m.material.clone(); m.material.side = THREE.DoubleSide; m.rotation.x = Math.PI / 2; W3.add(m); return m; };
+    const r = y => WR - k * y, rin = WR - .09;
+    treads.push(lat([[r(-w / 2), -w / 2], [r(w / 2), w / 2], [rin, w / 2]], cols[i], {metal: o.paint ? .1 : .6, rough: .35, ...(o.paint ? {glow: cols[i], gi: .25} : {})}));
+    lat([[rin, -w / 2 - .05], [r(-w / 2) - .015, -w / 2 - .05]], '#5d666e', steel);
+    flanges.push(lat([[r(-w / 2) - .015, -w / 2 - .051], [r(-w / 2) + fl * .8, -w / 2 - .05], [r(-w / 2) + fl, -w / 2 - .03], [r(-w / 2) + fl * .8, -w / 2 - .008], [r(-w / 2), -w / 2]], o.flangeCol || '#7d868e', o.flangeGlow ? {glow: o.flangeCol, gi: .7} : steel));
+    lat([[.085, -.075], [.15, -.07], [.17, -.03], [rin, -.045]], '#5d666e', steel); lat([[rin, .03], [.17, .03], [.15, .1], [.06, .105]], '#69737b', steel);
+    for (let h = 0; h < 6; h++) { const a = h * Math.PI / 3, d = cyl3(.042, .042, .09, '#1a2027', {seg: 16, shadow: false}); d.rotation.x = Math.PI / 2; d.position.set(Math.cos(a) * .26, Math.sin(a) * .26, 0); W3.add(d); }
+    const dash = box3(.17, .035, .012, '#ffffff', {shadow: false, rough: .6}); dash.position.set(.28, 0, .036); W3.add(dash); });
+  g.userData = {spin, treads, flanges, k}; return g;
+}
+// roll a wheelset along the curve: arc angle a, sideways shift s (+ = towards the outer rail), yaw, y of the rail top
+function rollSet(ws, a, R, dist, s = 0, yaw = 0, y = RAIL_H) { ws.position.set(...onArc(a, R + s, y + WR)); ws.rotation.set(0, a + yaw, 0);
+  const k = ws.userData.k; ws.rotation.order = 'YXZ'; ws.rotation.x = -Math.atan2(2 * k * s, 2 * HGAUGE); ws.userData.spin.rotation.z = -dist / WR; }
+// glowing circle a wheel is rolling on (radius r) on side sd of a wheelset
+function rollRing(ws, sd, r, col) { const m = mesh(new THREE.TorusGeometry(1, .016 / r, 10, 80), col, {glow: col, gi: 1.4, shadow: false}); m.scale.set(r, r, r); m.position.z = sd * HGAUGE; ws.add(m); return m; }
+function sparks3(parent, n = 60, col = '#ffc14a') { const im = new THREE.InstancedMesh(new THREE.BoxGeometry(.07, .012, .012), mat(col, {glow: col, gi: 3, shadow: false}), n); im.frustumCulled = false; parent.add(im); return im; }
+function driveSparks(im, t, p, dir, on = 1, pow = 1) { const m = new THREE.Matrix4(), q = new THREE.Quaternion(), X = v3(1, 0, 0);
+  for (let k = 0; k < im.count; k++) { const life = .35 + rand(k) * .3, u = ((t + rand(k + 50) * life) % life), i = Math.floor((t + rand(k + 50) * life) / life), rr3 = j => rand(k * 7 + j + i * 13) - .5;
+    const v = v3(dir[0] * 4 + rr3(1) * 2.4, 1.2 + rand(k + i) * 2.4, dir[1] * 4 + rr3(2) * 2.4).multiplyScalar(pow), pos = v3(p[0] + v.x * u, Math.max(.02, p[1] + v.y * u - 4.9 * u * u), p[2] + v.z * u);
+    q.setFromUnitVectors(X, v.clone().normalize()); const s = on ? 1 - u / life : 0; m.compose(pos, q, v3(s * 1.6, s, s)); im.setMatrixAt(k, m); } im.instanceMatrix.needsUpdate = true; }
+// covered container wagon, 9 m, on proper two-axle bogies with side frames and springs; local +x = travel
+function freightCar3(o = {}) { const g = new THREE.Group(), sets = [], L = o.len || 9, y = RAIL_H + WR;
+  put(box3(L, .28, 2.3, '#3c444c', {rough: .7}), 0, y + .62, 0, g);
+  const cont = put(box3(L - .4, 2.5, 2.4, o.color || '#b5432f', {rough: .6}), 0, y + 2.02, 0, g);
+  const ribs = new THREE.InstancedMesh(new THREE.BoxGeometry(.13, 2.2, .06), mat(o.color || '#b5432f', {rough: .6}), Math.floor((L - .6) / .28) * 2), m = new THREE.Matrix4(); let i = 0;
+  for (let k = 0; k < ribs.count / 2; k++) [-1, 1].forEach(sd => { m.makeTranslation(-L / 2 + .45 + k * .28, y + 2.02, sd * 1.215); ribs.setMatrixAt(i++, m); }); ribs.castShadow = true; g.add(ribs);
+  [-1, 1].forEach(e => { const b = group3(g, e * (L / 2 - 1.5), 0, 0); [-.85, .85].forEach(dx => { const ws = wheelset3({k: .05, flange: .035}); ws.position.set(dx, y, 0); b.add(ws); sets.push(ws); });
+    [-1, 1].forEach(sd => { put(box3(2.2, .17, .13, '#2b3239', {rough: .6}), 0, y + .2, sd * 1.02, b); [-.85, .85].forEach(dx => put(box3(.3, .3, .16, '#39424a', {rough: .5}), dx, y, sd * 1.02, b));
+      [-.18, .18].forEach(dx => { const c = cyl3(.09, .09, .3, '#d9a441', {rough: .5}); put(c, dx, y - .02, sd * 1.02, b); }); put(box3(.8, .1, .2, '#2b3239'), 0, y - .2, sd * 1.02, b); });
+    put(box3(.5, .3, 2.0, '#2b3239'), 0, y + .3, 0, b); });
+  g.userData = {sets, cont}; return g; }
+function freightLoco3(col = '#1f5fa8') { const g = freightCar3({len: 11, color: col}); g.userData.cont.scale.set(.82, 1, .94); g.userData.cont.position.x = -.9; g.children.filter(c => c.isInstancedMesh).forEach(c => c.visible = false);
+  const y = RAIL_H + WR; put(box3(2.1, 2.2, 2.4, col, {rough: .5}), 4.2, y + 1.85, 0, g); put(box3(.08, .75, 1.9, '#101820', {rough: .12, metal: .3}), 5.27, y + 2.35, 0, g); put(box3(.1, .5, 2.42, '#f2c14e'), 5.25, y + 1.15, 0, g);
+  [-.75, .75].forEach(z => put(ball3(.13, '#fff3cf', {glow: '#fff3cf', gi: 2}), 5.3, y + 1.55, z, g)); [-1, 1].forEach(sd => put(box3(.9, .6, .04, '#101820', {rough: .12}), 4.3, y + 2.4, sd * 1.21, g)); return g; }
+// place a car (or loco) on the curve and roll its wheels
+function carOnArc(c, a, R, dist) { c.position.set(...onArc(a, R)); c.rotation.y = a; c.userData.sets.forEach(w => w.userData.spin.rotation.z = -dist / WR); }
+// ---- HUD for mechanism videos: big hook title, and tags pinned to a 3D point ----
+function hookTitle(t, l1, l2, o = {}) { const s = o.hold ? 1 : back(seg(t, -.2, .12)), out = 1 - seg(t, (o.end || 99) - .2, o.end || 99); if (out <= 0) return;
+  withAlpha(out, () => at(540, o.y || 400, s, () => { ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+    [[l1, -4, '#ffffff'], [l2, 122, o.color || '#ffd21f']].forEach(([tx, y, col]) => { let z = o.size || 124; ctx.font = `900 ${z}px "Poppins"`; while (ctx.measureText(tx).width > 960) { z -= 4; ctx.font = `900 ${z}px "Poppins"`; }
+      ctx.strokeStyle = '#0b1118'; ctx.lineWidth = 26; ctx.strokeText(tx, 0, y); ctx.fillStyle = col; ctx.fillText(tx, 0, y); }); })); }
+function tag3(text, w, dx, dy, col, a = 1, size = 50) { if (a <= 0) return; const [x, y] = toScreen(...w), lx = clamp(x + dx, 200, 880), ly = clamp(y + dy, 300, 1210);
+  withAlpha(a, () => { ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(lerp(x, lx, ease(a)), lerp(y, ly, ease(a))); ctx.stroke(); circle(x, y, 13, '#ffffff'); circle(x, y, 8, col);
+    ctx.font = `900 ${size}px "Poppins"`; const wd = ctx.measureText(text).width + 56, cx = clamp(lx, wd / 2 + 40, W - 40 - wd / 2); ctx.fillStyle = '#0b1118'; rr(cx - wd / 2 - 5, ly - size * .8 - 5, wd + 10, size * 1.6 + 10, 26); ctx.fill(); ctx.fillStyle = col; rr(cx - wd / 2, ly - size * .8, wd, size * 1.6, 22); ctx.fill();
+    ctx.fillStyle = '#0b1118'; ctx.textAlign = 'center'; ctx.fillText(text, cx, ly + size * .36); }); }
+function banner(text, y, col, a = 1, size = 66) { if (a <= 0) return; at(540, y, back(a), () => { ctx.font = `900 ${size}px "Poppins"`; const wd = ctx.measureText(text).width + 70; ctx.fillStyle = '#0b1118'; rr(-wd / 2 - 6, -size * .82 - 6, wd + 12, size * 1.62 + 12, 30); ctx.fill(); ctx.fillStyle = col; rr(-wd / 2, -size * .82, wd, size * 1.62, 26); ctx.fill(); ctx.fillStyle = '#0b1118'; ctx.textAlign = 'center'; ctx.fillText(text, 0, size * .35); }); }
+
 function SCENE3(id, natural, setup, draw) { SETUP3[id] = setup; SCENES[id] = {natural, draw}; }
 function clearRoot3() {
   S3.remove(ROOT3); ROOT3.traverse(o => { if (o.geometry) o.geometry.dispose(); }); ROOT3 = new THREE.Group(); S3.add(ROOT3);

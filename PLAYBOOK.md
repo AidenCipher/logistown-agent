@@ -1,4 +1,7 @@
-# Logistown: Lo's character bible + retention playbook
+# Logistown playbook
+
+> **31 Dec 2026: format changed.** Sections 1, 2, 4 and 6 (Lo, his growth arc, jokes, build-it-from-scratch) are history, not instructions. Follow the MECHANISM format in PRODUCTION.md step 4. Keep reading section 3's data notes.
+> **What was learned (vidIQ, 31 Dec):** (1) breakouts from tiny 3D channels in our niche explain ONE familiar thing's hidden mechanism: coiled truck hoses 1.2M, why railway wires zigzag 4.6M (7.9K followers), bridge gaps 5M, freight-train coupler slack 210K (152 followers), ship anchors 858K (610 subs). (2) Nearly all the Indian ones are narrated in Hindi. (3) None uses a mascot. (4) They run 36-68 s, show the part FAILING, use x-ray or cutaway views and one colour per part. (5) Our YouTube viewers are 58% US, 16% India. (6) Our 41 Reels drew 24 shares in total and 13 followers.
 
 Read this before writing any episode. Update the "Lo beat log" at the bottom after every episode.
 

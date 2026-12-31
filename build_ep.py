@@ -67,6 +67,37 @@ Owner's instruction (14 Dec 2026): every episode that is not yet uploaded must u
 """
 
 
+def build_hindi(ep):
+    """Instagram version: same scenes, Hindi voice (line field voice_hi, Devanagari), Hinglish captions (cap_hi)
+    and Hinglish labels (window.LANG = 'hi', picked by T(en, hi) in scenes.js). Writes episodes/EPxxx/video_hi.mp4.
+    A failure or a failed quality check never blocks the English version."""
+    from logistown.assemble import build
+    from logistown.tts import synth_hindi
+    from tools_inserts import audio_qc, video_qc
+    src = ROOT / "episodes" / ep
+    e = json.loads((src / "episode.json").read_text())
+    if not all(l.get("voice_hi") and l.get("cap_hi") for l in e["lines"]):
+        return None
+    tmp = ROOT / "episodes" / f"{ep}_hi"
+    shutil.rmtree(tmp, ignore_errors=True); (tmp / "work").mkdir(parents=True)
+    try:
+        for k, l in enumerate(e["lines"], 1):
+            synth_hindi(l["voice_hi"], tmp / "work" / f"vo_{k:02d}.wav")
+            l["text"] = l["cap_hi"]
+        e["lang"] = "hi"
+        (tmp / "episode.json").write_text(json.dumps(e, ensure_ascii=False))
+        shutil.copy(src / "scenes.js", tmp / "scenes.js")
+        final = build(f"{ep}_hi")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(final), "-c", "copy",
+                        "-movflags", "+faststart", str(src / "video_hi.mp4")], check=True)
+        audio_qc(src / "video_hi.mp4", src / "qc_hi.json")
+        problems = video_qc(src / "video_hi.mp4", src / "qc_hi.json")
+        contact_sheet(src / "video_hi.mp4", src / "preview_hi.jpg")
+        return problems
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def build_one(ep):
     from logistown.assemble import build
     ep_dir = ROOT / "episodes" / ep
@@ -106,6 +137,13 @@ def build_one(ep):
         m["approved"] = False; m["hold_reason"] = problems
         print("::warning::" + ep + " held by the quality gate: " + "; ".join(problems))
     m["duration_s"] = round(dur, 1)
+    try:
+        hi = build_hindi(ep)
+        if hi is not None:
+            m["ig_video"] = "video_hi.mp4" if not hi else "video.mp4"
+            if hi: m["hindi_hold"] = hi
+    except BaseException as ex:
+        print(f"::warning::{ep}: Hindi version failed ({str(ex)[:300]}); Instagram uses the English video")
     (ep_dir / "meta.json").write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n")
     shutil.rmtree(ep_dir / "work", ignore_errors=True)
     shutil.rmtree(ep_dir / "render", ignore_errors=True)

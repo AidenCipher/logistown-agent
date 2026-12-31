@@ -34,7 +34,8 @@ def _page_html(ep):
     fmt = json.loads((episode_dir(ep) / "episode.json").read_text()).get("format", "code")
     head = scenes[:400]
     look = json.loads((episode_dir(ep) / "episode.json").read_text()).get("look") or settings().get("look", "toon")
-    plug = "<script>window.LOOK = %s;</script>" % json.dumps(look)
+    lang = json.loads((episode_dir(ep) / "episode.json").read_text()).get("lang", "en")
+    plug = "<script>window.LOOK = %s; window.LANG = %s;</script>" % (json.dumps(look), json.dumps(lang))
     if "@use rapier" in head or "@use pixelfx" in head:
         if "@use rapier" in head:
             plug += "<script>" + (ROOT / "motion" / "vendor" / "rapier.js").read_text() + "</script>"
