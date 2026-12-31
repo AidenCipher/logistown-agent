@@ -76,6 +76,7 @@ Seven MECHANISM episodes, English on YouTube, Hindi on Instagram. Baselines to b
    - Commit and push the two files. The GitHub Action `build.yml` then makes the voice (Kokoro, free), renders, commits `video.mp4`, `meta.json` and `preview.jpg`, and uploads to YouTube as private with `publishAt`, so YouTube makes it public itself.
    - English and Hindi render in two parallel jobs, about 70 min each on the free runner. Poll with `git pull` every ~2 min for up to 110 min, until both `video.mp4` and `video_hi.mp4` exist. Keep outdoor shots to 01 and 09: they cost 2-3x a studio shot. Test speed before pushing: over ~1.5 s per frame here on average is too slow.
    - If `build_error.txt` appears, read it, fix the episode, delete the error file, push again, and wait again. Make at most 3 attempts.
+   - **Look at the finished videos, not just the test stills** (rule from 1 Jan 2027: a wrong-label bug passed the automatic gate). For `video.mp4` and `video_hi.mp4`, make a sheet with `ffmpeg -vf "fps=1/1.6,scale=240:-1,tile=8x4" -frames:v 1` and check every scene: labels belong to that scene and point at the right part. If one is wrong, set `approved` to false, fix it and rebuild; if it is already on YouTube, set it private with `vidiq_update_video` (5 credits, so keep 5 in reserve).
    - Look at `preview.jpg`. If something is clearly broken, fix it: delete `video.mp4` and `meta.json` and push again.
 
 6. **Instagram.**
