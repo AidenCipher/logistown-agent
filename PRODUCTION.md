@@ -16,6 +16,7 @@ The owner lifted the hold on 31 Dec 2026: "Don't ask for my approval for each vi
 
 ## Goal (owner, 31 Dec 2026)
 Go viral: the target is 4,000 watch hours and 1,000 subscribers within a month. Learn from the data on your own every run and change what isn't working.
+Note (YouTube Help, YPP eligibility): watch hours from Shorts-feed views do NOT count toward the 4,000 hours; a Shorts-only channel qualifies with 1,000 subscribers + 10 million Shorts views in 90 days instead. Every report states progress on subscribers and views against this target.
 
 Old rule, for when the file exists: If `REVIEW_REQUIRED` exists in the repo root: build and run the quality gate as usual, but **do not schedule Instagram and do not set `approved` to true**. Report the built video (preview, qc, captions) and stop. The owner approves uploads in chat.
 
