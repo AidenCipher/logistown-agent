@@ -1,17 +1,21 @@
 {
- "duration_s": 43.8,
+ "duration_s": 46.0,
  "longest_silence_s": 0,
  "pauses_over_0_25s": 0,
- "integrated_lufs": -14.2,
- "tempo_bpm_estimate": 152.0,
+ "integrated_lufs": -14.6,
+ "tempo_bpm_estimate": 117.5,
  "warnings": [],
  "video": {
   "size": "1080x1920",
   "fps": "30/1",
-  "mbps": 4.8,
+  "mbps": 4.91,
   "black_at_s": [],
-  "frozen_at_s": [],
+  "frozen_at_s": [
+   13.7
+  ],
   "flicker_frames": [],
-  "problems": []
+  "problems": [
+   "picture frozen for over 1.2 s at [13.7] s"
+  ]
  }
 }

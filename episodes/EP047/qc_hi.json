@@ -1,14 +1,14 @@
 {
- "duration_s": 40.6,
+ "duration_s": 45.9,
  "longest_silence_s": 0,
  "pauses_over_0_25s": 0,
- "integrated_lufs": -14.1,
- "tempo_bpm_estimate": 112.3,
+ "integrated_lufs": -14.7,
+ "tempo_bpm_estimate": 107.7,
  "warnings": [],
  "video": {
   "size": "1080x1920",
   "fps": "30/1",
-  "mbps": 4.99,
+  "mbps": 4.83,
   "black_at_s": [],
   "frozen_at_s": [],
   "flicker_frames": [],
