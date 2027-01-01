@@ -1,4 +1,4 @@
-# Logistown analytics, pulled 2026-12-31 10:53 UTC
+# Logistown analytics, pulled 2027-01-01 04:46 UTC
 
 **Errors:** Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
 
@@ -6,7 +6,8 @@
 
 | Published | Title | Views | Avg % viewed | Avg view (s) | Likes | Shares | Subs |
 |---|---|---|---|---|---|---|---|
-| 2026-12-21 | This mountain is one day of eggs, from one distric | 11 | 50% | 13 | 2 | 0 | 0 |
+| 2026-12-29 | Why does every Indian railway track sit on sharp s | 17 | 30% | 11 | 0 | 0 | 0 |
+| 2026-12-21 | This mountain is one day of eggs, from one distric | 12 | 45% | 12 | 2 | 0 | 0 |
 | 2026-12-20 | Why is Lo guarding fifty sacks of rice with crocod | 522 | 58% | 35 | 11 | 0 | 0 |
 | 2026-12-19 | Two lakh litres of milk, 2,300 km to Delhi, by Sat | 854 | 74% | 43 | 10 | 0 | 0 |
 | 2026-12-18 | Two thousand tonnes of rice, one raft, and the Gan | 1 | 0% | 0 | 0 | 0 | 0 |
@@ -37,7 +38,7 @@
 | 2026-11-22 | Why shops keep stock they don't need... yet | 116 | 75% | 27 | 3 | 0 | 0 |
 | 2026-11-21 | Why does 'out for delivery' take all day? | 69 | 53% | 20 | 0 | 0 | 0 |
 | 2026-11-20 | This warehouse has no shelves... on purpose | 207 | 66% | 22 | 1 | 0 | 0 |
-| 2026-11-19 | How does ice cream survive a 2,000 km trip? | 1244 | 64% | 21 | 7 | 0 | 0 |
+| 2026-11-19 | How does ice cream survive a 2,000 km trip? | 1246 | 64% | 21 | 7 | 0 | 0 |
 | 2026-11-18 | Why is the freshest milk always at the back? | 995 | 78% | 26 | 6 | 0 | 0 |
 | 2026-11-17 | Ships stack boxes higher than a house. Why don't t | 1246 | 64% | 30 | 18 | 0 | 1 |
 | 2026-11-16 | Why delivery vans hate turning across traffic | 67 | 83% | 41 | 0 | 0 | 0 |
