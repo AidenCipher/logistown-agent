@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [male, female]
+        seed: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,15 +24,16 @@ jobs:
           pip install -q soundfile librosa faster-whisper
       - shell: bash
         run: |
-          mkdir -p tools/audition/out/r2_${{ matrix.engine }}
-          if [ ${{ matrix.engine }} = male ]; then D="A 28 year old Indian man, natural low-medium male voice, popular Hindi YouTube storyteller, warm, witty, conversational, close microphone"; H=95-185;
-          else D="A 27 year old Indian woman, natural medium female voice, popular Hindi YouTube storyteller, warm, witty, conversational, close microphone"; H=170-260; fi
-          python -u tools/voice_hi.py tools/audition/ep046.json tools/audition/out/r2_${{ matrix.engine }} --design "$D" --hz $H | tee /tmp/log.txt
-          cp /tmp/log.txt tools/audition/out/r2_${{ matrix.engine }}/log.txt
+          case ${{ matrix.seed }} in
+            1|2) D="A 30 year old Indian man with a clear, resonant, medium-low voice, speaking Hindi like a popular YouTube storyteller, warm, engaged, conversational" ;;
+            3|4) D="Young adult Indian male, clear chest voice, energetic Hindi YouTuber, friendly, witty, natural pace" ;;
+            *) D="Young adult Indian woman, clear bright voice, energetic Hindi YouTuber, friendly, witty, natural pace" ;;
+          esac
+          python -u tools/cast_hi.py ${{ matrix.seed }} tools/audition/out/cast "$D"
       - if: always()
         run: |
           mkdir -p /tmp/o && cp -r tools/audition/out/* /tmp/o/
           git config user.name logistown-agent; git config user.email logistown-agent@users.noreply.github.com
           for i in 1 2 3 4 5; do
             git fetch -q origin voice-audition 2>/dev/null && git checkout -qf -B voice-audition origin/voice-audition || git checkout -qf -B voice-audition
-            mkdir -p audition_out && cp -r /tmp/o/* audition_out/ && git add -f audition_out && git commit -qm "audition ${{ matrix.engine }}" && git push -q origin voice-audition && break; sleep $((RANDOM % 15 + 5)); done
+            mkdir -p audition_out && cp -r /tmp/o/* audition_out/ && git add -f audition_out && git commit -qm "cast ${{ matrix.seed }}" && git push -q origin voice-audition && break; sleep $((RANDOM % 15 + 5)); done
