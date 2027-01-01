@@ -35,7 +35,7 @@ CUE('02', [[0, 'whoosh', .5], [.9, 'click', .8], [2.5, 'pop', .6]]);
 SCENE3('03', 4.8, root => { resetSun(); studio3(root, {y: -.14}); trackArc3(root, RM, -.9, .9, {cols: ['#6f7a84', '#6f7a84'], sleeper: '#3d5368'}); const ws = wheelset3({k: .05, paint: true, cols: [M_IN, M_OUT]}); root.add(ws);
   const trail = [-1, 1].map((sd, i) => { const n = 40, a = []; for (let k = 0; k < n; k++) a.push(put(arcBand(RM + sd * HGAUGE - .075, RM + sd * HGAUGE + .075, -.55 + k * 1.1 / n, -.55 + (k + 1.05) * 1.1 / n, .03, i ? M_OUT : M_IN, {glow: i ? M_OUT : M_IN, gi: .9, shadow: false, n: 3}), 0, RAIL_H + .035, 0, root)); return a; }); return {ws, trail}; }, (t, r) => {
   const p = ease(seg(t, .3, 3.0)), a = lerp(-.55, .55, p); rollSet(r.ws, a, RM, a * RM); r.trail.forEach(tr => tr.forEach((m, k) => m.visible = k / 40 < p));
-  camMove(seg(t, 0, 3.4), [[-9.5, 4.6, RM + .2], [-1.2, 0, RM - .3]], [[-6.4, 11.0, RM - .9], [.6, 0, RM - .9]], 42, 44);
+  if (t < 3.4) camMove(seg(t, 0, 3.4), [[-9.5, 4.6, RM + .2], [-1.2, 0, RM - .3]], [[-6.4, 11.0, RM - .9], [.6, 0, RM - .9]], 42, 44); else { const g = seg(t, 3.4, 4.8); cam([lerp(-6.4, -4.2, g), lerp(11.0, 12.0, g), RM - .9 - g * .5], [lerp(.6, .9, g), 0, RM - .9], 44); }
   const q = ease(seg(t, 3.0, 3.8)); withAlpha(seg(t, 2.8, 3.05), () => { ctx.fillStyle = 'rgba(11,17,24,.88)'; rr(90, 950, 900, 262, 34); ctx.fill();
     [[M_OUT, T('OUTER', 'BAHAR'), 1, 1020], [M_IN, T('INNER', 'ANDAR'), .8, 1135]].forEach(([c, l, f, y]) => { ctx.fillStyle = c; rr(330, y - 26, 610 * f * q + 20, 52, 26); ctx.fill(); ctx.font = '900 46px "Poppins"'; ctx.textAlign = 'left'; ctx.fillText(l, 125, y + 17); }); });
 });
@@ -59,7 +59,7 @@ SCENE3('05', 3.8, root => { resetSun(); studio3(root); const ws = wheelset3({k: 
   const H3 = WR / .25, h = 1.0, y0 = -WW / 2, r0 = WR + .25 * WW / 2; const g = new THREE.LatheGeometry([new THREE.Vector2(r0 + .004, y0), new THREE.Vector2(r0 - .25 * h * 1.0 + .004, y0 + h), new THREE.Vector2(.001, y0 + h)], 72);
   const cone = mesh(g, '#ffd21f', {opacity: .42, glow: '#ffd21f', gi: .5, shadow: false}); cone.rotation.x = Math.PI / 2; cone.position.z = HGAUGE; cone.material = cone.material.clone(); cone.material.depthWrite = false; ws.add(cone); return {ws, cone}; }, (t, r) => {
   r.ws.userData.spin.rotation.z = -t * .7; const s = ease(seg(t, 1.7, 2.5)); r.cone.scale.set(1, Math.max(.001, s), 1); r.cone.position.z = HGAUGE - (1 - s) * WW / 2; r.cone.visible = s > 0;
-  camMove(seg(t, 0, 2.6), [[2.1, 1.35, 1.35], [0, .74, .74]], [[3.1, 1.15, 1.75], [0, .68, 1.12]], 36, 38);
+  camMove(seg(t, 0, 3.8), [[2.1, 1.35, 1.35], [0, .74, .74]], [[3.1, 1.15, 1.75], [0, .68, 1.12]], 36, 38);
   tag3(T('THICK SIDE', 'MOTA HISSA'), [0, RAIL_H + 2 * WR + .02, HGAUGE - .07], 210, -200, M_OUT, seg(t, .5, .75) * (1 - seg(t, 1.5, 1.7)), 46);
   tag3(T('THIN SIDE', 'PATLA HISSA'), [0, RAIL_H + 2 * WR - .02, HGAUGE + .075], -230, -330, M_OUT, seg(t, .9, 1.15) * (1 - seg(t, 1.5, 1.7)), 46);
   banner(T("IT'S A CONE", 'YE EK CONE HAI'), 380, '#ffd21f', seg(t, 2.1, 2.4), 96);
