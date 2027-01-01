@@ -1,0 +1,11 @@
+[
+ {"hi": "एक मिनट... ट्रेन में तो स्टीयरिंग होता ही नहीं! फिर ये मुड़ती कैसे है?", "cap": "Ek minute... train mein toh steering hota hi nahi! Phir ye mudti kaise hai?", "act": "suddenly realising something strange, curious and amused"},
+ {"hi": "देखो, दोनों पहिये एक ही रॉड पर फिक्स हैं। एक घूमा, तो दूसरा भी घूमेगा।", "cap": "Dekho, dono pahiye ek hi rod par fix hain. Ek ghooma, toh doosra bhi ghoomega.", "act": "friendly, explaining to a friend, relaxed"},
+ {"hi": "अब असली पंगा होता है मोड़ पर! बाहर वाली पटरी लंबी है, तो बाहर वाले पहिये को ज़्यादा दौड़ना पड़ेगा।", "cap": "Ab asli panga hota hai mod par! Bahar wali patri lambi hai, toh bahar wale pahiye ko zyada daudna padega.", "act": "building tension, playful, a little faster"},
+ {"hi": "और अगर पहिये एकदम सपाट होते ना, तो ट्रेन सीधा पटरी से जा भिड़ती!", "cap": "Aur agar pahiye ekdum sapaat hote na, toh train seedha patri se jaa bhidti!", "act": "dramatic warning, wide-eyed"},
+ {"hi": "लेकिन ज़रा पहिये को ध्यान से देखो... अरे! ये तो कोन है!", "cap": "Lekin zara pahiye ko dhyaan se dekho... arre! Ye toh cone hai!", "act": "starts quietly like sharing a secret, then bursts out delighted"},
+ {"hi": "मोड़ आते ही एक्सल बाहर सरकता है। अब बाहर वाला पहिया चलेगा मोटे हिस्से पर, और अंदर वाला पतले हिस्से पर।", "cap": "Mod aate hi axle bahar sarakta hai. Ab bahar wala pahiya chalega mote hisse par, aur andar wala patle hisse par.", "act": "clear and engaged, enjoying the explanation"},
+ {"hi": "मोटा हिस्सा हर चक्कर में ज़्यादा दूर जाता है, और बस... ट्रेन खुद ही मुड़ गई!", "cap": "Mota hissa har chakkar mein zyada door jaata hai, aur bas... train khud hi mud gayi!", "act": "satisfied, like finishing a magic trick"},
+ {"hi": "और ये किनारा? सबको लगता है ट्रेन इसी से मुड़ती है। नहीं भाई, ये तो बस बैकअप है!", "cap": "Aur ye kinara? Sabko lagta hai train isi se mudti hai. Nahi bhai, ye toh bas backup hai!", "act": "teasing, laughing a little"},
+ {"hi": "तो अगली बार ट्रेन में बैठो, तो याद रखना, स्टीयरिंग पहियों में ही छुपा है!", "cap": "Toh agli baar train mein baitho, toh yaad rakhna, steering pahiyon mein hi chhupa hai!", "act": "warm, smiling, confident"}
+]

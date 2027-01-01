@@ -1,0 +1,33 @@
+name: Voice audition (Hindi)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [vox_male, vox_female, chatterbox, parler]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          case ${{ matrix.engine }} in
+            vox_*) pip install -q voxcpm ;;
+            chatterbox) pip install -q chatterbox-tts "setuptools<81" ;;
+            parler) pip install -q git+https://github.com/huggingface/parler-tts.git ;;
+          esac
+          pip install -q soundfile librosa faster-whisper
+      - run: python -u tools/audition/run.py ${{ matrix.engine }}
+      - run: |
+          mkdir -p /tmp/o && cp -r tools/audition/out/* /tmp/o/
+          git config user.name logistown-agent; git config user.email logistown-agent@users.noreply.github.com
+          for i in 1 2 3 4 5; do
+            git fetch -q origin voice-audition 2>/dev/null && git checkout -qf -B voice-audition origin/voice-audition || git checkout -qf -B voice-audition
+            mkdir -p audition_out && cp /tmp/o/* audition_out/ && git add -f audition_out && git commit -qm "audition ${{ matrix.engine }}" && git push -q origin voice-audition && break; sleep $((RANDOM % 15 + 5)); done
