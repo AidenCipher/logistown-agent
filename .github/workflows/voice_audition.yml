@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [vox_male, vox_female, chatterbox]
+        engine: [male, female]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,13 +20,13 @@ jobs:
           printf 'torch==2.6.0\ntorchaudio==2.6.0\n' > /tmp/c.txt
           export PIP_CONSTRAINT=/tmp/c.txt PIP_EXTRA_INDEX_URL=https://download.pytorch.org/whl/cpu
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          case ${{ matrix.engine }} in
-            vox_*) pip install -q voxcpm ;;
-            chatterbox) pip install -q chatterbox-tts "setuptools<81" ;;
-            parler) pip install -q git+https://github.com/huggingface/parler-tts.git ;;
-          esac
+          pip install -q voxcpm
           pip install -q soundfile librosa faster-whisper
-      - run: python -u tools/audition/run.py ${{ matrix.engine }}
+      - run: |
+          if [ ${{ matrix.engine }} = male ]; then D="A 28 year old Indian man, natural low-medium male voice, popular Hindi YouTube storyteller, warm, witty, conversational, close microphone"; H=95-185;
+          else D="A 27 year old Indian woman, natural medium female voice, popular Hindi YouTube storyteller, warm, witty, conversational, close microphone"; H=170-260; fi
+          python -u tools/voice_hi.py tools/audition/ep046.json tools/audition/out/r2_${{ matrix.engine }} --design "$D" --hz $H | tee /tmp/log.txt
+          cp /tmp/log.txt tools/audition/out/r2_${{ matrix.engine }}/log.txt
       - if: always()
         run: |
           mkdir -p /tmp/o && cp -r tools/audition/out/* /tmp/o/
