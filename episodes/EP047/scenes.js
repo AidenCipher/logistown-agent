@@ -5,13 +5,17 @@
 // Colour code all through: BLUE = air, ORANGE = spring, YELLOW = lever/answer, RED = failure / brake lining biting.
 // Simplified drawing (labelled): the chamber, lever and drum are placed side by side so all three read in one frame.
 const RIG = {drum: [0, 0, 0], ch: [-.55, 1.15, .24]};     // drum centre; chamber axis (rod tip meets the lever top at p = 0)
+// floating dust specks in the studio light (keeps the dark studio from compressing to mush, and reads as air)
+function dust3(root, n = 1200) { const im = new THREE.InstancedMesh(new THREE.SphereGeometry(.0055, 6, 4), mat('#a9c4dc', {glow: '#a9c4dc', gi: .5, shadow: false}), n); im.frustumCulled = false; root.add(im); im.userData.n = n; return im; }
+function driveDust(im, t) { const m = new THREE.Matrix4(); for (let k = 0; k < im.userData.n; k++) { const x = -4.5 + rand(k) * 7.5, z = -2.5 + rand(k + 1) * 6.5, y = ((rand(k + 2) * 4.2 + t * (.05 + rand(k + 3) * .12)) % 4.2) - .2;
+  const s = .5 + rand(k + 4) * 1.3; m.makeScale(s, s, s); m.setPosition(x + Math.sin(t * .7 + k) * .08, y, z + Math.cos(t * .6 + k * 1.3) * .08); im.setMatrixAt(k, m); } im.instanceMatrix.needsUpdate = true; }
 function rig3(root, o = {}) { const g = group3(root, 0, .95, 0); const d = drum3(); g.add(d);
   const c = springBrake3({xray: true, glow: true, ...o}); c.position.set(...RIG.ch); g.add(c);
   // air hose from the chamber's port, up and out of frame; valve on it
   const pts = [v3(-1.0, 1.55, .24), v3(-1.02, 2.0, .3), v3(-1.35, 2.5, .35), v3(-2.2, 2.9, .3), v3(-3.6, 3.1, .2)];
   const hose = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 64, .06, 10, false), M_IN, {glow: M_IN, gi: .25, rough: .6}); hose.material = hose.material.clone(); g.add(hose);
   const valve = group3(g, -1.35, 2.5, .35); put(box3(.26, .2, .2, '#c9d2da', {metal: .5, rough: .35}), 0, 0, 0, valve); put(cyl3(.05, .05, .14, '#3b434b'), 0, .16, 0, valve);
-  return {g, d, c, hose, valve, puffs: puffs3(g, 14)}; }
+  return {g, d, c, hose, valve, puffs: puffs3(g, 14), dust: dust3(root)}; }
 function puffs3(parent, n = 10, col = '#e8f2f8') { const a = []; for (let k = 0; k < n; k++) { const b = put(ball3(.3, col, {shadow: false, opacity: .45, seg: 14}), 0, -99, 0, parent); b.material = b.material.clone(); b.material.depthWrite = false; a.push(b); } return a; }
 function valveWorld(r) { r.valve.updateWorldMatrix(true, false); const p = v3(0, -.12, .05).applyMatrix4(r.valve.matrixWorld); return [p.x, p.y, p.z]; }
 function chamberWorld(r, x = -.6) { r.c.updateWorldMatrix(true, false); const p = v3(x, 0, 0).applyMatrix4(r.c.matrixWorld); return [p.x, p.y, p.z]; }
@@ -22,6 +26,9 @@ function spinStart(t, w, t0, ramp = .6) { const u = Math.max(0, t - t0); return 
 // ---- outdoors: an evening truck stop, truck faces +x ----
 function lot(root) { sky3('#7fa6cf', '#f1d2a8'); SUN.position.set(-30, 9, 24); SUN.target.position.set(0, 0, 0); SUN.target.updateMatrixWorld(); SUN.intensity = 2.0; SUN.color.set(0xffd2a0);
   const gnd = ground3(root, '#5b5f62'); gnd.position.y = 0;
+  { const N = 16000, im = new THREE.InstancedMesh(STONE_LITE, mat('#8c9094', {rough: 1}), N), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color();
+    for (let k = 0; k < N; k++) { const sc = .07 + rand(k + 5) * .14; e.set(rand(k) * 6, rand(k + 1) * 6, 0); q.setFromEuler(e); m.compose(v3(-22 + rand(k * 3 + 1) * 44, .005, -7 + rand(k * 3 + 2) * 14), q, v3(sc, sc * .4, sc)); im.setMatrixAt(k, m); im.setColorAt(k, c.setHSL(.08, .04, .28 + rand(k + 9) * .35)); }
+    im.receiveShadow = true; root.add(im); }
   for (let k = -6; k < 7; k++) put(box3(.15, .012, 5.5, '#e9e4d6', {shadow: false, rough: .8}), k * 4.2 + 2, .006, -4.5, root);
   put(box3(60, .012, .15, '#e9ca4e', {shadow: false}), 0, .006, 2.2, root);
   for (let k = 0; k < 14; k++) { const x = -40 + k * 6.5 + rand(k) * 3, z = -22 - rand(k + 4) * 10; tree3(root, x, z, 1.5 + rand(k + 2) * 1.2, k % 2 ? '#4d6b3a' : '#5a7a44'); }
@@ -44,7 +51,7 @@ SCENE3('01', 3.0, root => { const tr = lot(root); return {tr, puffs: puffs3(root
 CUE('01', [[0, 'engine', .7], [.4, 'thud', .3], [1.25, 'thud', .6], [1.3, 'hiss', 1.0], [1.9, 'hiss', .5]]);
 
 // 02 studio x-ray: the chamber's shell fades to glass; the spring and the blue air inside; slow orbit
-SCENE3('02', 4.2, root => { studio3(root); const r = rig3(root); shellOpacity(r.c, 1); return r; }, (t, r) => {
+SCENE3('02', 4.2, root => { studio3(root); const r = rig3(root); shellOpacity(r.c, 1); return r; }, (t, r) => { driveDust(r.dust, t);
   const x = seg(t, .9, 1.7); shellOpacity(r.c, lerp(1, .2, x)); r.c.userData.spring.visible = r.c.userData.piston.visible = x > .05; r.c.userData.air.visible = x > .05; setBrake(r.c, 0);
   setDrum(r.d, 0, -t * 2.2);
   const a = lerp(-.62, -.38, seg(t, 0, 4.2)); camOrbit([-.55, 1.5, .2], lerp(6.4, 5.6, easeOut(seg(t, 0, 4.2))), a, .6, 40);
@@ -54,7 +61,7 @@ SCENE3('02', 4.2, root => { studio3(root); const r = rig3(root); shellOpacity(r.
 CUE('02', [[0, 'whoosh', .5], [.35, 'pop', .6], [.9, 'whoosh', .5], [2.0, 'pop', .6]]);
 
 // 03 the problem: push along the air hose, it throbs; "what if it bursts?"
-SCENE3('03', 3.4, root => { studio3(root); return rig3(root); }, (t, r) => { setBrake(r.c, 0); setDrum(r.d, 0, -t * 2.2);
+SCENE3('03', 3.4, root => { studio3(root); return rig3(root); }, (t, r) => { driveDust(r.dust, t); setBrake(r.c, 0); setDrum(r.d, 0, -t * 2.2);
   const pulse = .25 + .6 * Math.max(0, Math.sin(t * 7)); r.hose.material.emissiveIntensity = pulse;
   camMove(seg(t, 0, 3.4), [[-3.2, 3.7, 3.4], [-2.0, 3.55, .3]], [[-.8, 2.6, 3.6], [-.9, 2.55, .3]], 40, 42);
   tag3(T('AIR HOSE', 'HAWA KA PIPE'), [-2.2, .95 + 2.9, .3], 80, -330, M_IN, seg(t, .3, .55), 50);
@@ -63,7 +70,7 @@ SCENE3('03', 3.4, root => { studio3(root); return rig3(root); }, (t, r) => { set
 CUE('03', [[0, 'whoosh', .5], [.3, 'pop', .6], [1.5, 'thud', .5]]);
 
 // 04 FAIL: air-only brakes. Air behind the piston pushes the brake on; the hose snaps, the air rushes out, the drum spins free
-SCENE3('04', 4.0, root => { studio3(root, {bottom: '#5b3434', floor: '#3a2a2a'}); const r = rig3(root); r.c.userData.spring.visible = false; return {...r, sp: sparks3(r.g, 40, '#ffe7c2')}; }, (t, r) => {
+SCENE3('04', 4.0, root => { studio3(root, {bottom: '#5b3434', floor: '#3a2a2a'}); const r = rig3(root); r.c.userData.spring.visible = false; return {...r, sp: sparks3(r.g, 40, '#ffe7c2')}; }, (t, r) => { driveDust(r.dust, t);
   const snap = 1.25, gone = ease(seg(t, snap, snap + .45)), u = r.c.userData, p = 1 - gone;
   const xp = lerp(SB.x0, SB.x1, p); u.piston.position.x = xp; u.rod.position.x = xp + SB.rod / 2; u.clevis.position.x = xp + SB.rod; u.p = p;
   const al = Math.max(.002, xp - SB.rear - .06) * (1 - gone); u.air.scale.set(1, al, 1); u.air.position.x = SB.rear + .03 + al / 2; u.air.visible = al > .01;
@@ -78,7 +85,7 @@ SCENE3('04', 4.0, root => { studio3(root, {bottom: '#5b3434', floor: '#3a2a2a'})
 CUE('04', [[0, 'whoosh', .5], [.1, 'pop', .5], [1.25, 'crack', 1.0], [1.27, 'hiss', 1.0], [1.9, 'hiss', .6], [2.1, 'thud', .8]]);
 
 // 05 the reveal: no air at all, and the spring shoves the rod, the lever turns, the shoes bite, the drum stops
-SCENE3('05', 3.8, root => { studio3(root); const r = rig3(root); return r; }, (t, r) => {
+SCENE3('05', 3.8, root => { studio3(root); const r = rig3(root); return r; }, (t, r) => { driveDust(r.dust, t);
   const p = back(seg(t, .55, .85)); setBrake(r.c, Math.min(1, p), 0); setDrum(r.d, Math.min(1, p), -spinStop(t, 5, .6, .35));
   r.c.userData.spring.material.emissiveIntensity = .35 + .9 * seg(t, .5, .8);
   camMove(seg(t, 0, 3.8), [[-3.6, 2.7, 4.7], [-1.0, 1.95, .24]], [[-2.4, 2.1, 5.7], [-.5, 1.45, .2]], 38, 40, t > .85 && t < 1.1 ? .02 : 0, t);
@@ -89,7 +96,7 @@ SCENE3('05', 3.8, root => { studio3(root); const r = rig3(root); return r; }, (t
 CUE('05', [[0, 'whoosh', .5], [.2, 'pop', .5], [.62, 'thud', 1.0], [.66, 'crack', .5], [1.6, 'chime', .8]]);
 
 // 06 driving: air flows in down the hose, squeezes the spring back, the shoes let go, the drum spins up; slow orbit
-SCENE3('06', 4.0, root => { studio3(root); return rig3(root); }, (t, r) => {
+SCENE3('06', 4.0, root => { studio3(root); return rig3(root); }, (t, r) => { driveDust(r.dust, t);
   const f = ease(seg(t, .5, 1.9)); setBrake(r.c, 1 - f, f); setDrum(r.d, 1 - f, -spinStart(t, 5, 1.6, .8));
   r.hose.material.emissiveIntensity = .2 + .9 * seg(t, .2, .5) * (1 - seg(t, 2.2, 3.0)) * (.6 + .4 * Math.sin(t * 14));
   const a = lerp(-.55, -.25, seg(t, 0, 4.0)); camOrbit([-.55, 1.5, .2], 5.8, a, .55, 40);
@@ -99,7 +106,7 @@ SCENE3('06', 4.0, root => { studio3(root); return rig3(root); }, (t, r) => {
 CUE('06', [[0, 'whoosh', .4], [.5, 'hiss', .35], [1.6, 'click', .7], [2.4, 'pop', .6]]);
 
 // 07 parking: the valve opens, air rushes out, the spring stretches, the lever turns, the drum stops dead
-SCENE3('07', 4.6, root => { studio3(root); return rig3(root); }, (t, r) => {
+SCENE3('07', 4.6, root => { studio3(root); return rig3(root); }, (t, r) => { driveDust(r.dust, t);
   const open = 1.0, f = ease(seg(t, open, open + .8)); setBrake(r.c, f, 1 - f); setDrum(r.d, f, -spinStop(t, 5, open + .2, .6));
   const vw = valveWorld(r).map((v, i) => v - [0, .95, 0][i]); r.puffs.forEach((q, k) => { const w = ((t * 2.0 + k / 10) % 1), on = t > open && t < open + 1.9; q.position.set(vw[0] + (rand(k) - .5) * w * .8, vw[1] - .1 - w * .7, vw[2] + .1 + w * 1.5); q.scale.setScalar(on ? (.12 + w * .55) * (1 - seg(t, open + 1.3, open + 1.9)) : .0001); });
   r.hose.material.emissiveIntensity = .25 * (1 - f);
@@ -110,7 +117,7 @@ SCENE3('07', 4.6, root => { studio3(root); return rig3(root); }, (t, r) => {
 CUE('07', [[0, 'whoosh', .4], [.3, 'click', .8], [1.0, 'hiss', 1.0], [1.55, 'hiss', .6], [1.8, 'thud', .9]]);
 
 // 08 close on the clamped drum, linings glowing red, last wisps of air; "not letting go" -> "it's grabbing"
-SCENE3('08', 3.6, root => { studio3(root); return rig3(root); }, (t, r) => { setBrake(r.c, 1, 0); setDrum(r.d, 1, -1.3);
+SCENE3('08', 3.6, root => { studio3(root); return rig3(root); }, (t, r) => { driveDust(r.dust, t); setBrake(r.c, 1, 0); setDrum(r.d, 1, -1.3);
   const vw = valveWorld(r).map((v, i) => v - [0, .95, 0][i]); r.puffs.forEach((q, k) => { const w = ((t * 1.4 + k / 10) % 1); q.position.set(vw[0] + (rand(k) - .5) * w, vw[1] - .1 - w * .5, vw[2] + .1 + w * 1.2); q.scale.setScalar((.1 + w * .45) * (1 - seg(t, .0, 1.8))); });
   const a = lerp(.45, -.15, seg(t, 0, 3.6)); camOrbit([-.2, 1.1, .2], lerp(3.6, 3.0, seg(t, 0, 3.6)), a, .5, 38);
   banner(T('NOT LETTING GO', 'CHHOOTNA NAHI'), 330, '#ff6a5c', seg(t, .2, .45) * (1 - seg(t, 1.6, 1.8)), 60);
