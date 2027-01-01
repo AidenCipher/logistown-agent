@@ -1,0 +1,15 @@
+208 cast 0 198 3.4 1.0 0.77
+398 cast 1 176 7.3 0.98 1.08
+602 cast 2 222 5.6 0.99 0.79
+682 cast 3 185 3.2 1.0 1.06
+828 cast 4 0 0 0.95 0.65
+1249 passage 1 take 1 match 0.93 hz 294 sd 2.0 len 17.6
+1441 passage 1 take 2 match 0.91 hz 307 sd 1.7 len 17.0
+1650 passage 1 take 3 match 0.94 hz 268 sd 2.7 len 18.2
+1948 passage 2 take 1 match 0.95 hz 341 sd 1.6 len 14.6
+2142 passage 2 take 2 match 0.92 hz 285 sd 3.1 len 15.4
+2299 passage 2 take 3 match 0.93 hz 392 sd 1.5 len 15.4
+2505 passage 3 take 1 match 0.95 hz 0 sd 0 len 15.7
+2723 passage 3 take 2 match 0.96 hz 331 sd 2.0 len 14.9
+2909 passage 3 take 3 match 0.97 hz 343 sd 1.5 len 16.3
+2909 [5.43, 5.89, 6.01, 3.82, 4.25, 6.46, 4.58, 5.22, 3.93]
