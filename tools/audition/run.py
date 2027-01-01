@@ -12,7 +12,7 @@ if E in DESIGN:
     sf.write(ref, m.generate(text=f"({DESIGN[E]}){L[0]['hi']} {L[7]['hi']}", cfg_value=2.0, inference_timesteps=10), sr)
     for l in L: parts.append(np.asarray(m.generate(text=f"({l['act']}){l['hi']}", reference_wav_path=str(ref), cfg_value=2.0, inference_timesteps=10)).squeeze())
 elif E == "chatterbox":
-    import torch; from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+    import torch; _l = torch.load; torch.load = lambda *a, **k: _l(*a, **{**k, 'map_location': 'cpu'}); from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     m = ChatterboxMultilingualTTS.from_pretrained(device=torch.device("cpu")); sr = m.sr
     for l in L: parts.append(m.generate(l["hi"], language_id="hi", exaggeration=.8, cfg_weight=.35).squeeze().numpy())
 elif E == "parler":

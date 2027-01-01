@@ -17,7 +17,9 @@ jobs:
         with: {python-version: "3.11"}
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          printf 'torch==2.6.0\ntorchaudio==2.6.0\n' > /tmp/c.txt
+          export PIP_CONSTRAINT=/tmp/c.txt PIP_EXTRA_INDEX_URL=https://download.pytorch.org/whl/cpu
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           case ${{ matrix.engine }} in
             vox_*) pip install -q voxcpm ;;
             chatterbox) pip install -q chatterbox-tts "setuptools<81" ;;
