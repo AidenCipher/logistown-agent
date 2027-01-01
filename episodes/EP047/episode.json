@@ -1,0 +1,86 @@
+{
+ "id": "EP047",
+ "title": "Why do big trucks hiss when they park?",
+ "description": "Big trucks have air brakes, and behind the rear wheels sits a spring brake chamber: a can with a very strong spring inside. The spring always tries to put the brakes on, and while the truck is driving, air pressure squeezes it back so the brakes stay off. When the driver sets the parking brake, a valve lets that air out, so the hiss you hear is the spring clamping the brakes on; the same spring also applies the brakes if air pressure is lost. The drawing is simplified: real chambers, levers and drums are laid out differently.\n\nSources: Ontario Ministry of Transportation, 'Official Air Brake Handbook: Spring parking and emergency brake subsystem'; Government of Newfoundland and Labrador, 'Air Brake Manual: Parking brakes (spring brakes)'; Jalopnik, 'How do semi truck air brakes work?'; SlashGear, 'Why do trucks use air brakes and how do they work?'.",
+ "tags": [
+  "truck air brakes",
+  "why trucks hiss",
+  "spring brakes",
+  "parking brake",
+  "how it works",
+  "3d animation",
+  "trucks",
+  "engineering",
+  "semi truck",
+  "explained"
+ ],
+ "publish_at": "2027-01-03T22:30:00+05:30",
+ "instagram_caption": "Truck park hote hi PHUSSS kyun karta hai? 🚚💨 Wo awaaz brake chhootne ki nahi, brake lagne ki hai 👀\n\nDrawing simple rakhi hai, asli chamber aur drum thode alag dikhte hain.\n\nUs dost ko bhejo jo har truck ki awaaz pe mudke dekhta hai 😄\nAgla kya kholen: truck ke gears ya tyre?\n\nAnimation aur awaaz AI se bani hai.\n\n#truck #airbrakes #engineering #howitworks #3danimation",
+ "format": "3d",
+ "look": "real",
+ "lines": [
+  {
+   "shot": "01",
+   "scene": "01",
+   "text": "Why do big trucks hiss when they park?",
+   "voice_hi": "बड़े ट्रक पार्क होते ही फुस्स की आवाज़ क्यों करते हैं?",
+   "cap_hi": "Bade truck park hote hi phusss ki awaaz kyun karte hain?"
+  },
+  {
+   "shot": "02",
+   "scene": "02",
+   "text": "Behind the rear wheels is a can of air with a big spring inside.",
+   "voice_hi": "पीछे के पहियों के पास हवा से भरा एक डिब्बा है, जिसके अंदर एक बड़ी स्प्रिंग है।",
+   "cap_hi": "Peeche ke pahiyon ke paas hawa se bhara ek dibba hai, jiske andar ek badi spring hai."
+  },
+  {
+   "shot": "03",
+   "scene": "03",
+   "text": "But the brakes must work even if a hose bursts.",
+   "voice_hi": "लेकिन हवा का पाइप फट जाए, तब भी ब्रेक काम करने चाहिए।",
+   "cap_hi": "Lekin hawa ka pipe phat jaaye, tab bhi brake kaam karne chahiye."
+  },
+  {
+   "shot": "04",
+   "scene": "04",
+   "text": "If only air pushed the brakes on, a burst hose would mean no brakes at all.",
+   "voice_hi": "अगर ब्रेक सिर्फ़ हवा से लगते, तो पाइप फटते ही ब्रेक ही नहीं बचते।",
+   "cap_hi": "Agar brake sirf hawa se lagte, toh pipe phat-te hi brake hi nahi bachte."
+  },
+  {
+   "shot": "05",
+   "scene": "05",
+   "text": "So there's a backup that works backwards: a spring that always pushes the brakes on.",
+   "voice_hi": "इसलिए एक उल्टा बैकअप है: एक स्प्रिंग, जो हमेशा ब्रेक लगाने के लिए दबाती रहती है।",
+   "cap_hi": "Isliye ek ulta backup hai: ek spring, jo hamesha brake lagane ke liye dabaati rehti hai."
+  },
+  {
+   "shot": "06",
+   "scene": "06",
+   "text": "While you drive, air squeezes the spring back, so the brakes stay off.",
+   "voice_hi": "चलते वक़्त हवा उस स्प्रिंग को पीछे दबाए रखती है, इसलिए ब्रेक खुले रहते हैं।",
+   "cap_hi": "Chalte waqt hawa us spring ko peeche dabaaye rakhti hai, isliye brake khule rehte hain."
+  },
+  {
+   "shot": "07",
+   "scene": "07",
+   "text": "When the driver parks, a valve lets the air out, and the spring clamps on.",
+   "voice_hi": "पार्क करते समय ड्राइवर एक वाल्व से हवा निकाल देता है, और स्प्रिंग ब्रेक जकड़ लेती है।",
+   "cap_hi": "Park karte samay driver ek valve se hawa nikaal deta hai, aur spring brake jakad leti hai."
+  },
+  {
+   "shot": "08",
+   "scene": "08",
+   "text": "That means the hiss isn't the brakes letting go, it's them grabbing.",
+   "voice_hi": "यानी ये आवाज़ ब्रेक छूटने की नहीं, ब्रेक पकड़ने की है।",
+   "cap_hi": "Yaani ye awaaz brake chhootne ki nahi, brake pakadne ki hai."
+  },
+  {
+   "shot": "09",
+   "scene": "09",
+   "text": "So the parking hiss means the truck just locked itself.",
+   "voice_hi": "तो पार्किंग वाली फुस्स का मतलब है, ट्रक ने खुद को लॉक कर लिया।",
+   "cap_hi": "Toh parking wali phusss ka matlab hai, truck ne khud ko lock kar liya."
+  }
+ ]
+}

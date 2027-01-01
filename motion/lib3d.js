@@ -1470,6 +1470,52 @@ function tag3(text, w, dx, dy, col, a = 1, size = 50) { if (a <= 0) return; cons
     ctx.fillStyle = '#0b1118'; ctx.textAlign = 'center'; ctx.fillText(text, cx, ly + size * .36); }); }
 function banner(text, y, col, a = 1, size = 66) { if (a <= 0) return; at(540, y, back(a), () => { ctx.font = `900 ${size}px "Poppins"`; const wd = ctx.measureText(text).width + 70; ctx.fillStyle = '#0b1118'; rr(-wd / 2 - 6, -size * .82 - 6, wd + 12, size * 1.62 + 12, 30); ctx.fill(); ctx.fillStyle = col; rr(-wd / 2, -size * .82, wd, size * 1.62, 26); ctx.fill(); ctx.fillStyle = '#0b1118'; ctx.textAlign = 'center'; ctx.fillText(text, 0, size * .35); }); }
 
+// ---- air-brake parts (from EP047, 1 Jan 2027: why trucks hiss when they park) ----
+// coil spring along local +x, unit length at scale.x = 1: coil3(radius, turns, wire, colour)
+function coil3(r = .3, turns = 6, wire = .035, col = '#ff8a1f', o = {}) {
+  const pts = []; const n = turns * 24; for (let k = 0; k <= n; k++) { const a = k / 24 * Math.PI * 2; pts.push(v3(k / n, Math.sin(a) * r, Math.cos(a) * r)); }
+  return mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n * 2, wire, 8, false), col, o); }
+// spring brake chamber ("double can"), axis along local +x. Rear can = big spring + piston + air space, front can = service
+// chamber, push rod out of the front. setBrake(c, p): p = 0 full of air (spring squeezed, rod in, brake OFF), p = 1 air out
+// (spring long, rod out, brake ON). c.userData.tip() = rod tip in local coords. Proportions simplified for the screen.
+const SB = {rear: -1.15, part: -.45, front: 0, r: .42, x0: -.8, x1: -.5, rod: 1.35};
+function springBrake3(o = {}) { const g = new THREE.Group(), shellCol = o.shell || '#59636d', op = o.xray ? .22 : undefined;
+  const shellMat = {rough: .5, metal: .35, ...(op !== undefined ? {opacity: op} : {})};
+  const can = (x0, x1, r) => { const c = cyl3(r, r, x1 - x0, shellCol, {...shellMat, seg: 40}); c.rotation.z = Math.PI / 2; c.position.x = (x0 + x1) / 2; c.material = c.material.clone(); if (op !== undefined) c.material.depthWrite = false; g.add(c); return c; };
+  const shells = [can(SB.rear, SB.part, SB.r), can(SB.part, SB.front, SB.r * .9)];
+  const band = cyl3(SB.r + .03, SB.r + .03, .07, '#3b434b', {metal: .5, rough: .4, seg: 40}); band.rotation.z = Math.PI / 2; band.position.x = SB.part; g.add(band);
+  const cap = cyl3(SB.r * .55, SB.r * .55, .06, '#3b434b', {metal: .5, rough: .4}); cap.rotation.z = Math.PI / 2; cap.position.x = SB.rear - .03; g.add(cap);
+  const spring = coil3(SB.r * .7, 6, .034, o.springCol || M_OUT, o.glow ? {glow: o.springCol || M_OUT, gi: .35} : {}); spring.position.x = SB.rear + .03; g.add(spring);
+  const piston = cyl3(SB.r - .025, SB.r - .025, .05, '#c9d2da', {metal: .5, rough: .35, seg: 40}); piston.rotation.z = Math.PI / 2; g.add(piston);
+  const air = cyl3(SB.r - .03, SB.r - .03, 1, o.airCol || M_IN, {glow: o.airCol || M_IN, gi: .9, opacity: .55, shadow: false, seg: 40}); air.rotation.z = Math.PI / 2; air.material = air.material.clone(); air.material.depthWrite = false; g.add(air);
+  const rod = cyl3(.045, .045, SB.rod, '#dfe6ec', {metal: .6, rough: .3}); rod.rotation.z = Math.PI / 2; g.add(rod);
+  const clevis = box3(.12, .12, .1, '#aab3bb', {metal: .5}); g.add(clevis);
+  g.userData = {shells, spring, piston, air, rod, clevis, p: 0, tip: () => v3(lerp(SB.x0, SB.x1, g.userData.p) + SB.rod, 0, 0)};
+  if (!o.xray) { spring.visible = piston.visible = air.visible = false; }
+  setBrake(g, o.p || 0); return g; }
+function setBrake(c, p, airFill = 1 - p) { const u = c.userData; u.p = clamp(p); const xp = lerp(SB.x0, SB.x1, u.p);
+  u.spring.scale.set(xp - SB.rear - .03, 1, 1); u.piston.position.x = xp; const al = Math.max(.002, (SB.part - xp - .03) * clamp(airFill * 1.02));
+  u.air.scale.set(1, al, 1); u.air.position.x = xp + .025 + al / 2; u.air.visible = u.spring.visible && airFill > .02;
+  u.rod.position.x = xp + SB.rod / 2; u.clevis.position.x = xp + SB.rod; }
+function shellOpacity(c, a) { c.userData.shells.forEach(m => { m.material.transparent = true; m.material.opacity = a; m.material.depthWrite = a > .95; }); }
+// drum brake facing +z: spinning drum with a back plate, two shoes with red linings, S-cam at the top, slack-adjuster lever
+// pointing up from the cam. setDrum(d, p, spin): p = 0 shoes clear, 1 shoes pressed on the drum (lever turned); spin = drum angle
+function drum3(o = {}) { const g = new THREE.Group(), R = .7;
+  const ringGeo = new THREE.LatheGeometry([new THREE.Vector2(R - .06, -.17), new THREE.Vector2(R + .04, -.17), new THREE.Vector2(R + .04, .17), new THREE.Vector2(R - .06, .17), new THREE.Vector2(R - .06, -.17)], 72);
+  const spin = group3(g); const ring = mesh(ringGeo, o.drumCol || '#8d969e', {metal: .55, rough: .45}); ring.rotation.x = Math.PI / 2; spin.add(ring);
+  for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5, b = box3(.07, .05, .05, '#ffd21f', {glow: '#ffd21f', gi: .4, shadow: false}); b.position.set(Math.cos(a) * (R - .01), Math.sin(a) * (R - .01), .19); b.rotation.z = a; spin.add(b); }
+  put(cyl3(R - .05, R - .05, .04, '#2b3239', {seg: 48, rough: .7}), 0, 0, -.15, g).rotation.x = Math.PI / 2;
+  const sector = (r0, r1, a0, a1, d, col, op = {}) => { const s = new THREE.Shape(), n = 24; for (let k = 0; k <= n; k++) { const a = lerp(a0, a1, k / n); k ? s.lineTo(Math.cos(a) * r1, Math.sin(a) * r1) : s.moveTo(Math.cos(a) * r1, Math.sin(a) * r1); }
+    for (let k = n; k >= 0; k--) { const a = lerp(a0, a1, k / n); s.lineTo(Math.cos(a) * r0, Math.sin(a) * r0); } const geo = new THREE.ExtrudeGeometry(s, {depth: d, bevelEnabled: false}); geo.translate(0, 0, -d / 2); return mesh(geo, col, op); };
+  const shoes = [-1, 1].map(sd => { const sg = group3(g); const a0 = sd > 0 ? -1.25 : Math.PI + 1.25, a1 = sd > 0 ? 1.25 : Math.PI - 1.25;
+    sg.add(sector(.46, .56, Math.min(a0, a1), Math.max(a0, a1), .2, '#b9c2ca', {metal: .4, rough: .45}));
+    const lin = sector(.56, .62, Math.min(a0, a1), Math.max(a0, a1), .18, '#7a3a2c', {rough: .9}); lin.material = lin.material.clone(); sg.add(lin); sg.userData.lin = lin; sg.userData.sd = sd; return sg; });
+  const cam = put(box3(.2, .1, .26, '#dfe6ec', {metal: .6, rough: .3}), 0, .5, 0, g);
+  const lever = group3(g, 0, .5, .24); put(box3(.09, .7, .05, o.leverCol || '#ffd21f', {metal: .3, rough: .4}), 0, .35, 0, lever); put(cyl3(.07, .07, .09, '#3b434b', {seg: 20}), 0, 0, 0, lever).rotation.x = Math.PI / 2;
+  g.userData = {spin, shoes, cam, lever, R}; return g; }
+function setDrum(d, p, spin = 0) { const u = d.userData; u.spin.rotation.z = spin; u.cam.rotation.z = -p * .5; u.lever.rotation.z = -Math.asin(clamp(p) * .3 / .65);
+  u.shoes.forEach(s => { s.position.x = s.userData.sd * .045 * clamp(p); s.userData.lin.material.emissive.set(p > .9 ? '#ff4b3a' : '#000000'); s.userData.lin.material.emissiveIntensity = p > .9 ? .8 * (p - .9) * 10 : 0; }); }
+
 function SCENE3(id, natural, setup, draw) { SETUP3[id] = setup; SCENES[id] = {natural, draw}; }
 function clearRoot3() {
   S3.remove(ROOT3); ROOT3.traverse(o => { if (o.geometry) o.geometry.dispose(); }); ROOT3 = new THREE.Group(); S3.add(ROOT3);
