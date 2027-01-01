@@ -23,64 +23,67 @@
    "shot": "01",
    "scene": "01",
    "text": "Why do big trucks hiss when they park?",
-   "voice_hi": "बड़े ट्रक पार्क होते ही फुस्स की आवाज़ क्यों करते हैं?",
-   "cap_hi": "Bade truck park hote hi phusss ki awaaz kyun karte hain?"
+   "voice_hi": "ट्रक पार्क हुआ और... फुस्स! ये आवाज़ आती क्यों है?",
+   "cap_hi": "Truck park hua aur... phusss! Ye awaaz aati kyun hai?",
+   "passage_act": "lively Hindi storyteller talking to a friend, curious, amused, natural"
   },
   {
    "shot": "02",
    "scene": "02",
    "text": "Behind the rear wheels is a can of air with a big spring inside.",
-   "voice_hi": "पीछे के पहियों के पास हवा से भरा एक डिब्बा है, जिसके अंदर एक बड़ी स्प्रिंग है।",
-   "cap_hi": "Peeche ke pahiyon ke paas hawa se bhara ek dibba hai, jiske andar ek badi spring hai."
+   "voice_hi": "पीछे वाले पहियों के पास एक डिब्बा होता है। अंदर हवा भरी है, और बैठी है एक तगड़ी सी स्प्रिंग!",
+   "cap_hi": "Peeche wale pahiyon ke paas ek dibba hota hai. Andar hawa bhari hai, aur baithi hai ek tagdi si spring!"
   },
   {
    "shot": "03",
    "scene": "03",
    "text": "But the brakes must work even if a hose bursts.",
-   "voice_hi": "लेकिन हवा का पाइप फट जाए, तब भी ब्रेक काम करने चाहिए।",
-   "cap_hi": "Lekin hawa ka pipe phat jaaye, tab bhi brake kaam karne chahiye."
+   "voice_hi": "अब सोचो, चलते चलते हवा का पाइप ही फट जाए तो? ब्रेक तो फिर भी लगने चाहिए ना!",
+   "cap_hi": "Ab socho, chalte chalte hawa ka pipe hi phat jaaye toh? Brake toh phir bhi lagne chahiye na!"
   },
   {
    "shot": "04",
    "scene": "04",
    "text": "If only air pushed the brakes on, a burst hose would mean no brakes at all.",
-   "voice_hi": "अगर ब्रेक सिर्फ़ हवा से लगते, तो पाइप फटते ही ब्रेक ही नहीं बचते।",
-   "cap_hi": "Agar brake sirf hawa se lagte, toh pipe phat-te hi brake hi nahi bachte."
+   "voice_hi": "अगर ब्रेक सिर्फ़ हवा के भरोसे होते, तो पाइप फटा... और ब्रेक गायब!",
+   "cap_hi": "Agar brake sirf hawa ke bharose hote, toh pipe phata... aur brake gaayab!",
+   "passage_act": "playful and dramatic, like revealing a clever trick, natural"
   },
   {
    "shot": "05",
    "scene": "05",
    "text": "So there's a backup that works backwards: a spring that always pushes the brakes on.",
-   "voice_hi": "इसलिए एक उल्टा बैकअप है: एक स्प्रिंग, जो हमेशा ब्रेक लगाने के लिए दबाती रहती है।",
-   "cap_hi": "Isliye ek ulta backup hai: ek spring, jo hamesha brake lagane ke liye dabaati rehti hai."
+   "voice_hi": "इसलिए इंजीनियरों ने खेल ही उल्टा कर दिया! ये स्प्रिंग हर वक़्त ब्रेक लगाने पर तुली रहती है।",
+   "cap_hi": "Isliye engineeron ne khel hi ulta kar diya! Ye spring har waqt brake lagaane par tuli rehti hai."
   },
   {
    "shot": "06",
    "scene": "06",
    "text": "While you drive, air squeezes the spring back, so the brakes stay off.",
-   "voice_hi": "चलते वक़्त हवा उस स्प्रिंग को पीछे दबाए रखती है, इसलिए ब्रेक खुले रहते हैं।",
-   "cap_hi": "Chalte waqt hawa us spring ko peeche dabaaye rakhti hai, isliye brake khule rehte hain."
+   "voice_hi": "ट्रक चलता है, तो हवा इस स्प्रिंग को पीछे दबाकर रखती है। तभी तो ब्रेक खुले रहते हैं।",
+   "cap_hi": "Truck chalta hai, toh hawa is spring ko peeche dabaakar rakhti hai. Tabhi toh brake khule rehte hain."
   },
   {
    "shot": "07",
    "scene": "07",
    "text": "When the driver parks, a valve lets the air out, and the spring clamps on.",
-   "voice_hi": "पार्क करते समय ड्राइवर एक वाल्व से हवा निकाल देता है, और स्प्रिंग ब्रेक जकड़ लेती है।",
-   "cap_hi": "Park karte samay driver ek valve se hawa nikaal deta hai, aur spring brake jakad leti hai."
+   "voice_hi": "और पार्क करते ही ड्राइवर हवा निकाल देता है, फुस्स! स्प्रिंग छूटी, और ब्रेक जाम!",
+   "cap_hi": "Aur park karte hi driver hawa nikaal deta hai, phusss! Spring chhooti, aur brake jaam!",
+   "passage_act": "teasing and smiling, warm, satisfied, natural"
   },
   {
    "shot": "08",
    "scene": "08",
    "text": "That means the hiss isn't the brakes letting go, it's them grabbing.",
-   "voice_hi": "यानी ये आवाज़ ब्रेक छूटने की नहीं, ब्रेक पकड़ने की है।",
-   "cap_hi": "Yaani ye awaaz brake chhootne ki nahi, brake pakadne ki hai."
+   "voice_hi": "यानी जिसे तुम ब्रेक छूटने की आवाज़ समझते थे... वो तो ब्रेक लगने की आवाज़ है!",
+   "cap_hi": "Yaani jise tum brake chhootne ki awaaz samajhte the... wo toh brake lagne ki awaaz hai!"
   },
   {
    "shot": "09",
    "scene": "09",
    "text": "So the parking hiss means the truck just locked itself.",
-   "voice_hi": "तो पार्किंग वाली फुस्स का मतलब है, ट्रक ने खुद को लॉक कर लिया।",
-   "cap_hi": "Toh parking wali phusss ka matlab hai, truck ne khud ko lock kar liya."
+   "voice_hi": "तो अगली बार फुस्स सुनो, तो समझ जाना, ट्रक ने खुद को लॉक कर लिया!",
+   "cap_hi": "Toh agli baar phusss suno, toh samajh jaana, truck ne khud ko lock kar liya!"
   }
  ]
 }

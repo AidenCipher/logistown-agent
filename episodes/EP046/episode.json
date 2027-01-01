@@ -2,20 +2,88 @@
  "id": "EP046",
  "title": "Trains have no steering. So how do they turn?",
  "description": "A train has no steering wheel, and its two wheels are fixed to one solid axle, so they can't turn at different speeds. The trick is in the shape: the running surface of a train wheel is slightly conical, about 1 in 20. On a curve the wheelset shifts outward, so the outer wheel rolls on a bigger circle and the inner wheel on a smaller one, and the axle follows the bend by itself. The flange on the inside edge is mainly the backup, though it does touch on tight curves. The slope is exaggerated in the animation so you can see it.\n\nSources: Wikipedia, 'Wheelset (rail transport)' and 'Train wheel'; STLE, 'The tribology of train wheels'; Practical Engineering, 'Why Are Rails Shaped Like That?'.",
- "tags": ["how trains turn", "train wheels", "wheelset", "railway engineering", "how it works", "3d animation", "trains", "engineering", "physics", "explained"],
+ "tags": [
+  "how trains turn",
+  "train wheels",
+  "wheelset",
+  "railway engineering",
+  "how it works",
+  "3d animation",
+  "trains",
+  "engineering",
+  "physics",
+  "explained"
+ ],
  "publish_at": "2027-01-02T22:30:00+05:30",
  "instagram_caption": "Train mein steering hota hi nahi 🚆 Toh phir wo mudti kaise hai? Raaz uske pahiyon ki shape mein hai 👀\n\nAsli pahiye ka slope sirf 1:20 hota hai, video mein samjhane ke liye zyada dikhaya hai.\n\nUs dost ko bhejo jo har train ke pahiye dekhta hai 😄\nAgla kya kholen: train ke brake ya coupling?\n\nAnimation aur awaaz AI se bani hai.\n\n#train #indianrailways #engineering #howitworks #3danimation",
  "format": "3d",
  "look": "real",
  "lines": [
-  {"shot": "01", "scene": "01", "text": "Trains have no steering wheel, so how do they turn?", "voice_hi": "ट्रेन में स्टीयरिंग होता ही नहीं, तो फिर वो मुड़ती कैसे है?", "cap_hi": "Train mein steering hota hi nahi, toh phir wo mudti kaise hai?"},
-  {"shot": "02", "scene": "02", "text": "Both wheels are fixed to one solid axle, so they always spin together.", "voice_hi": "इसके दोनों पहिये एक ही ठोस एक्सल से जुड़े हैं, इसलिए दोनों हमेशा साथ घूमते हैं।", "cap_hi": "Iske dono pahiye ek hi thos axle se jude hain, isliye dono hamesha saath ghoomte hain."},
-  {"shot": "03", "scene": "03", "text": "But on a bend, the outer rail is longer, so the outer wheel has further to go.", "voice_hi": "लेकिन मोड़ पर बाहर वाली पटरी लंबी होती है, यानी बाहर वाले पहिये को ज़्यादा दूर जाना पड़ता है।", "cap_hi": "Lekin mod par bahar wali patri lambi hoti hai, yaani bahar wale pahiye ko zyada door jaana padta hai."},
-  {"shot": "04", "scene": "04", "text": "With flat wheels, the axle would run straight on and grind into the rail.", "voice_hi": "अगर पहिये सपाट होते, तो वो सीधे जाकर पटरी से रगड़ खाते।", "cap_hi": "Agar pahiye sapaat hote, toh wo seedhe jaakar patri se ragad khaate."},
-  {"shot": "05", "scene": "05", "text": "So look closely, because every train wheel is secretly a cone.", "voice_hi": "इसलिए ध्यान से देखो, ट्रेन का हर पहिया असल में एक कोन है।", "cap_hi": "Isliye dhyaan se dekho, train ka har pahiya asal mein ek cone hai."},
-  {"shot": "06", "scene": "06", "text": "When the axle slides outward, the outer wheel rolls on its fat side, and the inner wheel on its thin side.", "voice_hi": "मोड़ पर एक्सल बाहर खिसकता है, तो बाहर वाला पहिया अपने मोटे हिस्से पर चलता है, और अंदर वाला पतले हिस्से पर।", "cap_hi": "Mod par axle bahar khisakta hai, toh bahar wala pahiya apne mote hisse par chalta hai, aur andar wala patle hisse par."},
-  {"shot": "07", "scene": "07", "text": "The fat side covers more ground with every spin, so the axle steers itself around the bend.", "voice_hi": "मोटा हिस्सा हर चक्कर में ज़्यादा दूर जाता है, और एक्सल अपने आप मुड़ जाता है।", "cap_hi": "Mota hissa har chakkar mein zyada door jaata hai, aur axle apne aap mud jaata hai."},
-  {"shot": "08", "scene": "08", "text": "And that lip on the inside? It's mostly just the backup.", "voice_hi": "और अंदर वाला ये किनारा? ये ज़्यादातर बस बैकअप है।", "cap_hi": "Aur andar wala ye kinara? Ye zyadatar bas backup hai."},
-  {"shot": "09", "scene": "09", "text": "So every train you've ever taken was steering itself.", "voice_hi": "यानी आप जिस भी ट्रेन में बैठे, वो खुद ही मुड़ रही थी।", "cap_hi": "Yaani aap jis bhi train mein baithe, wo khud hi mud rahi thi."}
+  {
+   "shot": "01",
+   "scene": "01",
+   "text": "Trains have no steering wheel, so how do they turn?",
+   "voice_hi": "एक मिनट... ट्रेन में तो स्टीयरिंग होता ही नहीं! फिर ये मुड़ती कैसे है?",
+   "cap_hi": "Ek minute... train mein toh steering hota hi nahi! Phir ye mudti kaise hai?",
+   "passage_act": "lively Hindi storyteller talking to a friend, curious, amused, natural"
+  },
+  {
+   "shot": "02",
+   "scene": "02",
+   "text": "Both wheels are fixed to one solid axle, so they always spin together.",
+   "voice_hi": "देखो, दोनों पहिये एक ही रॉड पर फिक्स हैं। एक घूमा, तो दूसरा भी घूमेगा।",
+   "cap_hi": "Dekho, dono pahiye ek hi rod par fix hain. Ek ghooma, toh doosra bhi ghoomega."
+  },
+  {
+   "shot": "03",
+   "scene": "03",
+   "text": "But on a bend, the outer rail is longer, so the outer wheel has further to go.",
+   "voice_hi": "अब असली पंगा होता है मोड़ पर! बाहर वाली पटरी लंबी है, तो बाहर वाले पहिये को ज़्यादा दौड़ना पड़ेगा।",
+   "cap_hi": "Ab asli panga hota hai mod par! Bahar wali patri lambi hai, toh bahar wale pahiye ko zyada daudna padega."
+  },
+  {
+   "shot": "04",
+   "scene": "04",
+   "text": "With flat wheels, the axle would run straight on and grind into the rail.",
+   "voice_hi": "और अगर पहिये एकदम सपाट होते ना, तो ट्रेन सीधा पटरी से जा भिड़ती!",
+   "cap_hi": "Aur agar pahiye ekdum sapaat hote na, toh train seedha patri se jaa bhidti!",
+   "passage_act": "playful and dramatic, like revealing a secret, natural"
+  },
+  {
+   "shot": "05",
+   "scene": "05",
+   "text": "So look closely, because every train wheel is secretly a cone.",
+   "voice_hi": "लेकिन ज़रा पहिये को ध्यान से देखो... अरे! ये तो कोन है!",
+   "cap_hi": "Lekin zara pahiye ko dhyaan se dekho... arre! Ye toh cone hai!"
+  },
+  {
+   "shot": "06",
+   "scene": "06",
+   "text": "When the axle slides outward, the outer wheel rolls on its fat side, and the inner wheel on its thin side.",
+   "voice_hi": "मोड़ आते ही एक्सल बाहर सरकता है। अब बाहर वाला पहिया चलेगा मोटे हिस्से पर, और अंदर वाला पतले हिस्से पर।",
+   "cap_hi": "Mod aate hi axle bahar sarakta hai. Ab bahar wala pahiya chalega mote hisse par, aur andar wala patle hisse par."
+  },
+  {
+   "shot": "07",
+   "scene": "07",
+   "text": "The fat side covers more ground with every spin, so the axle steers itself around the bend.",
+   "voice_hi": "मोटा हिस्सा हर चक्कर में ज़्यादा दूर जाता है, और बस... ट्रेन खुद ही मुड़ गई!",
+   "cap_hi": "Mota hissa har chakkar mein zyada door jaata hai, aur bas... train khud hi mud gayi!",
+   "passage_act": "teasing and smiling, warm, satisfied, natural"
+  },
+  {
+   "shot": "08",
+   "scene": "08",
+   "text": "And that lip on the inside? It's mostly just the backup.",
+   "voice_hi": "और ये किनारा? सबको लगता है ट्रेन इसी से मुड़ती है। नहीं भाई, ये तो बस बैकअप है!",
+   "cap_hi": "Aur ye kinara? Sabko lagta hai train isi se mudti hai. Nahi bhai, ye toh bas backup hai!"
+  },
+  {
+   "shot": "09",
+   "scene": "09",
+   "text": "So every train you've ever taken was steering itself.",
+   "voice_hi": "तो अगली बार ट्रेन में बैठो, तो याद रखना, स्टीयरिंग पहियों में ही छुपा है!",
+   "cap_hi": "Toh agli baar train mein baitho, toh yaad rakhna, steering pahiyon mein hi chhupa hai!"
+  }
  ]
 }

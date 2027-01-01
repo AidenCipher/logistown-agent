@@ -72,17 +72,22 @@ def build_hindi(ep):
     and Hinglish labels (window.LANG = 'hi', picked by T(en, hi) in scenes.js). Writes episodes/EPxxx/video_hi.mp4.
     A failure or a failed quality check never blocks the English version."""
     from logistown.assemble import build
-    from logistown.tts import synth_hindi
     from tools_inserts import audio_qc, video_qc
     src = ROOT / "episodes" / ep
     e = json.loads((src / "episode.json").read_text())
     if not all(l.get("voice_hi") and l.get("cap_hi") for l in e["lines"]):
         return None
+    vr = src / "voice_hi" / "voice_hi.json"
+    if vr.exists() and not json.loads(vr.read_text()).get("ok", True):
+        print(f"::warning::{ep}: Hindi narration failed its own check; not built (delete voice_hi/ to re-record)"); return ["voice"]
     tmp = ROOT / "episodes" / f"{ep}_hi"
     shutil.rmtree(tmp, ignore_errors=True); (tmp / "work").mkdir(parents=True)
     try:
         for k, l in enumerate(e["lines"], 1):
-            synth_hindi(l["voice_hi"], tmp / "work" / f"vo_{k:02d}.wav")
+            performed = src / "voice_hi" / f"vo_{k:02d}.wav"     # tools/voice_hi.py (VoxCPM2 narrator)
+            if not performed.exists():
+                raise SystemExit(f"{ep}: no performed Hindi voice ({performed.name}); run tools/voice_hi.py first")
+            shutil.copy(performed, tmp / "work" / performed.name)
             l["text"] = l["cap_hi"]
         e["lang"] = "hi"
         (tmp / "episode.json").write_text(json.dumps(e, ensure_ascii=False))

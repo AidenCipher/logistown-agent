@@ -87,7 +87,7 @@ jobs:
   # Instagram's Hindi version, rendered in parallel with the English one
   hindi:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -115,6 +115,22 @@ jobs:
           mkdir -p .kokoro
           [ -f .kokoro/kokoro-v1.0.onnx ] || curl -sSL -o .kokoro/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
           [ -f .kokoro/voices-v1.0.bin ] || curl -sSL -o .kokoro/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+      - name: Hindi narrator (VoxCPM2, its own environment)
+        if: steps.check.outputs.todo != ''
+        run: |
+          pip install -q uv
+          uv venv -q --python 3.11 /tmp/vox
+          uv pip install -q --python /tmp/vox/bin/python --index-strategy unsafe-best-match --extra-index-url https://download.pytorch.org/whl/cpu "torch==2.6.0+cpu" "torchaudio==2.6.0+cpu" voxcpm soundfile librosa faster-whisper
+          for ep in ${{ steps.check.outputs.todo }}; do
+            python -c "import json,sys;json.dump(json.load(open(f'episodes/{sys.argv[1]}/episode.json'))['lines'],open('/tmp/l.json','w'),ensure_ascii=False)" $ep
+            [ -f episodes/$ep/voice_hi/vo_01.wav ] || /tmp/vox/bin/python -u tools/voice_hi.py /tmp/l.json episodes/$ep/voice_hi --ref assets/voice_hi_ref.wav
+          done
+      - name: Save the narration first
+        if: steps.check.outputs.todo != ''
+        run: |
+          git config user.name logistown-agent
+          git config user.email logistown-agent@users.noreply.github.com
+          git add -f episodes/*/voice_hi && git diff --cached --quiet || (git commit -qm "Hindi narration: ${{ steps.check.outputs.todo }}" && for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 10; done)
       - name: Build Hindi
         if: steps.check.outputs.todo != ''
         run: python build_ep.py --hindi ${{ steps.check.outputs.todo }}
