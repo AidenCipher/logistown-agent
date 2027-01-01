@@ -10,7 +10,9 @@ if E in DESIGN:
     m = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, optimize=False); sr = m.tts_model.sample_rate
     ref = O / f"{E}_ref.wav"
     sf.write(ref, m.generate(text=f"({DESIGN[E]}){L[0]['hi']} {L[7]['hi']}", cfg_value=2.0, inference_timesteps=10), sr)
-    for l in L: parts.append(np.asarray(m.generate(text=f"({l['act']}){l['hi']}", reference_wav_path=str(ref), cfg_value=2.0, inference_timesteps=10)).squeeze())
+    print('ref done', round(time.time() - t0), flush=True)
+    for l in L:
+        parts.append(np.asarray(m.generate(text=f"({l['act']}){l['hi']}", reference_wav_path=str(ref), cfg_value=2.0, inference_timesteps=10)).squeeze()); print(len(parts), round(time.time() - t0), round(len(parts[-1]) / sr, 1), flush=True)
 elif E == "chatterbox":
     import torch; _l = torch.load; torch.load = lambda *a, **k: _l(*a, **{**k, 'map_location': 'cpu'}); from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     m = ChatterboxMultilingualTTS.from_pretrained(device=torch.device("cpu")); sr = m.sr
@@ -30,5 +32,5 @@ subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(O / "f.wav"), "-
 import librosa; from faster_whisper import WhisperModel
 y, s = librosa.load(O / "f.wav", sr=16000); f0 = librosa.pyin(y, fmin=70, fmax=500, sr=s)[0]; f0 = f0[~np.isnan(f0)]; st = 12 * np.log2(f0 / np.median(f0))
 w = WhisperModel("medium", compute_type="int8"); tr = []
-for k in range(1, len(parts) + 1): tr.append(" ".join(x.text for x in w.transcribe(str(O / f"{E}_{k}.wav"), language="hi")[0]).strip())
+for k in range(1, len(parts) + 1): tr.append(" ".join(x.text for x in w.transcribe(librosa.load(O / f"{E}_{k}.wav", sr=16000)[0], language="hi")[0]).strip())
 (O / f"{E}.json").write_text(json.dumps({"gen_s": round(gen), "audio_s": round(len(full) / sr, 1), "line_s": [round(len(p) / sr, 2) for p in parts], "pitch_sd_semitones": round(float(st.std()), 2), "median_hz": round(float(np.median(f0))), "heard": tr}, ensure_ascii=False, indent=1)); (O / "f.wav").unlink()

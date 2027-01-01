@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [vox_male, vox_female, chatterbox, parler]
+        engine: [vox_male, vox_female, chatterbox]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,7 +27,8 @@ jobs:
           esac
           pip install -q soundfile librosa faster-whisper
       - run: python -u tools/audition/run.py ${{ matrix.engine }}
-      - run: |
+      - if: always()
+        run: |
           mkdir -p /tmp/o && cp -r tools/audition/out/* /tmp/o/
           git config user.name logistown-agent; git config user.email logistown-agent@users.noreply.github.com
           for i in 1 2 3 4 5; do
