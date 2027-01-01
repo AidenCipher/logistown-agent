@@ -8,7 +8,7 @@ from pathlib import Path
 import librosa, numpy as np, soundfile as sf
 from faster_whisper import WhisperModel
 from voxcpm import VoxCPM
-A = argparse.ArgumentParser(); A.add_argument("lines"); A.add_argument("out"); A.add_argument("--ref"); A.add_argument("--design"); A.add_argument("--hz", default="100-190"); A.add_argument("--group", type=int, default=3); a = A.parse_args()
+A = argparse.ArgumentParser(); A.add_argument("lines"); A.add_argument("out"); A.add_argument("--ref"); A.add_argument("--design"); A.add_argument("--hz", default="100-190"); A.add_argument("--group", type=int, default=3); A.add_argument("--max_s", type=float, default=46); a = A.parse_args()
 L = json.loads(Path(a.lines).read_text()); O = Path(a.out); O.mkdir(parents=True, exist_ok=True); t0 = time.time(); lo, hi = map(float, a.hz.split("-"))
 M = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, optimize=False); SR = M.tts_model.sample_rate; W = WhisperModel("medium", compute_type="int8")
 log = lambda *x: print(round(time.time() - t0), *x, flush=True)
@@ -51,5 +51,10 @@ for g in range(0, len(L), a.group):
         t = (before[-1] if before else None); u = (after[0] if after else None); t = (t + max(t, u - .12)) / 2 if t and u else t or u or len(y) / SR * pos / len(want); cuts.append(quietest(y, t))
     cuts.append(len(y))
     for k in range(len(part)): n += 1; sf.write(O / f"vo_{n:02d}.wav", trim(y[cuts[k]:cuts[k + 1]], .16), SR, subtype="PCM_16")
+tot = sum(sf.info(O / f"vo_{k:02d}.wav").duration for k in range(1, n + 1)); tempo = min(1.14, max(1.0, tot / a.max_s)); rep["tempo"] = round(tempo, 3)
+if tempo > 1.01:                              # keep the Reel tight without changing the pitch
+    import subprocess
+    for k in range(1, n + 1):
+        f = O / f"vo_{k:02d}.wav"; q = O / "q.wav"; subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(f), "-af", f"atempo={tempo:.3f}", "-c:a", "pcm_s16le", str(q)], check=True); q.replace(f)
 rep["line_s"] = [round(sf.info(O / f"vo_{k:02d}.wav").duration, 2) for k in range(1, n + 1)]; rep["seconds_to_make"] = round(time.time() - t0)
 (O / "voice_hi.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1)); log(json.dumps(rep["line_s"]))

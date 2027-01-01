@@ -22,7 +22,9 @@ jobs:
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q voxcpm
           pip install -q soundfile librosa faster-whisper
-      - run: |
+      - shell: bash
+        run: |
+          mkdir -p tools/audition/out/r2_${{ matrix.engine }}
           if [ ${{ matrix.engine }} = male ]; then D="A 28 year old Indian man, natural low-medium male voice, popular Hindi YouTube storyteller, warm, witty, conversational, close microphone"; H=95-185;
           else D="A 27 year old Indian woman, natural medium female voice, popular Hindi YouTube storyteller, warm, witty, conversational, close microphone"; H=170-260; fi
           python -u tools/voice_hi.py tools/audition/ep046.json tools/audition/out/r2_${{ matrix.engine }} --design "$D" --hz $H | tee /tmp/log.txt
@@ -33,4 +35,4 @@ jobs:
           git config user.name logistown-agent; git config user.email logistown-agent@users.noreply.github.com
           for i in 1 2 3 4 5; do
             git fetch -q origin voice-audition 2>/dev/null && git checkout -qf -B voice-audition origin/voice-audition || git checkout -qf -B voice-audition
-            mkdir -p audition_out && cp /tmp/o/* audition_out/ && git add -f audition_out && git commit -qm "audition ${{ matrix.engine }}" && git push -q origin voice-audition && break; sleep $((RANDOM % 15 + 5)); done
+            mkdir -p audition_out && cp -r /tmp/o/* audition_out/ && git add -f audition_out && git commit -qm "audition ${{ matrix.engine }}" && git push -q origin voice-audition && break; sleep $((RANDOM % 15 + 5)); done
