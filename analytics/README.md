@@ -1,4 +1,4 @@
-# Logistown analytics, pulled 2027-01-01 11:38 UTC
+# Logistown analytics, pulled 2027-01-02 10:22 UTC
 
 **Errors:** Instagram: Missing secret IG_TOKEN. Add it under Settings > Secrets and variables > Actions.
 
@@ -6,7 +6,8 @@
 
 | Published | Title | Views | Avg % viewed | Avg view (s) | Likes | Shares | Subs |
 |---|---|---|---|---|---|---|---|
-| 2026-12-29 | Why does every Indian railway track sit on sharp s | 17 | 30% | 11 | 0 | 0 | 0 |
+| 2026-12-30 | 119 kilos of ice in one minute, and it still arriv | 966 | 62% | 17 | 3 | 0 | 0 |
+| 2026-12-29 | Why does every Indian railway track sit on sharp s | 47 | 60% | 22 | 1 | 0 | 1 |
 | 2026-12-21 | This mountain is one day of eggs, from one distric | 12 | 45% | 12 | 2 | 0 | 0 |
 | 2026-12-20 | Why is Lo guarding fifty sacks of rice with crocod | 522 | 58% | 35 | 11 | 0 | 0 |
 | 2026-12-19 | Two lakh litres of milk, 2,300 km to Delhi, by Sat | 854 | 74% | 43 | 10 | 0 | 0 |
