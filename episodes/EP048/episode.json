@@ -67,23 +67,23 @@
    "shot": "07",
    "scene": "07",
    "text": "But fuel covering the hole cuts off the air, so the suction jumps and yanks a diaphragm.",
-   "voice_hi": "पर जैसे ही पेट्रोल छेद ढकता है... हवा बंद! खिंचाव एकदम तगड़ा, और झिल्ली अंदर खिंच जाती है।",
-   "cap_hi": "Par jaise hi petrol chhed dhakta hai... hawa band! Khinchaav ekdam tagda, aur jhilli andar khinch jaati hai.",
-   "passage_act": "teasing, building up to a snap, then satisfied, natural"
+   "voice_hi": "पर जैसे ही पेट्रोल छेद को ढकता है, हवा आनी बंद हो जाती है। खिंचाव तगड़ा होता है, और झिल्ली अंदर खिंच जाती है।",
+   "cap_hi": "Par jaise hi petrol chhed ko dhakta hai, hawa aani band ho jaati hai. Khinchaav tagda hota hai, aur jhilli andar khinch jaati hai.",
+   "passage_act": "warm and confident, like sharing a neat secret with a friend, smiling, natural"
   },
   {
    "shot": "08",
    "scene": "08",
    "text": "That trips a latch, so a spring snaps the valve shut, with no chip or battery.",
-   "voice_hi": "झिल्ली ने कुंडी छोड़ी, और स्प्रिंग ने वाल्व धड़ाक से बंद कर दिया। ना चिप, ना बैटरी!",
-   "cap_hi": "Jhilli ne kundi chhodi, aur spring ne valve dhadaak se band kar diya. Na chip, na battery!"
+   "voice_hi": "झिल्ली कुंडी छोड़ देती है, और स्प्रिंग वाल्व को झट से बंद कर देती है। ना चिप, ना बैटरी।",
+   "cap_hi": "Jhilli kundi chhod deti hai, aur spring valve ko jhat se band kar deti hai. Na chip, na battery."
   },
   {
    "shot": "09",
    "scene": "09",
    "text": "So that click is the fuel telling the nozzle to stop.",
-   "voice_hi": "तो वो खट की आवाज़? वो पेट्रोल खुद कह रहा है, बस भाई, बहुत हुआ!",
-   "cap_hi": "Toh wo khat ki awaaz? Wo petrol khud keh raha hai, bas bhai, bahut hua!"
+   "voice_hi": "तो वो खट की आवाज़ असल में पेट्रोल ही कह रहा है, बस, अब रुक जाओ।",
+   "cap_hi": "Toh wo khat ki awaaz asal mein petrol hi keh raha hai, bas, ab ruk jaao."
   }
  ]
 }
