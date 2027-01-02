@@ -1,0 +1,89 @@
+{
+ "id": "EP048",
+ "title": "How does the fuel nozzle know your tank is full?",
+ "description": "A fuel nozzle has a tiny hole near its tip, and a thin tube runs from it back to a diaphragm in the handle. Fuel rushing through a narrow throat in the handle keeps sucking air in through that hole, so while the tip is in air the suction stays weak. When fuel rises over the hole, the air is cut off, the suction jumps and pulls the diaphragm, which trips a latch, and a spring snaps the valve shut: that is the click, with no electronics at all. The drawing is simplified: in a real nozzle the tube runs inside the spout and the parts are packed into the handle.\n\nSources: Hagerty, 'How the Venturi effect enables gas pump shutoffs and carburetors'; Science ABC, 'How does the gas pump automatically shut off when the tank is full?'; ABC News, 'Answer Geek: How gas pumps sense a full tank'.",
+ "tags": [
+  "gas pump",
+  "fuel nozzle",
+  "petrol pump",
+  "how it works",
+  "auto shut off",
+  "venturi",
+  "3d animation",
+  "engineering",
+  "explained",
+  "cars"
+ ],
+ "publish_at": "2027-01-04T22:30:00+05:30",
+ "instagram_caption": "Petrol pump ka nozzle KHAT se band kaise ho jaata hai? ⛽👀 Koi sensor nahi, koi battery nahi... raaz ek chhote se chhed mein hai 🤫\n\nDrawing simple rakhi hai, asli nozzle mein nali spout ke andar hoti hai.\n\nUs dost ko bhejo jo tanki full hone tak nozzle pakad ke khada rehta hai 😄\nAgla kya kholen: petrol pump ki meter ya car ka engine?\n\nAnimation aur awaaz AI se bani hai.\n\n#petrolpump #howitworks #engineering #3danimation #cars",
+ "format": "3d",
+ "look": "real",
+ "lines": [
+  {
+   "shot": "01",
+   "scene": "01",
+   "text": "How does the fuel nozzle know your tank is full?",
+   "voice_hi": "पेट्रोल भर रहा है... और अचानक, खट! नोज़ल को पता कैसे चला कि टंकी फुल है?",
+   "cap_hi": "Petrol bhar raha hai... aur achaanak, khat! Nozzle ko pata kaise chala ki tanki full hai?",
+   "passage_act": "lively Hindi storyteller talking to a friend, curious, amused, natural"
+  },
+  {
+   "shot": "02",
+   "scene": "02",
+   "text": "Near the tip is a tiny hole, and a thin tube runs back to the handle.",
+   "voice_hi": "नोक को गौर से देखो। एक छोटा सा छेद है, और उससे एक पतली नली हैंडल तक जाती है।",
+   "cap_hi": "Nok ko gaur se dekho. Ek chhota sa chhed hai, aur usse ek patli nali handle tak jaati hai."
+  },
+  {
+   "shot": "03",
+   "scene": "03",
+   "text": "But nobody can see inside your tank, and fuel pours in fast.",
+   "voice_hi": "अब सोचो, टंकी के अंदर तो कोई देख ही नहीं सकता। और पेट्रोल धड़ाधड़ गिर रहा है!",
+   "cap_hi": "Ab socho, tanki ke andar toh koi dekh hi nahi sakta. Aur petrol dhadaadhad gir raha hai!"
+  },
+  {
+   "shot": "04",
+   "scene": "04",
+   "text": "Without a shut-off, it would keep pouring until it spills.",
+   "voice_hi": "अगर कोई रोकने वाला ना हो, तो पेट्रोल बहता ही रहेगा... सीधा ज़मीन पर!",
+   "cap_hi": "Agar koi rokne wala na ho, toh petrol behta hi rahega... seedha zameen par!",
+   "passage_act": "playful and dramatic, like revealing a clever trick, natural"
+  },
+  {
+   "shot": "05",
+   "scene": "05",
+   "text": "The trick is suction: fuel rushing through a narrow throat sucks air in through the hole.",
+   "voice_hi": "असली खेल खिंचाव का है। पतले रास्ते से भागता पेट्रोल, उस छेद से हवा खींचता रहता है।",
+   "cap_hi": "Asli khel khinchaav ka hai. Patle raaste se bhaagta petrol, us chhed se hawa kheenchta rehta hai."
+  },
+  {
+   "shot": "06",
+   "scene": "06",
+   "text": "With the tip in the air, air flows in, so the suction stays weak.",
+   "voice_hi": "जब तक नोक हवा में है, हवा आराम से आती रहती है। खिंचाव हल्का रहता है।",
+   "cap_hi": "Jab tak nok hawa mein hai, hawa aaraam se aati rehti hai. Khinchaav halka rehta hai."
+  },
+  {
+   "shot": "07",
+   "scene": "07",
+   "text": "But fuel covering the hole cuts off the air, so the suction jumps and yanks a diaphragm.",
+   "voice_hi": "पर जैसे ही पेट्रोल छेद ढकता है... हवा बंद! खिंचाव एकदम तगड़ा, और झिल्ली अंदर खिंच जाती है।",
+   "cap_hi": "Par jaise hi petrol chhed dhakta hai... hawa band! Khinchaav ekdam tagda, aur jhilli andar khinch jaati hai.",
+   "passage_act": "teasing, building up to a snap, then satisfied, natural"
+  },
+  {
+   "shot": "08",
+   "scene": "08",
+   "text": "That trips a latch, so a spring snaps the valve shut, with no chip or battery.",
+   "voice_hi": "झिल्ली ने कुंडी छोड़ी, और स्प्रिंग ने वाल्व धड़ाक से बंद कर दिया। ना चिप, ना बैटरी!",
+   "cap_hi": "Jhilli ne kundi chhodi, aur spring ne valve dhadaak se band kar diya. Na chip, na battery!"
+  },
+  {
+   "shot": "09",
+   "scene": "09",
+   "text": "So that click is the fuel telling the nozzle to stop.",
+   "voice_hi": "तो वो खट की आवाज़? वो पेट्रोल खुद कह रहा है, बस भाई, बहुत हुआ!",
+   "cap_hi": "Toh wo khat ki awaaz? Wo petrol khud keh raha hai, bas bhai, bahut hua!"
+  }
+ ]
+}

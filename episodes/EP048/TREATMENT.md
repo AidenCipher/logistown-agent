@@ -1,0 +1,21 @@
+# EP048 treatment: How does the fuel nozzle know your tank is full?
+Format: MECHANISM (third episode). Benchmarks studied 2 Jan 2027 (vidIQ outlier search, last 30 days): a 3D "why gas pumps stop by themselves" explainer (153K, 10.6x median, global English), a torque-wrench "how does it know when to stop?" explainer (381K), a Hindi breakaway-bolt Reel (2.1M, 1,194x: "looks like a failure, it's the design"), a Hindi coiled-truck-hose Reel (1.2M, 17x). Copied: plain question over the real thing at 0 s, x-ray, show the failure, one colour per part. Not copied: any content, music or characters.
+Seen by everyone: filling up a car, in India (the attendant) and the US (self-serve), and the nozzle clicking off by itself. Hidden thing: a purely mechanical vacuum sensor. A tiny hole near the tip feeds a thin tube; fuel flowing through a narrow throat sucks air through it; when fuel covers the hole the suction jumps, pulls a diaphragm, trips a latch, and a spring snaps the valve shut.
+Send-to: the friend who holds the nozzle until it clicks; anyone who thinks there's an electronic sensor in the tank or nozzle.
+Domain rotation: fuels/engines (EP045 truck axle, EP046 train wheels, EP047 truck brakes).
+Structures considered: (a) myth-first "there's no sensor", (b) question -> x-ray -> problem -> FAIL -> reveal -> how -> myth -> payoff, (c) follow one bubble of air from the hole to the diaphragm. Chosen: (b), with the no-electronics myth as line 8 and (c) used inside 05-07 as the air particles.
+
+Shots (subject + one action / camera / lens / light / textures / weight / sound):
+- 01 nozzle in a car's filler, fuel running, hose trembling, then CLICK and the trigger drops / push-in / 44 mm / midday sun under a station canopy / painted steel, rubber hose, concrete / hose sags, trigger falls / pouring, click. Title from frame 1.
+- 02 studio, nozzle shell fades to glass: the tiny hole at the tip, the blue tube up to the handle / crane up (shotcraft: x-ray reveal) / 38-40 mm / key top-right / brushed steel, glass / fuel drops falling / whoosh, pops.
+- 03 tank darkened, fuel pouring in fast, level rising / push-down / 40 mm / dark studio / tinted glass, fuel / level climbs / pour, thud.
+- 04 FAIL, red floor: no tube, level climbs up the neck and over the rim, spill to a puddle / pull-out with shake at the overflow / 40 mm / red-tinted studio / fuel, tank glass / drops fall, puddle spreads / pour, crack.
+- 05 reveal: the narrow throat glows blue, air drawn in at the hole / pull-out from throat to tube / 38-40 mm / throat glow / steel ring, tube / air beads rising / hiss, chime. "simplified drawing" on screen.
+- 06 tip in the air, air beads stream into the open hole, diaphragm only flutters / slow orbit / 40 mm / dark studio / spout, fuel / beads / hiss.
+- 07 level rises over the hole, beads stop, tube flashes, crane up to the diaphragm as it is yanked in / push then crane / 40 mm / tube glow / fuel surface, diaphragm / diaphragm jerks / pop, thud.
+- 08 latch trips, spring slams the yellow valve shut, fuel stops, trigger drops / push-out / 38-40 mm / valve glow / spring steel, latch / valve slams / tick, click, thud.
+- 09 back at the car, trigger down, pull back and crane up to the station / crane / 44-46 mm / midday sun / canopy, car paint / still / engine, chime. loopCut to 01.
+
+Colour code: orange = fuel, blue = air and the sensing tube, green = diaphragm + latch, yellow = valve + spring / answer, red = failure.
+Toolkit: MECHANISM kit in motion/lib3d.js (studio3, tag3, banner, hookTitle, coil3) plus a new part written in this episode's scenes.js: nozzle3/setNozzle (spout, hole, sensing tube, throat, diaphragm, latch, spring valve, trigger), instanced fuel and air beads. No physics bake or pixelfx: the air beads stopping and the valve snap carry the moment.
+Accuracy: checked against Science ABC (pinhole sensing port near the spout tip, tube to a diaphragm chamber, venturi draws air through the port; covering it cuts the air bleed, vacuum deepens, the diaphragm trips the latch holding the poppet valve open, a spring snaps it shut) and Hagerty (restriction in the handle makes a slight vacuum at the tip; fuel at the tip spikes it; the diaphragm changes the trigger pivot and the valve shuts). Simplified and labelled: the tube is drawn outside the spout and the parts spread out; no numbers are used.
