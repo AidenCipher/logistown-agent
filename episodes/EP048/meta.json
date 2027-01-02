@@ -1,0 +1,26 @@
+{
+ "id": "EP048",
+ "approved": true,
+ "auto": true,
+ "title": "How does the fuel nozzle know your tank is full? #shorts",
+ "description": "A fuel nozzle has a tiny hole near its tip, and a thin tube runs from it back to a diaphragm in the handle. Fuel rushing through a narrow throat in the handle keeps sucking air in through that hole, so while the tip is in air the suction stays weak. When fuel rises over the hole, the air is cut off, the suction jumps and pulls the diaphragm, which trips a latch, and a spring snaps the valve shut: that is the click, with no electronics at all. The drawing is simplified: in a real nozzle the tube runs inside the spout and the parts are packed into the handle.\n\nSources: Hagerty, 'How the Venturi effect enables gas pump shutoffs and carburetors'; Science ABC, 'How does the gas pump automatically shut off when the tank is full?'; ABC News, 'Answer Geek: How gas pumps sense a full tank'.\n\nLogistown explains how the world's stuff moves, one fix at a time. New episode every day.\n\nAnimated and voiced with AI tools; script researched and written by Logistown.",
+ "tags": [
+  "gas pump",
+  "fuel nozzle",
+  "petrol pump",
+  "how it works",
+  "auto shut off",
+  "venturi",
+  "3d animation",
+  "engineering",
+  "explained",
+  "cars"
+ ],
+ "category_id": 27,
+ "yt_publish_at": "2027-01-04T22:30:00+05:30",
+ "instagram_caption": "Petrol pump ka nozzle KHAT se band kaise ho jaata hai? ⛽👀 Koi sensor nahi, koi battery nahi... raaz ek chhote se chhed mein hai 🤫\n\nDrawing simple rakhi hai, asli nozzle mein nali spout ke andar hoti hai.\n\nUs dost ko bhejo jo tanki full hone tak nozzle pakad ke khada rehta hai 😄\nAgla kya kholen: petrol pump ki meter ya car ka engine?\n\nAnimation aur awaaz AI se bani hai.\n\n#petrolpump #howitworks #engineering #3danimation #cars",
+ "ig_publish_at": "2027-01-04T22:50:00+05:30",
+ "ig_via": "vidiq",
+ "duration_s": 35.8,
+ "ig_video": "video_hi.mp4"
+}
